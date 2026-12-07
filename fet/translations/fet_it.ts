@@ -57621,168 +57621,168 @@ Se si ha un sottogruppo con poche ore di lavoro alla settimana significa che si 
         <location filename="../src/engine/generate_pre.cpp" line="19395"/>
         <location filename="../src/engine/generate_pre.cpp" line="19454"/>
         <location filename="../src/engine/generate_pre.cpp" line="19468"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19541"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19560"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19633"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19732"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19783"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19835"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19892"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19924"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19941"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19983"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19997"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20018"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20075"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20125"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20143"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20205"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20270"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20325"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20370"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20384"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20400"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20448"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20490"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20537"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20562"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20609"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20649"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20700"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20766"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20812"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20837"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20884"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20924"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20974"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21040"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21087"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21112"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21159"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21199"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21250"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21316"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21362"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21387"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21434"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21474"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21524"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21590"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21637"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21662"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21709"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21749"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21800"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21866"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21912"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21937"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21984"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22024"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22074"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22140"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22183"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22224"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22412"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22447"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22485"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22520"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22794"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22810"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22833"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22855"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22875"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23088"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23110"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23131"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23168"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23202"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23237"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23261"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23302"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23338"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23391"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23427"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23480"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23516"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23569"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23605"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23656"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23680"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23719"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23743"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23782"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23804"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23845"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23879"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23932"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23966"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24019"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24053"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24106"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24140"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24191"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24213"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24252"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24274"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24313"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24337"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24376"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24400"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24439"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24463"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24502"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24524"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24563"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24585"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24624"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24646"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24685"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24707"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24746"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24770"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24809"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24831"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24870"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24894"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25230"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25258"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25286"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25315"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25342"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25370"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25398"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25427"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25562"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25590"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25616"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25643"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25669"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25696"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25724"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25748"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25765"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25789"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25806"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25830"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25862"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25957"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25970"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25993"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26006"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26037"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26073"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26093"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26156"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26170"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26194"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26260"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26280"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26304"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26400"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26413"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26447"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26489"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26963"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19544"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19563"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19636"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19735"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19786"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19838"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19895"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19927"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19944"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19986"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20000"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20021"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20078"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20128"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20146"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20208"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20273"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20328"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20373"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20387"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20403"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20451"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20493"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20540"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20565"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20612"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20652"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20703"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20769"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20815"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20840"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20887"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20927"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20977"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21043"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21090"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21115"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21162"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21202"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21253"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21319"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21365"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21390"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21437"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21477"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21527"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21593"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21640"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21665"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21712"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21752"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21803"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21869"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21915"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21940"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21987"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22027"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22077"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22143"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22186"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22227"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22415"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22450"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22488"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22523"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22797"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22813"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22836"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22858"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22878"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23091"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23113"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23134"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23171"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23205"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23240"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23264"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23305"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23341"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23394"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23430"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23483"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23519"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23572"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23608"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23659"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23683"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23722"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23746"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23785"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23807"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23848"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23882"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23935"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23969"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24022"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24056"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24109"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24143"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24194"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24216"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24255"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24277"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24316"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24340"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24379"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24403"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24442"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24466"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24505"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24527"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24566"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24588"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24627"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24649"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24688"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24710"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24749"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24773"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24812"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24834"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24873"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24897"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25233"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25261"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25289"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25318"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25345"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25373"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25401"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25430"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25565"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25593"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25619"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25646"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25672"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25699"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25727"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25751"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25768"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25792"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25809"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25833"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25865"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25960"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25973"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25996"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26009"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26040"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26076"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26096"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26159"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26173"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26197"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26263"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26283"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26307"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26403"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26416"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26450"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26492"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26966"/>
         <location filename="../src/interface/fet.cpp" line="139"/>
         <location filename="../src/cl/fetcl.cpp" line="120"/>
         <source>FET warning</source>
@@ -58157,168 +58157,168 @@ Se si ha un sottogruppo con poche ore di lavoro alla settimana significa che si 
         <location filename="../src/engine/generate_pre.cpp" line="19363"/>
         <location filename="../src/engine/generate_pre.cpp" line="19400"/>
         <location filename="../src/engine/generate_pre.cpp" line="19458"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19472"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19546"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19566"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19637"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19736"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19787"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19839"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19896"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19925"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19942"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19987"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20005"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20026"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20079"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20129"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20154"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20209"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20274"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20329"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20374"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20390"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20407"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20452"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20494"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20542"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20566"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20614"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20653"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20704"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20770"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20817"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20841"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20889"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20928"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20978"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21044"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21092"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21116"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21164"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21203"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21254"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21320"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21367"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21391"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21439"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21478"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21528"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21594"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21642"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21666"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21714"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21753"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21804"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21870"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21917"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21941"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21989"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22028"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22078"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22144"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22187"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22416"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22451"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22489"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22524"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22798"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22814"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22838"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22860"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22879"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23092"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23114"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23135"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23172"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23207"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23240"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23264"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23305"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23341"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23394"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23430"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23483"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23519"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23572"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23608"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23659"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23683"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23722"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23746"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23785"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23807"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23848"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23882"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23935"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23969"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24022"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24056"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24109"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24143"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24194"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24216"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24255"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24277"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24316"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24340"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24379"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24403"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24442"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24466"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24505"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24527"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24566"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24588"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24627"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24649"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24688"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24710"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24749"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24773"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24812"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24834"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24873"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24897"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25231"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25259"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25287"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25316"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25343"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25371"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25399"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25428"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25563"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25591"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25617"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25644"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25670"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25697"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25725"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25749"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25766"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25790"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25807"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25831"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25863"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25960"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25973"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25996"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26009"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26040"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26076"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26096"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26159"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26174"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26199"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26268"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26286"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26308"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26403"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26416"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26450"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26490"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26964"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19473"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19549"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19569"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19640"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19739"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19790"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19842"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19899"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19928"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19945"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19990"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20008"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20029"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20082"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20132"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20157"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20212"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20277"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20332"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20377"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20393"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20410"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20455"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20497"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20545"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20569"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20617"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20656"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20707"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20773"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20820"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20844"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20892"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20931"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20981"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21047"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21095"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21119"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21167"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21206"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21257"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21323"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21370"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21394"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21442"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21481"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21531"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21597"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21645"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21669"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21717"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21756"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21807"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21873"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21920"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21944"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21992"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22031"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22081"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22147"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22190"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22419"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22454"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22492"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22527"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22801"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22817"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22841"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22863"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22882"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23095"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23117"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23138"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23175"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23210"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23243"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23267"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23308"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23344"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23397"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23433"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23486"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23522"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23575"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23611"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23662"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23686"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23725"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23749"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23788"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23810"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23851"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23885"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23938"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23972"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24025"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24059"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24112"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24146"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24197"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24219"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24258"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24280"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24319"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24343"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24382"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24406"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24445"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24469"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24508"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24530"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24569"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24591"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24630"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24652"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24691"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24713"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24752"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24776"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24815"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24837"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24876"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24900"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25234"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25262"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25290"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25319"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25346"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25374"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25402"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25431"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25566"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25594"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25620"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25647"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25673"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25700"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25728"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25752"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25769"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25793"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25810"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25834"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25866"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25963"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25976"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25999"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26012"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26043"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26079"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26099"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26162"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26177"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26202"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26271"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26289"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26311"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26406"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26419"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26453"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26493"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26967"/>
         <source>Skip rest</source>
         <translation>Salta gli altri avvisi</translation>
     </message>
@@ -58691,168 +58691,168 @@ Se si ha un sottogruppo con poche ore di lavoro alla settimana significa che si 
         <location filename="../src/engine/generate_pre.cpp" line="19363"/>
         <location filename="../src/engine/generate_pre.cpp" line="19400"/>
         <location filename="../src/engine/generate_pre.cpp" line="19458"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19472"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19546"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19566"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19637"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19736"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19787"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19839"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19896"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19925"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19942"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19987"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20005"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20026"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20079"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20129"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20154"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20209"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20274"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20329"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20374"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20390"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20407"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20452"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20494"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20542"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20566"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20614"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20653"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20704"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20770"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20817"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20841"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20889"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20928"/>
-        <location filename="../src/engine/generate_pre.cpp" line="20978"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21044"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21092"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21116"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21164"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21203"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21254"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21320"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21367"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21391"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21439"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21478"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21528"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21594"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21642"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21666"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21714"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21753"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21804"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21870"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21917"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21941"/>
-        <location filename="../src/engine/generate_pre.cpp" line="21989"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22028"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22078"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22144"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22187"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22416"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22451"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22489"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22524"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22798"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22814"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22838"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22860"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22879"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23092"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23114"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23135"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23172"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23207"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23240"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23264"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23305"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23341"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23394"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23430"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23483"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23519"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23572"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23608"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23659"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23683"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23722"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23746"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23785"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23807"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23848"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23882"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23935"/>
-        <location filename="../src/engine/generate_pre.cpp" line="23969"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24022"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24056"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24109"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24143"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24194"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24216"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24255"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24277"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24316"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24340"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24379"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24403"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24442"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24466"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24505"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24527"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24566"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24588"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24627"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24649"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24688"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24710"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24749"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24773"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24812"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24834"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24873"/>
-        <location filename="../src/engine/generate_pre.cpp" line="24897"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25231"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25259"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25287"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25316"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25343"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25371"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25399"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25428"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25563"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25591"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25617"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25644"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25670"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25697"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25725"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25749"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25766"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25790"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25807"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25831"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25863"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25960"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25973"/>
-        <location filename="../src/engine/generate_pre.cpp" line="25996"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26009"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26040"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26076"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26096"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26159"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26174"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26199"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26268"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26286"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26308"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26403"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26416"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26450"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26490"/>
-        <location filename="../src/engine/generate_pre.cpp" line="26964"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19473"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19549"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19569"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19640"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19739"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19790"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19842"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19899"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19928"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19945"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19990"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20008"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20029"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20082"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20132"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20157"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20212"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20277"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20332"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20377"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20393"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20410"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20455"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20497"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20545"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20569"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20617"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20656"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20707"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20773"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20820"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20844"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20892"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20931"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20981"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21047"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21095"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21119"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21167"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21206"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21257"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21323"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21370"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21394"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21442"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21481"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21531"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21597"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21645"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21669"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21717"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21756"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21807"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21873"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21920"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21944"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21992"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22031"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22081"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22147"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22190"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22419"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22454"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22492"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22527"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22801"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22817"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22841"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22863"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22882"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23095"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23117"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23138"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23175"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23210"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23243"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23267"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23308"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23344"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23397"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23433"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23486"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23522"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23575"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23611"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23662"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23686"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23725"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23749"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23788"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23810"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23851"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23885"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23938"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23972"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24025"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24059"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24112"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24146"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24197"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24219"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24258"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24280"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24319"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24343"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24382"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24406"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24445"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24469"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24508"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24530"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24569"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24591"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24630"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24652"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24691"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24713"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24752"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24776"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24815"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24837"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24876"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24900"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25234"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25262"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25290"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25319"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25346"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25374"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25402"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25431"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25566"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25594"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25620"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25647"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25673"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25700"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25728"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25752"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25769"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25793"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25810"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25834"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25866"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25963"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25976"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25999"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26012"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26043"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26079"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26099"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26162"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26177"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26202"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26271"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26289"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26311"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26406"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26419"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26453"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26493"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26967"/>
         <source>See next</source>
         <translation>Vedi il prossimo</translation>
     </message>
@@ -59017,13 +59017,13 @@ Modificare i dati di conseguenza e riprovare</translation>
     </message>
     <message>
         <location filename="../src/engine/generate_pre.cpp" line="17341"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22231"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22234"/>
         <source>Explanation:</source>
         <translation>Chiarimento:</translation>
     </message>
     <message>
         <location filename="../src/engine/generate_pre.cpp" line="17343"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22233"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22236"/>
         <source>Each time you create a new file, it contains an automatically added constraint of this type.</source>
         <translation>Ogni volta che si crea un nuovo file, esso conterrà un vincolo di questo tipo aggiunto automaticamente.</translation>
     </message>
@@ -59561,22 +59561,29 @@ Modificare i dati secondo le indicazioni e riprovare.</translation>
         <translation>Impossibile ottimizzare perché esiste un vincolo numero max giorni a settimana con lezioni in intervallo per tutti gli/le studenti con peso percentuale sotto 100%. A partire dalla versione 5.6.2 di FET è possibile usare solo il peso 100% per questo vincolo. inserire il peso 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19634"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19469"/>
+        <source>Cannot optimize, because you have a constraint of type &apos;two sets of activities have the same sections&apos; with a different number of active activities between the first and the second set of activities. The constraint is:
+%1</source>
+        <translation>Impossibile ottimizzare perché esiste un vincolo del tipo &apos;due serie di attività hanno le stesse sezioni&apos; con un numero diverso di attività tra la prima e la seconda serie. Il vincolo è
+%1</translation>
+    </message>
+    <message>
+        <location filename="../src/engine/generate_pre.cpp" line="19637"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities overlap completely or do not overlap&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli del tipo &apos;attività totalmente sovrapposte o non sovrapposte&apos; con peso percentuale inferiore a 100.0%. Impostare il peso a 100.0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19919"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19922"/>
         <source>Activity with id=%1 has more than one activity tag contained in the list of activity tags of your constraint of type activities max activity tags from set in selected time slots - please correct this!</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo attività max chiavi attività da un elenco in ore selezionate. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19934"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19937"/>
         <source>Activity with id=%1 has no activity tags contained in the list of activity tags of your constraint of type activities max activity tags from set in selected time slots - please correct this!</source>
         <translation>L&apos;attività con ID=%1 non ha nessuna chiave attività tra quelle contenute nell&apos;elenco del vincolo del tipo Attività max chiavi attività da un elenco in ore selezionate. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20144"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20147"/>
         <source>Cannot optimize, because you have a constraint of type &apos;activities min simultaneous in selected time slots&apos; with the total duration of the selected activities being %1, but the required number of occupying slots is %2 (minimum simultaneous) x %3 (selected slots) = %4, which is greater - impossible (the constraint does not allow empty slots). The constraint is:
 %5
 Please correct and try again.</source>
@@ -59585,7 +59592,7 @@ Please correct and try again.</source>
 Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20385"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20388"/>
         <source>Cannot optimize, because you have a constraint of type &apos;activities min in a term&apos; which is impossible to satisfy. The number of activities in the constraint is greater than 0 and less than the minimum number of activities allowed in a term. The constraint is:
 %1
 Please correct and try again.</source>
@@ -59594,286 +59601,286 @@ Please correct and try again.</source>
 Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21041"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21044"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students set min gaps between ordered pair of activity tags per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;gruppi di studenti min ore frapposte tra una coppia ordinata di chiavi attività al giorno intero&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21088"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21091"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;students set min %2 gaps between ordered pair of activity tags per real day %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;gruppo di studenti min %2 ore frapposte tra la coppie ordinate di chiavi attività al giorno intero %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21113"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21116"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students min gaps between ordered pair of activity tags per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;studenti min ore frapposte tra una coppia ordinata di chiavi attività al giorno intero&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21160"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21163"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;students min %2 gaps between ordered pair of activity tags per real day %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;studenti min %2 ore frapposte tra la coppie ordinate di chiavi attività al giorno intero %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21200"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21203"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students set min gaps between activity tag per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;gruppo di studenti min ore frapposte tra coppie ordinate di chiavi attività al giorno intero&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21251"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21254"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students min gaps between activity tag per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;studenti min ore frapposte tra coppie ordinate di chiavi attività al giorno intero&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21317"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21320"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teacher min gaps between ordered pair of activity tags per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnanti min ore frapposte tra una coppia ordinata di chiavi attività al giorno intero&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21363"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21366"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;teacher min %2 gaps between ordered pair of activity tags per real day %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;insegnante min %2 ore frapposte tra la coppie ordinate di chiavi attività al giorno intero %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21388"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21391"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teachers min gaps between ordered pair of activity tags per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnanti min ore frapposte tra una coppia ordinata di chiavi attività al giorno intero&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21435"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21438"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;teachers min %2 gaps between ordered pair of activity tags per real day %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;insegnanti min %2 ore frapposte tra la coppie ordinate di chiavi attività al giorno intero %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21475"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21478"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teacher min gaps between activity tag per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;insegnanti min ore frapposte tra coppie ordinate di chiavi attività al giorno intero&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21525"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21528"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teachers min gaps between activity tag per real day&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;insegnanti min ore frapposte tra chiavi attività al giorno intero&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21591"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21594"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students set min gaps between ordered pair of activity tags between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;gruppi di studenti min ore frapposte tra una coppia ordinata di chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21638"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21641"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;students set min %2 gaps between ordered pair of activity tags between morning and afternoon %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;gruppo di studenti min %2 ore frapposte tra la coppie ordinate di chiavi attività tra mattino e pomeriggio %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21663"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21666"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students min gaps between ordered pair of activity tags between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;gruppi di studenti min ore frapposte tra una coppia ordinata di chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21710"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21713"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;students min %2 gaps between ordered pair of activity tags between mornings and afternoons %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;gruppo di studenti min %2 ore frapposte tra la coppie ordinate di chiavi attività tra mattino e pomeriggio %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21750"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21753"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students set min gaps between activity tag between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;gruppi di studenti min ore frapposte tra chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21801"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21804"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students min gaps between activity tag between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;studenti min ore frapposte tra chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21867"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21870"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teacher min gaps between ordered pair of activity tags between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnante min ore frapposte tra una coppia ordinata di chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21913"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21916"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;teacher min %2 gaps between ordered pair of activity tags between morning and afternoon %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;insegnante min %2 ore frapposte tra la coppie ordinate di chiavi attività tra mattino e pomeriggio %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21938"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21941"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teachers min gaps between ordered pair of activity tags between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnanti min ore frapposte tra una coppia ordinata di chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="21985"/>
+        <location filename="../src/engine/generate_pre.cpp" line="21988"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;teachers min %2 gaps between ordered pair of activity tags between morning and afternoon %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;insegnanti min %2 ore frapposte tra la coppie ordinate di chiavi attività tra mattino e pomeriggio %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22025"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22028"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teacher min gaps between activity tag between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnante min ore frapposte tra chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22075"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22078"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teachers min gaps between activity tag between morning and afternoon&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnanti min ore frapposte tra chiavi attività tra mattino e pomeriggio&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22141"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22144"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities occupy max different rooms&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare perché il vincolo di attività che occupano un numero max di aule ha peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22413"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22448"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22416"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22451"/>
         <source>Cannot generate timetable, because you have more than one constraint of type students set home room(s) for students set %1. Please leave only one of them</source>
         <translation>Impossibile generare un orario perché esiste più di un vincolo di aula assegnata per gruppo di studenti per gli studenti %1. Correggere e lasciare un solo vincolo</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22486"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22521"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22489"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22524"/>
         <source>Cannot generate timetable, because you have more than one constraint of type teacher home room(s) for teacher %1. Please leave only one of them</source>
         <translation>Impossibile generare un orario perché esiste più di un vincolo di aula assegnata ad un/a insegnante %1. Correggere e lasciare un solo vincolo</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22795"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22798"/>
         <source>Cannot generate the timetable, because you have a constraint activity preferred room for the activity with id=%1 which specifies a list of real rooms, but the preferred room is not virtual. Please correct.</source>
         <translation>Impossibile generare l&apos;orario, perché esiste un vincolo aula preferita per l&apos;attività con ID=%1 che specifica un elenco di aule reali, ma l&apos;aula preferita non è virtuale. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22811"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22814"/>
         <source>Cannot generate the timetable, because you have a constraint activity preferred room for the activity with id=%1 which specifies a list of real rooms, but the room %2 from this list is virtual. Please correct.</source>
         <translation>Impossibile generare l&apos;orario, perché esiste un vincolo aula preferita per l&apos;attività con ID=%1 che specifica un elenco di aule reali, ma l&apos;aula %2 di questo elenco è virtuale. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22876"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22879"/>
         <source>Cannot generate the timetable, because you have a constraint activity preferred room for the activity with id=%1 which specifies a nonempty list of real rooms and has weight &lt;100.0%. It is necessary that the weight is exactly 100.0% or the list of real rooms to be empty in this case. Please correct.</source>
         <translation>Impossibile generare l&apos;orario, perché esiste un vincolo aula preferita per l&apos;attività con ID=%1 che specifica un elenco non vuoto di aule reali e ha un peso &lt;100,0%. È necessario che il peso sia esattamente 100,0% o che l&apos;elenco delle aule reali sia vuoto in questo caso. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23089"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23092"/>
         <source>Cannot generate timetable, because for activity with id=%1 you have no allowed home room (from constraints students set home room(s) and teacher home room(s))</source>
         <translation>Impossibile generare un orario perché per l&apos;attività con ID=%1 non ci sono aule disponibili (a causa dei vincoli di aula assegnata a studenti ed insegnanti)</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23111"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23114"/>
         <source>Cannot generate timetable, because for activity with id=%1 you have no allowed preferred room (from preferred room(s) constraints).</source>
         <translation>Impossibile generare l&apos;orario perché l&apos;attività con ID=%1 non ha disponibile alcuna aula preferenziale (per vincoli di aula preferenziale).</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23132"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23135"/>
         <source>Cannot generate timetable, because for activity with id=%1 you have no allowed preferred room (from the allowed number of students and preferred room(s) constraints)</source>
         <translation>Impossibile generare un orario perché per l&apos;attività con ID=%1 non ci sono aule preferenziali disponibili (a causa del numero di studenti consentito e dei vincoli di aula/e preferenziale)</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23481"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23484"/>
         <source>Cannot optimize, because there is a space constraint students set max room changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio gruppo di studenti numero max cambi di aula in un intervallo con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23517"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23520"/>
         <source>Cannot optimize, because there is a space constraint students max room changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio studenti max cambi di aula in un intervallo con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23570"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23573"/>
         <source>Cannot optimize, because there is a space constraint students set max room changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio gruppo di studenti max cambi di aula al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23606"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23609"/>
         <source>Cannot optimize, because there is a space constraint students max room changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio studenti max cambi di aula al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24020"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24023"/>
         <source>Cannot optimize, because there is a space constraint teacher max room changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio insegnante max cambi di aula in un intervallo con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24054"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24057"/>
         <source>Cannot optimize, because there is a space constraint teachers max room changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio insegnanti max cambi di aula in un intervallo con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24107"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24110"/>
         <source>Cannot optimize, because there is a space constraint teacher max room changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio insegnante max cambi di aula al giorno intero in un intervallo con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24141"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24144"/>
         <source>Cannot optimize, because there is a space constraint teachers max room changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio insegnanti max cambi di aula al giorno intero in un intervallo con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25255"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25258"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type teachers max activity tags per day from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo tutti gli/le insegnanti max chiavi attività al giorno da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25312"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25315"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type students max activity tags per day from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo tutti gli/le studenti max chiavi attività al giorno da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25367"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25370"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type teachers max activity tags per real day from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo tutti gli/le insegnanti max chiavi attività al giorno intero da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25424"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25427"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type students max activity tags per real day from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo tutti gli/le studenti max chiavi attività al giorno intero da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25558"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25561"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type room %2 max activity tags per day from set - please correct this.</source>
         <comment>%2 is the room</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo aula %2 max chiavi attività al giorno da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25587"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25590"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type rooms max activity tags per day from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo Aule max chiavi attività al giorno da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25612"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25615"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type room %2 max activity tags per real day from set - please correct this.</source>
         <comment>%2 is the room</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo aula %2 max chiavi attività al giorno intero da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26401"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26404"/>
         <source>Cannot optimize, because there is a space constraint teacher max activities in room with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio insegnante max attività in un&apos;aula con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26414"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26417"/>
         <source>Cannot optimize, because there is a space constraint teacher max activities in room with max activities in room less than 1. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio insegnante max attività in un&apos;aula con max attività minore di 1. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26487"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26490"/>
         <source>Room %1 has not enough slots for home rooms constraints (requested %2, available %3) - please correct that.</source>
         <translation>L&apos;aula %1 non ha abbastanza spazi per i vincoli delle aule assegnate (richiesti %2, disponibili %3) - correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26960"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26963"/>
         <source>Group activities in the initial order item number %1 is ignored, because it contains less than two active activities</source>
         <translation>L&apos;elemento numero %1 di attività aggregate in ordine iniziale sarà ignorato perché contiene meno di due attività attive</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27312"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27315"/>
         <source>nIncompatible: %1</source>
         <translation>Incompatibile: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27315"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27318"/>
         <source>nMinDaysConstraintsBroken: %1</source>
         <translation>VincoloInfrantoNumMinGiorni: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27326"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27329"/>
         <source>End - the order of activities (id-s)</source>
         <translation>Fine - ordine delle attività (id)</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23169"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23172"/>
         <source>Cannot generate timetable, because for activity with id=%1 you have no allowed home room (from the allowed number of students)</source>
         <translation>Impossibile generare un orario perché mancano aule assegnate disponibili per l&apos;attività con ID=%1 (a causa del numero di studenti consentito)</translation>
     </message>
@@ -61056,7 +61063,7 @@ Si prega di modificare i dati di conseguenza e riprovare</translation>
     </message>
     <message>
         <location filename="../src/engine/generate_pre.cpp" line="17337"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22227"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22230"/>
         <source>Please add a constraint of this type with weight 100%.</source>
         <translation>Aggiungi un vincolo di questo tipo con peso del 100%.</translation>
     </message>
@@ -61067,19 +61074,19 @@ Si prega di modificare i dati di conseguenza e riprovare</translation>
     </message>
     <message>
         <location filename="../src/engine/generate_pre.cpp" line="17345"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22235"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22238"/>
         <source>For complete flexibility, you are allowed to remove it (even if this is a wrong idea).</source>
         <translation>Per la massima flessibilità è consentito rimuoverlo (anche se è una mossa sbagliata).</translation>
     </message>
     <message>
         <location filename="../src/engine/generate_pre.cpp" line="17347"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22237"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22240"/>
         <source>Maybe you removed it by mistake from your file.</source>
         <translation>Forse lo si è rimosso per errore dal file.</translation>
     </message>
     <message>
         <location filename="../src/engine/generate_pre.cpp" line="17349"/>
-        <location filename="../src/engine/generate_pre.cpp" line="22239"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22242"/>
         <source>By adding it again, everything should be all right.</source>
         <translation>Aggiungendolo di nuovo, tutto tornerà a posto.</translation>
     </message>
@@ -61096,44 +61103,37 @@ Si prega di modificare i dati di conseguenza e riprovare</translation>
         <translation>Impossible ottimizzare, perché esistono vincoli del tipo &apos; due serie di attività hanno le stesse sezioni&apos; con peso percentuale inferiore a 100.0%. Impostare il peso a 100.0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19469"/>
-        <source>Cannot optimize, because you have a constraint of type &apos;two sets of activities have the same sections&apos; with a different number of active activities between the first and in the second set. The constraint is:
-%1</source>
-        <translation>Impossibile ottimizzare perché esiste un vincolo del tipo &apos;due serie di attività hanno le stesse sezioni&apos; con un numero diverso di attività tra la prima e la seconda serie. Il vincolo è
-%1</translation>
-    </message>
-    <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19542"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19545"/>
         <source>Cannot optimize, because you have a constraint of type &apos;two sets of activities have the same sections&apos; in which the activities are not the same in both sets, having respectively the same students set(s). The constraint is:
 %1</source>
         <translation>Impossibile ottimizzare perché esiste un vincolo del tipo &apos;due serie di attività hanno le stesse sezioni&apos; con attività diverse nelle due serie che però si riferiscono allo stesso gruppo di studenti. Il vincolo è
 %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19561"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19564"/>
         <source>Cannot optimize, because you have a constraint of type &apos;two sets of activities have the same sections&apos; in which there are activities with different durations. The durations of all the activities in such a constraint should be equal. The constraint is:
 %1</source>
         <translation>Impossibile ottimizzare perché esiste un vincolo del tipo &apos;due serie di attività hanno le stesse sezioni&apos; con attività di diversa durata. Le durate di tutte le attività in questo vincolo devono essere uguali. Il vincolo è
 %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19733"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19736"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities pair of mutually exclusive time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossible ottimizzare, perché esistono vincoli del tipo &apos; attività coppia di ore mutuamente esclusive&apos; con peso percentuale inferiore a 100.0%. Impostare il peso a 100.0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19784"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19787"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities pair of mutually exclusive sets of time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossible ottimizzare, perché esistono vincoli del tipo Attività due insiemi di ore mutuamente esclusivi con peso percentuale inferiore a 100.0%. Impostare il peso a 100.0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19893"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19896"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities max activity tags from set in selected time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;max chiavi attività da un elenco in ore selezionate&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19923"/>
-        <location filename="../src/engine/generate_pre.cpp" line="19940"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19926"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19943"/>
         <source>The constraint is:
 %1</source>
         <comment>%1 is the description of the constraint</comment>
@@ -61141,128 +61141,128 @@ Si prega di modificare i dati di conseguenza e riprovare</translation>
 %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19938"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19941"/>
         <source>The activity is included in the list of activities of the constraint, but this activity cannot affect this constraint.</source>
         <translation>L&apos;attività è compresa nella lista di attività del vincolo, ma questa attività non condiziona il vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20206"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20209"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities max total number of students in selected time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;attività max numero totale di studenti in ore selezionate&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25226"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25229"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type teacher %2 max activity tags per day from set - please correct this.</source>
         <comment>%2 is the teacher</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo insegnante %2 max chiavi attività al giorno da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25282"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25285"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type students set %2 max activity tags per day from set - please correct this.</source>
         <comment>%2 is the students set</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo gruppo di studenti %2 max chiavi attività al giorno da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25338"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25341"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type teacher %2 max activity tags per real day from set - please correct this.</source>
         <comment>%2 is the teacher</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo insegnante %2 max chiavi attività al giorno intero da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25394"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25397"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type students set %2 max activity tags per real day from set - please correct this.</source>
         <comment>%2 is the students set</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo gruppo di studenti %2 max chiavi attività al giorno intero da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25640"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25643"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type rooms max activity tags per real day from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione di chiavi del vincolo del tipo aule max chiavi attività al giorno intero da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25693"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25696"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type rooms max activity tags per week from set - please correct this.</source>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione nel vincolo del tipo Aule max chiavi attività la settimana da un elenco. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25719"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25722"/>
         <source>Room %1 is virtual, but it has attached to it a number of %2 constraints of type room(s) max activity tags per day from set. It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not appear in any set of real rooms of any virtual room. Please correct this.</source>
         <comment>%1 is the room, %2 is the count of the attached constraints of this type for this room</comment>
         <translation>L&apos;aula %1 è virtuale, ma è collegata a %2 vincoli del tipo Aula/e max chiavi attività al giorno da un elenco. FET non può calcolare l&apos;orario in questo caso. Ogni vincolo di questo tipo deve essere associato solo ad un&apos;aula reale, che non deve nemmeno comparire in nessun gruppo di aule parte di aule virtuali. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25740"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25743"/>
         <source>Room %1 is real, it has attached to it a number of %2 constraints of type room(s) max activity tags per day from set, and it appears in a set of real rooms of these virtual rooms: %3. It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not appear in any set of real rooms of any virtual room. Please correct this.</source>
         <comment>%1 is the room, %2 is the count of the attached constraints of this type for this room, %3 is the list of virtual rooms which include the real room %1 in at least one of their sets</comment>
         <translation>L&apos;aula %1 è reale, è collegata a %2 vincoli del tipo Aula/e max chiavi attività al giorno da un elenco e compare in un gruppo di aule in queste aule virtuali: %3. FET non può calcolare l&apos;orario in questo caso. Ogni vincolo di questo tipo deve essere associato solo ad un&apos;aula reale, che non deve nemmeno comparire in nessun gruppo di aule parte di aule virtuali. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25760"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25763"/>
         <source>Room %1 is virtual, but it has attached to it a number of %2 constraints of type room(s) max activity tags per real day from set. It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not appear in any set of real rooms of any virtual room. Please correct this.</source>
         <comment>%1 is the room, %2 is the count of the attached constraints of this type for this room</comment>
         <translation>L&apos;aula %1 è virtuale, ma è collegata a %2 vincoli del tipo Aula/e max chiavi attività al giorno intero da un elenco. FET non può calcolare l&apos;orario in questo caso. Ogni vincolo di questo tipo deve essere associato solo ad un&apos;aula reale, che non deve nemmeno comparire in nessun gruppo di aule parte di aule virtuali. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25781"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25784"/>
         <source>Room %1 is real, it has attached to it a number of %2 constraints of type room(s) max activity tags per real day from set, and it appears in a set of real rooms of these virtual rooms: %3. It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not appear in any set of real rooms of any virtual room. Please correct this.</source>
         <comment>%1 is the room, %2 is the count of the attached constraints of this type for this room, %3 is the list of virtual rooms which include the real room %1 in at least one of their sets</comment>
         <translation>L&apos;aula %1 è reale, è collegata a %2 vincoli del tipo Aula/e max chiavi attività al giorno intero da un elenco e compare in un gruppo di aule in queste aule virtuali: %3. FET non può calcolare l&apos;orario in questo caso. Ogni vincolo di questo tipo deve essere associato solo ad un&apos;aula reale, che non deve nemmeno comparire in nessun gruppo di aule parte di aule virtuali. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25801"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25804"/>
         <source>Room %1 is virtual, but it has attached to it a number of %2 constraints of type room(s) max activity tags per week from set. It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not appear in any set of real rooms of any virtual room. Please correct this.</source>
         <comment>%1 is the room, %2 is the count of the attached constraints of this type for this room</comment>
         <translation>L&apos;aula %1 è virtuale, ma è collegata a %2 vincoli del tipo Aula/e max chiavi attività la settimana da un elenco. FET non può calcolare l&apos;orario in questo caso. Ogni vincolo di questo tipo deve essere associato solo ad un&apos;aula reale, che non deve nemmeno comparire in nessun gruppo di aule parte di aule virtuali. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25822"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25825"/>
         <source>Room %1 is real, it has attached to it a number of %2 constraints of type room(s) max activity tags per week from set, and it appears in a set of real rooms of these virtual rooms: %3. It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not appear in any set of real rooms of any virtual room. Please correct this.</source>
         <comment>%1 is the room, %2 is the count of the attached constraints of this type for this room, %3 is the list of virtual rooms which include the real room %1 in at least one of their sets</comment>
         <translation>L&apos;aula %1 è reale, è collegata a %2 vincoli del tipo Aula/e max chiavi attività la settimana da un elenco e compare in un gruppo di aule in queste aule virtuali: %3. FET non può calcolare l&apos;orario in questo caso. Ogni vincolo di questo tipo deve essere associato solo ad un&apos;aula reale, che non deve nemmeno comparire in nessun gruppo di aule parte di aule virtuali. Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25858"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25861"/>
         <source>Activity with id=%1 (%2) has no allowed slot - please correct that.</source>
         <comment>%1 is the id of the activity, %2 is the detailed description of the activity.</comment>
         <translation>L&apos;attività con ID=%1 (%2) non ha nessuna ora consentita - correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26074"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26077"/>
         <source>Cannot optimize, because there is a space constraint building min one activity in each available time slot with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio Edificio min 1 attività in ogni ora con peso minore di 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26094"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26097"/>
         <source>Cannot optimize, because there is a space constraint buildings min one activity in each available time slot with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio Edifici min 1 attività in ogni ora con peso minore di 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26157"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26160"/>
         <source>Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot and you have at least a virtual room. To use these constraints all rooms must be real (not virtual). Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste almeno un vincolo di spazio Aula/e min 1 attività per ogni ora ed esiste almeno un&apos;aula virtuale. Per usare questo vincolo tutte le aule devono essere reali (non virtuali). Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26171"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26174"/>
         <source>Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot and room %1 is not in a building. To use these constraints each room must be in a certain building. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste almeno un vincolo di spazio Aula/e min 1 attività per ogni ora e l&apos;aula %1 non è in un edificio. Per usare questo vincolo tutte le aule devono essere in un edificio. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26195"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26198"/>
         <source>Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot and you have activity id %1 which has no related preferred room(s) constraint(s) with weight 100%. To use these constraints each activity must have at least an associated preferred room(s) constraint (not home room(s)) with weight 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste almeno un vincolo di spazio Aula/e min 1 attività per ogni ora e l&apos;attività con ID %1 non ha vincoli collegati di aula/e preferita/e con peso 100%. Per usare questo vincolo tutte le aule devono avere almeno un vincolo collegato di aula/e preferita/e con peso 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26261"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26264"/>
         <source>Cannot optimize, because you have a space constraint building(s) min one activity in each available time slot affecting building %1 and it is impossible to respect this constraint for this building, because the total duration of activities possibly being scheduled in this building by preferred room(s) constraints is %2, which is less than the total number of available hours per week for this building, which is %3. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio Aula/e min 1 attività per ogni ora che riguarda l&apos;edificio %1 ma è impossibile rispettare questo vincolo, perché la durata totale delle attività programmabili in questo edificio ricavata dai vincoli di aula/e preferenziale/i è %2, che è minore del totale delle ore settimanali disponibili per questo edificio che è %3. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26281"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26284"/>
         <source>Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot and it is impossible to respect this(these) constraint(s), because the total duration of activities which will possibly be scheduled in an affected building is %1, which is less than the total number of available hours per week for the affected buildings, which is %2. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste almeno un vincolo di spazio Aula/e min 1 attività per ogni ora ma è impossibile rispettare questo vincolo, perché la durata totale delle attività programmabili in un edificio è %1, che è minore del totale delle ore settimanali disponibili per l&apos;edificio che è %2. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26305"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26308"/>
         <source>Cannot optimize, because you have a space constraint building(s) min one activity in each available time slot affecting building %1 and it is impossible to respect this constraint for this building, because the building has no room(s). Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio Aula/e min 1 attività per ogni ora che riguarda l&apos;edificio %1 ma è impossibile rispettare questo vincolo, perché l&apos;edificio non ha aule. Correggere e riprovare</translation>
     </message>
@@ -61405,17 +61405,17 @@ Si prega di modificare i dati di conseguenza e riprovare</translation>
         <translation>Impossibile ottimizzare, perché esistono vincoli Studenti intervallo pomeridiano max giorni a settimana con peso (percentuale) inferiore a 100. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19836"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19839"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities occupy max time slots from selection&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare perché il vincolo Numero max di ore occupate da una selezione di attività ha peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19984"/>
+        <location filename="../src/engine/generate_pre.cpp" line="19987"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities occupy min time slots from selection&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;attività occupano min ore da una selezione&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="19998"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20001"/>
         <source>Cannot optimize, because you have a constraint of type &apos;activities occupy min time slots from selection&apos; with the number of selected slots being %1, but the number of requested minimum slots is %2, which is greater - impossible. The constraint is:
 %3
 Please correct and try again.</source>
@@ -61424,7 +61424,7 @@ Please correct and try again.</source>
 Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20019"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20022"/>
         <source>Cannot optimize, because you have a constraint of type &apos;activities occupy min time slots from selection&apos; with the total duration of the selected activities being %1, but the number of requested minimum slots is %2, which is greater - impossible. The constraint is:
 %3
 Please correct and try again.</source>
@@ -61433,32 +61433,32 @@ Please correct and try again.</source>
 Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20076"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20079"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities max simultaneous in selected time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare perché il vincolo &quot;max attività simultanee in ore selezionate&quot; ha peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20126"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20129"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities min simultaneous in selected time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;min attività simultanee in ore selezionate&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20271"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20274"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;max total activities from set in selected time slots&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;max attività da un elenco in ore selezionate&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20326"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20329"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities max in a term&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;max attività in un periodo&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20371"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20374"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities min in a term&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;min attività in un periodo&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20401"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20404"/>
         <source>Cannot optimize, because you have a constraint of type &apos;activities min in a term&apos; which is impossible to satisfy. The number of activities in the constraint is less than the minimum number of activities allowed in a term x the number of terms (the constraint does not allow empty terms). The constraint is:
 %1
 Please correct and try again.</source>
@@ -61467,117 +61467,117 @@ Please correct and try again.</source>
 Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20449"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20452"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities occupy max terms&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;attività occupano periodi massimi&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20491"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20494"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students set min gaps between ordered pair of activity tags&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;gruppi di studenti min ore frapposte tra una coppia ordinata di chiavi attività&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20538"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20541"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;students set min %2 gaps between ordered pair of activity tags %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;gruppo di studenti min %2 ore frapposte tra la coppie ordinate di chiavi attività %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20563"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20566"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students min gaps between ordered pair of activity tags&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;studenti min ore frapposte tra coppie ordinate di chiavi attività&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20610"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20613"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;students min %2 gaps between ordered pair of activity tags %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &apos;studenti min %2 ore frapposte tra la coppie ordinate di chiavi attività %3 e %4&apos;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20650"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20653"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students set min gaps between activity tag&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;gruppi di studenti min ore frapposte tra chiavi attività&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20701"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20704"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;students min gaps between activity tag&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;studenti min ore frapposte tra chiavi attività&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20767"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20770"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teacher min gaps between ordered pair of activity tags&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnante min ore frapposte tra coppie ordinate di chiavi attività&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20813"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20816"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;teacher min %2 gaps between ordered pair of activity tags %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &quot;insegnante min %2 ore frapposte tra coppie ordinate di chiavi attività %3 e %4&quot;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20838"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20841"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teachers min gaps between ordered pair of activity tags&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &apos;insegnanti min ore frapposte tra coppie ordinate di chiavi attività&apos; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20885"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20888"/>
         <source>Cannot optimize, because the activity with id %1 has both the first and the second activity tags of the constraint of type &apos;teachers min %2 gaps between ordered pair of activity tags %3 and %4&apos;. Please correct and try again.</source>
         <translation>Impossibile ottimizzare, perché l&apos;attività con ID %1 ha sia la prima che la seconda chiave attività del vincolo di tipo &quot;insegnanti min %2 ore frapposte tra la coppie ordinate di chiavi attività %3 e %4&quot;. Correggere e riprovare.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20925"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20928"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teacher min gaps between activity tag&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnante min ore frapposte tra chiavi attività&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="20975"/>
+        <location filename="../src/engine/generate_pre.cpp" line="20978"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;teachers min gaps between activity tag&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare, perché esistono vincoli di tipo &quot;insegnanti min ore frapposte tra chiavi attività&quot; con peso (percentuale) inferiore al 100,0%. Impostare il peso al 100,0% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22184"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22187"/>
         <source>Cannot optimize, because you have constraint(s) of type &apos;activities same room if consecutive&apos; with weight (percentage) below 100.0%. Please make the weight 100.0% and try again</source>
         <translation>Impossibile ottimizzare perché il vincolo di attività che occupano la stessa aula se consecutive ha peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22225"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22228"/>
         <source>Cannot generate, because you do not have a constraint of type basic compulsory space or its weight is lower than 100.0%.</source>
         <translation>Impossibile generare, perché manca un vincolo di spazio di base obbligatorio, oppure esiste, ma ha un peso inferiore al 100%.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22229"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22232"/>
         <source>You can add this constraint from the menu Data -&gt; Space constraints -&gt; Miscellaneous -&gt; Basic compulsory space constraints.</source>
         <translation>Puoi aggiungere un vincolo di questo tipo dal menu Dati / Vincoli di spazio / Vari / Vincoli di spazio obbligatori.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22834"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22837"/>
         <source>Cannot generate the timetable, because you have a preferred room constraint for the activity with id=%1 which specifies a real rooms list which does not have the same number of elements as the number of sets of real rooms for the preferred virtual room (%2). Please correct this.</source>
         <translation>Impossibile generare l&apos;orario, perché esiste un vincolo di aula preferito per l&apos;attività con ID=%1 che specifica un elenco di aule reali che non ha lo stesso numero di elementi del numero di insiemi di aule reali per l&apos;aula virtuale preferita (%2). Correggere.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="22856"/>
+        <location filename="../src/engine/generate_pre.cpp" line="22859"/>
         <source>Cannot generate the timetable, because you have more preferred room constraints for the activity with id=%1 which specify one or more lists of real rooms whose resultant real rooms list does not have the same number of elements as the number of sets of real rooms for the preferred virtual room (%2). Please correct this.</source>
         <translation>Impossibile generare l&apos;orario, perché ci sono più vincoli di aula preferiti per l&apos;attività con ID=%1 che specificano uno o più elenchi di aule reali il cui elenco di aule reali risultante non ha lo stesso numero di elementi del numero di insiemi di aule reali per l&apos;aula virtuale preferita (%2). Si prega di correggere questo.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23203"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23206"/>
         <source>Cannot generate the timetable, because for activity with id=%1 you have no allowed preferred room (considering rooms&apos; capacities and constraints preferred room(s) with 100.0% weight percentage)</source>
         <translation>Impossibile generare un orario perché per l&apos;attività con ID=%1 non ci sono aule preferenziali disponibili (a causa della capacità delle aule e di vincoli di aula/e preferenziale con peso del 100%)</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23238"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23241"/>
         <source>Cannot optimize, because there is a space constraint students set max building changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di numero max di cambio di edificio per gruppo di studenti con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23262"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23265"/>
         <source>Cannot optimize, because there is a space constraint students max building changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di numero max di cambi di edificio per tutti gli/le studenti al giorno con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23303"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23306"/>
         <source>Cannot optimize, because there is a space constraint students set max building changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio gruppi di studenti max cambi di edificio al giorno in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23339"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23342"/>
         <source>Cannot optimize, because there is a space constraint students max building changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio tutti gli/le studenti max cambi di edificio al giorno in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
@@ -61608,272 +61608,272 @@ Correggere e riprovare.</translation>
         <translation>Impossibile ottimizzare, perché esiste un vincolo gruppo di studenti min ore al pomeriggio per il sottogruppo %1 ma non anche min ore giornaliere per esso. Si prega di aggiungere un vincolo studenti (gruppo) min ore giornaliere per questo sottogruppo.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23392"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23395"/>
         <source>Cannot optimize, because there is a space constraint students set max building changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio gruppi di studenti max cambi di edificio al giorno intero in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23428"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23431"/>
         <source>Cannot optimize, because there is a space constraint students max building changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio tutti gli/le studenti max cambi di edificio al giorno intero in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23657"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23660"/>
         <source>Cannot optimize, because there is a space constraint students set max building changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di numero max di cambio di edificio per gruppo di studenti a settimana con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23681"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23684"/>
         <source>Cannot optimize, because there is a space constraint students max building changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di numero max di cambi di edificio per tutti gli/le studenti a settimana con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23720"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23723"/>
         <source>Cannot optimize, because there is a space constraint students set min gaps between building changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio Gruppo di studenti min ore frapposte tra cambi di edificio con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23744"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23747"/>
         <source>Cannot optimize, because there is a space constraint students min gaps between building changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di min ore frapposte tra cambi di edificio per gruppo di studenti con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23783"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23786"/>
         <source>Cannot optimize, because there is a space constraint teacher max building changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di numero max di cambi di edificio per insegnante al giorno con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23805"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23808"/>
         <source>Cannot optimize, because there is a space constraint teachers max building changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio per tutti gli/le insegnanti numero max di cambi di edificio al giorno con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23846"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23849"/>
         <source>Cannot optimize, because there is a space constraint teacher max building changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio insegnante max cambi di edificio al giorno in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23880"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23883"/>
         <source>Cannot optimize, because there is a space constraint teachers max building changes per day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio tutti gli/le insegnanti max cambi di edificio al giorno in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23933"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23936"/>
         <source>Cannot optimize, because there is a space constraint teacher max building changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio insegnante max cambi di edificio al giorno intero in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="23967"/>
+        <location filename="../src/engine/generate_pre.cpp" line="23970"/>
         <source>Cannot optimize, because there is a space constraint teachers max building changes per real day in hourly interval with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, esiste un vincolo di spazio tutti gli/le insegnanti max cambi di edificio al giorno intero in un intervallo con peso minore del 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24192"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24195"/>
         <source>Cannot optimize, because there is a space constraint teacher max building changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio insegnante numero max di cambi di edificio a settimana con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24214"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24217"/>
         <source>Cannot optimize, because there is a space constraint teachers max building changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio per tutti gli/le insegnanti numero max di cambi di edificio a settimana con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24253"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24256"/>
         <source>Cannot optimize, because there is a space constraint teacher min gaps between building changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio di min ore frapposte tra cambi di edificio per un/a insegnante con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24275"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24278"/>
         <source>Cannot optimize, because there is a space constraint teachers min gaps between building changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare perché c&apos;è un vincolo di spazio per tutti gli/le insegnanti min ore frapposte tra cambi di edificio con peso inferiore al 100%. Impostare il peso al 100% e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24314"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24317"/>
         <source>Cannot optimize, because there is a space constraint students set max room changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio gruppo di studenti numero max di cambi di aula al giorno con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24338"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24341"/>
         <source>Cannot optimize, because there is a space constraint students max room changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio per gli studenti che possono cambiare aula al giorno con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24377"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24380"/>
         <source>Cannot optimize, because there is a space constraint students set max room changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio gruppo di studenti numero max di cambi di aula a settimana con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24401"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24404"/>
         <source>Cannot optimize, because there is a space constraint students max room changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio, gli studenti possono cambiare aula a settimana con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24440"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24443"/>
         <source>Cannot optimize, because there is a space constraint students set min gaps between room changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio Gruppo di studenti min ore frapposte tra cambi di aula con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24464"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24467"/>
         <source>Cannot optimize, because there is a space constraint students min gaps between room changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio Tutti gli/le studenti min ore frapposte tra cambi di aula con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24503"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24506"/>
         <source>Cannot optimize, because there is a space constraint teacher max room changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio insegnante numero max di cambi di aula al giorno con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24525"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24528"/>
         <source>Cannot optimize, because there is a space constraint teachers max room changes per day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio per tutti gli/le insegnanti che cambiano le aule al giorno con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24564"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24567"/>
         <source>Cannot optimize, because there is a space constraint teacher max room changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio insegnante numero max di cambi di aula a settimana con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24586"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24589"/>
         <source>Cannot optimize, because there is a space constraint teachers max room changes per week with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio max cambi di aula a settimana per tutti gli/le insegnanti con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24625"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24628"/>
         <source>Cannot optimize, because there is a space constraint teacher min gaps between room changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio Insegnante min ore frapposte tra cambi di aula con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24647"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24650"/>
         <source>Cannot optimize, because there is a space constraint teachers min gaps between room changes with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio Tutti gli/le insegnanti min ore frapposte tra cambi di aula con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24686"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24689"/>
         <source>Cannot optimize, because there is a space constraint teacher max room changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio insegnante numero max di cambi di aula al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24708"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24711"/>
         <source>Cannot optimize, because there is a space constraint teachers max room changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio per tutti gli/le insegnanti numero max di cambi di aula al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24747"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24750"/>
         <source>Cannot optimize, because there is a space constraint students set max room changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio gruppo di studenti numero max di cambi di aula al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24771"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24774"/>
         <source>Cannot optimize, because there is a space constraint students max room changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio max cambi di aula al giorno intero per tutti gli/le studenti con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24810"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24813"/>
         <source>Cannot optimize, because there is a space constraint teacher max building changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio insegnante numero max di cambi di edifici al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24832"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24835"/>
         <source>Cannot optimize, because there is a space constraint teachers max building changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio max cambi di edificio al giorno intero per tutti gli/le insegnanti con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24871"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24874"/>
         <source>Cannot optimize, because there is a space constraint students set max building changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste un vincolo di spazio gruppo di studenti numero max cambi di edificio al giorno intero con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="24895"/>
+        <location filename="../src/engine/generate_pre.cpp" line="24898"/>
         <source>Cannot optimize, because there is a space constraint students max building changes per real day with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio max cambi di edificio al giorno intero per tutti gli/le studenti con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25958"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25961"/>
         <source>Cannot optimize, because there is a space constraint room max activities per teacher with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio aula max attività per insegnante con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25971"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25974"/>
         <source>Cannot optimize, because there is a space constraint room max activities per teacher with max activities per teacher less than 1. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio aula max attività per insegnante con max attività minore di 1. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25994"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25997"/>
         <source>Cannot optimize, because there is a space constraint rooms max activities per teacher with weight under 100%. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché c&apos;è un vincolo di spazio tutte le aule max attività per insegnante con un peso inferiore al 100%. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26007"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26010"/>
         <source>Cannot optimize, because there is a space constraint rooms max activities per teacher with max activities per teacher less than 1. Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché vi è un vincolo di spazio tutte le aule max attività per insegnante con max attività minore di 1. Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26038"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26041"/>
         <source>Cannot optimize, because you have at least a space constraint room(s) max activities per teacher and you have at least a virtual room. To use these constraints all rooms must be real (not virtual). Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste almeno un vincolo di spazio Aula/e max attività per insegnante ed esiste almeno un&apos;aula virtuale. Per usare questo vincolo tutte le aule devono essere reali (non virtuali). Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="26448"/>
+        <location filename="../src/engine/generate_pre.cpp" line="26451"/>
         <source>Cannot optimize, because you have at least a space constraint teacher max activities in room and you have at least a virtual room. To use this constraint all rooms must be real (not virtual). Please correct and try again</source>
         <translation>Impossibile ottimizzare, perché esiste almeno un vincolo di spazio Insegnante max attività in un&apos;aula ed esiste almeno un&apos;aula virtuale. Per usare questo vincolo tutte le aule devono essere reali (non virtuali). Correggere e riprovare</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27264"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27267"/>
         <source>This is the initial evaluation order of activities computed by FET. If the generation gets stuck after a certain number of activities, please check the activity corresponding to this number+1. You might find errors in your input.</source>
         <translation>Questo è l&apos;ordine iniziale di valutazione delle attività computate da FET. Se la generazione si blocca dopo un certo numero di attività, controlla l&apos;attività corrispondente a questo numero + 1. Dovresti riscontrare un errore tra i dati in ingresso.</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27268"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27271"/>
         <source>The initial order of activities (id-s):</source>
         <translation>Ordine iniziale delle attività (id):</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27273"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27276"/>
         <source>No: %1</source>
         <comment>Number</comment>
         <translatorcomment>Numero</translatorcomment>
         <translation>No: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27277"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27280"/>
         <source>Id: %1</source>
         <comment>Id of activity</comment>
         <translatorcomment>Id dell&apos;attività</translatorcomment>
         <translation>ID:%1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27294"/>
-        <location filename="../src/engine/generate_pre.cpp" line="27296"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27297"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27299"/>
         <source>Duration: %1</source>
         <translation>Durata: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27301"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27304"/>
         <source>Teachers: %1</source>
         <translation>Insegnanti: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27303"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27306"/>
         <source>Subject: %1</source>
         <translation>Materia: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27306"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27309"/>
         <source>Activity tags: %1</source>
         <translation>Chiavi dell&apos;attività: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27308"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27311"/>
         <source>Students: %1</source>
         <translation>Studenti: %1</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="27320"/>
+        <location filename="../src/engine/generate_pre.cpp" line="27323"/>
         <source>(grouped with id %1)</source>
         <translation>(raggruppate con id %1)</translation>
     </message>
     <message>
-        <location filename="../src/engine/generate_pre.cpp" line="25665"/>
+        <location filename="../src/engine/generate_pre.cpp" line="25668"/>
         <source>Activity with id=%1 has more than one activity tag from the set of activity tags of your constraint of type room %2 max activity tags per week from set - please correct this.</source>
         <comment>%2 is the room</comment>
         <translation>L&apos;attività con ID=%1 ha più di una chiave attività nella selezione nel vincolo del tipo Aula %2 max chiavi attività la settimana da un elenco. Correggere.</translation>
@@ -70455,12 +70455,12 @@ Inserire il nuovo peso percentuale:</translation>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8286"/>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8297"/>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8363"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9420"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9507"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9651"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9718"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9732"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9860"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9462"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9549"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9693"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9760"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9774"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9902"/>
         <source>FET information</source>
         <translation>FET - Informazione</translation>
     </message>
@@ -71076,21 +71076,69 @@ Inserire il nuovo peso percentuale:</translation>
         <translation>Mostra collegati</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9078"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9110"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9079"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9111"/>
         <source>Note: an affected activity is not allowed to be placed overlapping more than one set of selected time slots.</source>
         <translation>Nota: non è consentito che una delle attività coinvolte copra più di uno degli insiemi di ore selezionate.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9143"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9144"/>
         <source>To use this constraint, you need to specify a set of activities, a set of activity tags, a set of time slots, and the maximum number of activity tags - from the set of selected activity tags that also belong to the selected activities - which are allowed in all the selected time slots.</source>
         <translation>Per usare questo vincolo si deve specificare un gruppo di attività, un elenco di chiavi attività, un elenco di ore e il massimo numero di chiavi attività - dall&apos;elenco di chiavi, che appartengono alle attività indicate - che sono richieste in tutte le ore selezionate.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9149"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9150"/>
         <source>Note about the filters for activity tags: there are two such filters in this dialog: the first one (unlabeled) is for filtering the constraints by their activities, and the second one, labeled &apos;Selected&apos;, is for filtering the constraints by their activity tags.</source>
         <comment>&apos;Selected&apos; refers to activity tags.</comment>
         <translation>Nota a proposito dei filtri per chiavi attività: ci sono due filtri in questa finestra; il primo (senza contrassegno) filtra i vincoli in base alle attività associate; il secondo (chiamato &apos;Selezione&apos;) filtra i vincoli in base alle chiavi attività associate.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9273"/>
+        <source>A single early morning gap means that on a certain real day the affected students begin their activities at the second available morning hour.</source>
+        <translation>Un&apos;ora buca singola al mattino presto significa che in un certo giorno intero gli studenti indicati iniziano le loro attività alla seconda ora del mattino.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9276"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9302"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9330"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9362"/>
+        <source>More details:</source>
+        <translation>Dettagli:</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9278"/>
+        <source>This constraint is useful if you want to avoid small chunks of free time at the beginning of the mornings. A gap is defined as a single empty FET hour at the first hour of one morning, immediately followed by at least one activity, completely ignoring the breaks and not available slots. Note that two consecutive single gaps are not considered a &apos;gap&apos;.</source>
+        <translation>Questo vincolo è utile se si vogliono evitare piccoli raggruppamenti di ore vuote a inizio delle mattine. Un buco è una ora FET singola vuota a inizio di una mattina, seguita immediatamente da almeno un&apos;attività, senza tener conto di ore buche/intervalli e ore non disponibili. Si noti che due ore vuote consecutive non vengono considerate come ore buche.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9298"/>
+        <source>A single early afternoon gap means that on a certain real day the affected students begin their afternoon activities at the second available afternoon hour.</source>
+        <translation>Un&apos;ora buca singola il pomeriggio presto significa che in un certo giorno intero gli studenti indicati iniziano le attività del pomeriggio alla seconda ora pomeridiana.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9304"/>
+        <source>This constraint is useful if you want to avoid small chunks of free time at the beginning of the afternoons. A gap is defined as a single empty FET hour at the first hour of one afternoon, immediately followed by at least one activity, completely ignoring the breaks and not available slots. Note that two consecutive single gaps are not considered a &apos;gap&apos;.</source>
+        <translation>Questo vincolo è utile se si vogliono evitare piccoli raggruppamenti di ore vuote a inizio dei pomeriggi. Un buco è una ora FET singola vuota a inizio di un pomeriggio, seguita immediatamente da almeno un&apos;attività, senza tener conto di ore buche/intervalli e ore non disponibili. Si noti che due ore vuote consecutive non vengono considerate come ore buche.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9324"/>
+        <source>A single gap between morning and afternoon means that on a certain real day the affected students: 1) have an activity on the last available morning hour, are free on the first available afternoon hour, and have an activity on the second available afternoon hour, or 2) have an activity on the penultimate available morning hour, are free on the last available morning hour, and have an activity on the first available afternoon hour.</source>
+        <translation>Un&apos;ora buca singola tra mattino e pomeriggio significa che in un dato giorno intero gli studenti interessati 1) hanno un&apos;attività nell&apos;ultima ora del mattino, sono liberi nella prima ora del pomeriggio e hanno un&apos;attività alla seconda ora del pomeriggio; oppure 2) hanno un&apos;attività nella penultima ora del mattino, sono liberi all&apos;ultima ora del mattino e hanno un&apos;attività nella prima ora del pomeriggio.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9332"/>
+        <source>This constraint is useful if you want to avoid small chunks of free time between the mornings and afternoons. A gap is defined as a single empty FET hour between a morning and an afternoon, where the previous hour is occupied by a morning activity and the next hour is occupied by an afternoon activity, completely ignoring the breaks and not available slots. Note that two consecutive single gaps are not considered a &apos;gap&apos;.</source>
+        <translation>Questo vincolo è utile se si vogliono evitare piccoli raggruppamenti di ore vuote tra mattino e pomeriggio. Un buco è una ora FET singola tra mattino e pomeriggio, in cui l&apos;ora precedente è occupata da un&apos;attività mattutina e la seguente da un&apos;ora pomeridiana, senza tener conto di ore buche/intervalli e ore non disponibili.  Si noti che due ore vuote consecutive non vengono considerate come ore buche.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9359"/>
+        <source>A single early gap means that on a certain day the affected teacher(s)/students (set) begin their activities at the second available hour.</source>
+        <translation>Un&apos;ora buca singola al mattino presto significa che in un certo giorno intero gli/le insegnanti/studenti indicati iniziano le loro attività alla seconda ora. del mattino.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9364"/>
+        <source>This constraint is useful if you want to avoid small chunks of free time at the beginning of the days. A gap is defined as a single empty FET hour at the first hour of one day, immediately followed by at least one activity, completely ignoring the breaks and not available slots. Note that two consecutive single gaps are not considered a &apos;gap&apos;.</source>
+        <translation>Questo vincolo è utile se si vogliono evitare piccoli raggruppamenti di ore vuote a inizio delle mattine. Un buco è una ora FET singola vuota a inizio di una mattina, seguita immediatamente da almeno un&apos;attività, senza tener conto di ore buche/intervalli e ore non disponibili. Si noti che due ore vuote consecutive non vengono considerate come ore buche.</translation>
     </message>
     <message>
         <location filename="../src/interface/listtimeconstraints.cpp" line="182"/>
@@ -71196,7 +71244,7 @@ Inserire il nuovo peso percentuale:</translation>
     </message>
     <message>
         <location filename="../src/interface/listtimeconstraints.cpp" line="7954"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9732"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9774"/>
         <source>Invalid selected constraint</source>
         <translation>Vincolo selezionato non valido</translation>
     </message>
@@ -71231,47 +71279,42 @@ Inserire il nuovo peso percentuale:</translation>
         <translation>FET - Avvertenza</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9172"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9173"/>
         <source>The number of days between two activities is considered to be the absolute difference of the index numbers of their days. For instance, if A1 is placed on Monday and A2 is placed on Wednesday, the number of days between them is, considering Monday the first day of the week and Wednesday the third day of the week, 3 - 1 = 2.</source>
         <translation>Il numero di giorni tra due attività è calcolato come il valore assoluto della differenza tra i numeri indice dei giorni. Ad esempio, se A1 è il lunedì e A2 il mercoledì, il numero di giorni tra loro è calcolato considerando lunedì primo giorno della settimana e mercoledì terzo: 3 - 1 = 2.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9178"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9179"/>
         <source>For instance, if the activities are A1, A2, A3, and A4, and max days is 3, over an 8 days FET &apos;week&apos;, an accepted solution could be: A1, empty, A2, A3, empty, empty, A4, empty.</source>
         <translation>Ad esempio, se le attività sono A1, A2, A3 e A4 e max giorni è 3 in una settimana FET di 8 giorni, una soluzione accettabile potrebbe essere: A1, vuoto, A2, A3, vuoto, vuoto, A4, vuoto.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9185"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9186"/>
         <source>&apos;Circular&apos; means that FET will also check the number of days between the last activity of the week and the first one, as if the FET week would be repeated without any day of pause.</source>
         <translation>&apos;Circolare&apos; significa che FET controllerà anche il numero di giorni tra l&apos;ultima attività della settimana e la prima, come se la settimana FET fosse ripetuta senza giorni di pausa in mezzo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9303"/>
-        <source>A single gap between morning and afternoon means that on a certain real day the affected students: 1) have an activity on the last morning hour, are free on the first afternoon hour, and have an activity on the second afternoon hour, or 2) have an activity on the penultimate morning hour, are free on the last morning hour, and have an activity on the first afternoon hour.</source>
-        <translation>Un&apos;ora buca singola tra mattino e pomeriggio significha che in un certo giorno intero gli studenti indicati: 1) hanno un&apos;attività nell&apos;ultima ora del mattino, sono liberi nella prima del pomeriggio e hanno un&apos;attività nella seconda del pomeriggio OPPURE 2) hanno un&apos;attività alla penultima ora del mattino, sono liberi all&apos;ultima del mattino e hanno un&apos;attività alla prima del pomeriggio.</translation>
-    </message>
-    <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9784"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9826"/>
         <source>Changed a constraint&apos;s comments.</source>
         <comment>The user changed the constraint&apos;s comments</comment>
         <translation>Cambiati i commenti di un vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9785"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9827"/>
         <source>Constraint before:</source>
         <comment>The detailed description of a constraint before the change.</comment>
         <translation>Vincolo prima:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9789"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9831"/>
         <source>Comments after:</source>
         <comment>The comments of the constraint were changed to this new value (Comments after).</comment>
         <translation>Commenti dopo:</translation>
     </message>
     <message>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8472"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9601"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9667"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9643"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9709"/>
         <source>FET confirmation</source>
         <translation>FET - Conferma</translation>
     </message>
@@ -71297,48 +71340,48 @@ Inserire il nuovo peso percentuale:</translation>
         <translation>IMPORTANTE: dopo aver aggiunto questi vincoli, è necessario (pena la mancata generazione dell&apos;orario) rimuovere i vincoli ridondanti Min giorni tra attività con peso &lt; 100%. Se si è sicuri che non ci sono vincoli di questo tipo il passaggio può essere saltato ma non può far male farlo ugualmente. Non è necessario inoltre farlo dopo ogni aggiunta di un vincolo, ma solo una volta aggiunti tutti i vincoli di questo tipo. Leggere Aiuto - Suggerimenti importanti - numero 2 per i dettagli.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="8990"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="8991"/>
         <source>This constraint ensures that the teachers (or the specified teacher), or the students (or the specified students set) can have activities in either the first selected time slot or in the second one, but not in both at the same time. The unselected time slots are not subject to constraints.</source>
         <translation>Questo vincolo assicura che gli/le insegnanti (l&apos;insegnante indicato/a) o studenti (gruppi indicati) possono avere attività nella prima ora selezionata o nella seconda, ma non in entrambe. Le ore non selezionate non sono soggette al vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9017"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9018"/>
         <source>This constraint ensures that the teachers (or the specified teacher), or the students (or the specified students set) can have activities in either the first set of selected time slots or in the second one, but not in both at the same time. The unselected time slots are not subject to constraints.</source>
         <translation>Questo vincolo assicura che gli/le insegnanti (l&apos;insegnante indicato/a) o studenti (gruppi indicati) possono avere attività nel primo insieme di ore selezionate o nel secondo, ma non in entrambi. Le ore non selezionate non sono soggette al vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9035"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9036"/>
         <source>This constraint ensures that the selected activities will be placed in either the first set of selected time slots or in the second one, but not in both at the same time. The unselected time slots are not subject to constraints.</source>
         <translation>Questo vincolo assicura che le attività selezionate siano piazzate o nel primo insieme di ore indicate o nel secondo, ma non in entrambi. Le ore non selezionate non sono soggette al vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9050"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9051"/>
         <source>This constraint ensures that the selected activities will be placed in either the first selected time slot or in the second one, but not in both at the same time. The unselected time slots are not subject to constraints.</source>
         <translation>Questo vincolo assicura che le attività selezionate siano piazzate o nella prima ora indicata o nella seconda, ma non in entrambe. Le ore non selezionate non sono soggette al vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9091"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9092"/>
         <source>This constraint has specified a set of activities, which must all have the same duration, greater than 1, and ensures that each pair of activities from this set are either overlapping completely (they have the same starting day and hour), or are not overlapping at all (have no common time slot(s)).</source>
         <translation>Questo vincolo indica una serie di attività - che devono avere tutte la stessa durata maggiore di 1 - e richiede che ogni coppia di attività sia in alternativa totalmente sovrapposta (stesso giorno e ora d&apos;inizio) oppure per nulla sovrapposta (nessuna ora in comune).</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9103"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9104"/>
         <source>This constraint was suggested by %1, and maybe by other users in the past.</source>
         <comment>%1 is a person who suggested this constraint.</comment>
         <translation>Questo vincolo è stato suggerito da %1 e forse da altri utenti in passato.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9123"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9124"/>
         <source>This constraint was suggested by %1.</source>
         <translation>Questo vincolo è stato suggerito da %1.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9125"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9126"/>
         <source>18 October 2025</source>
         <translation>18 Ottobre 2025</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9127"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9128"/>
         <source>To use this constraint, you need to specify a set of activities, a set of time slots, and a maximum number of students which can be present, considering the number of students of these activities, in these time slots.</source>
         <translation>Per usare questo vincolo, si devono specificare delle attività, una serie di ore e un numero max di studenti che possono essere presenti, sommando il numero di studenti di queste attività in queste ore.</translation>
     </message>
@@ -71460,24 +71503,24 @@ Inserire il nuovo peso percentuale:</translation>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8851"/>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8886"/>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8942"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="8971"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="8995"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9022"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9040"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9055"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9081"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9096"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9113"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9130"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9153"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9194"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9213"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9232"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9259"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9274"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9290"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9308"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9329"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="8972"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="8996"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9023"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9041"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9056"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9082"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9097"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9114"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9131"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9154"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9195"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9214"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9233"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9260"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9285"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9311"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9340"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9371"/>
         <source>FET help</source>
         <translation>FET - Aiuto</translation>
     </message>
@@ -71756,33 +71799,28 @@ Esempio 2:
     </message>
     <message>
         <location filename="../src/interface/listtimeconstraints.cpp" line="8958"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9011"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9029"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9071"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9088"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9223"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9248"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9012"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9030"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9072"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9089"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9224"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9249"/>
         <source>This constraint was suggested by %1.</source>
         <comment>%1 is the person who suggested this constraint.</comment>
         <translation>Questo vincolo è stato suggerito da %1.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="8961"/>
-        <source>This constraint is useful if you want to avoid small chunks of free time between classes. A gap is defined as a single FET hour between two activities. Select the students/teachers for whom you want this constraint applied to, then select the time slots where you DO NOT want gaps to appear. The maximum allowed number of single gaps is defaulted to zero. Increasing this number will result in more gaps appearing within the select time slots. This might be helpful in troubleshooting an impossible timetable. Note that two consecutive single gaps are not considered a &apos;gap&apos;.</source>
-        <translation>Questo vincolo è utile se si vogliono evitare piccoli raggruppamenti di ore vuote tra le lezioni. Un buco è una ora FET singola tra due attività. Selezionare gli studenti/insegnanti a cui applicare questo vincolo, quindi indicare le ore in cui NON SI VOGLIONO avere ore buche. Il numero max di ore buche singole è impostato a zero: aumentando questo numero si otterranno più ore buche nelle ore indicate. Questo potrebbe essere utile per sbloccare orari impossibili. Si noti che due ore vuote consecutive non vengono considerate come ore buche.</translation>
-    </message>
-    <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9074"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9075"/>
         <source>This constraint ensures that the teachers (or the specified teacher), or the students (or the specified students set) can have activities in a specified maximum number of sets of time slots from a selection of sets of time slots. The unselected time slots are not subject to constraints.</source>
         <translation>Questo vincolo assicura che gli/le insegnanti (l&apos;insegnante indicato/a) o studenti (gruppi indicati) possano avere attività in un numero max specificato di insiemi di ore selezionati. Le ore non selezionate non sono soggette al vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9106"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9107"/>
         <source>This constraint ensures that the selected activities can take place in a specified maximum number of sets of time slots from a selection of sets of time slots. The unselected time slots are not subject to constraints.</source>
         <translation>Il vincolo richiede che le attività indicate si svolgano in un numero max specificato di insiemi di ore da una selezione. Le ore non selezionate non sono soggette a questo vincolo.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9125"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9126"/>
         <source>This constraint type was added on %1.</source>
         <comment>%1 is the date at which this constraint type was implemented in FET</comment>
         <translation>Questo tipo di vincolo è stato aggiunto il %1.</translation>
@@ -71933,185 +71971,175 @@ Esempio 2:
         <translation>Ad esempio, se ci sono 5 periodi per settimana e le attività A1, A2 e A3 programmate rispettivamente nei periodi 1, 2 e 4, la distanza in periodi tra A1 e A3 è 3. Se si è specificata nel vincolo una distanza max = 2 il vincolo non sarà rispettato e FET cercherà di ricollocare le attività. Se il numero max richiesto è 3 il vincolo sarà rispettato e FET accetterà la collocazione attuale.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9139"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9162"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="8961"/>
+        <source>This constraint is useful if you want to avoid small chunks of free time between activities. A gap is defined as a single empty FET hour between two activities, completely ignoring the breaks and not available slots. Select the students/teachers for whom you want this constraint applied to, then select the time slots where you DO NOT want gaps to appear. The maximum allowed number of single gaps is defaulted to zero. Increasing this number will result in more gaps appearing within the selected time slots. This might be helpful in troubleshooting an impossible timetable. Note that two consecutive single gaps are not considered a &apos;gap&apos;.</source>
+        <translation>Questo vincolo è utile se si vogliono evitare piccoli raggruppamenti di ore vuote tra le lezioni. Un buco è una ora FET singola tra due attività, senza tener conto di ore buche/intervalli e ore non disponibili. Selezionare gli/le studenti/insegnanti a cui applicare questo vincolo, quindi indicare le ore in cui NON SI VOGLIONO avere ore buche. Il numero max di ore buche singole è impostato a zero: aumentando questo numero si otterranno più ore buche nelle ore indicate. Questo potrebbe essere utile per sbloccare orari impossibili. Si noti che due ore vuote consecutive non vengono considerate come ore buche.</translation>
+    </message>
+    <message>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9140"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9163"/>
         <source>This constraint was suggested by %1 on %2.</source>
         <comment>%1 is the name of a person, %2 is a date.</comment>
         <translation>Questo vincolo è stato suggerito da %1 in %2.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9139"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9140"/>
         <source>27 June 2026</source>
         <translation>27 giugno 2026</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9162"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9163"/>
         <source>18 July 2026</source>
         <translation>18 luglio 2026</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9166"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9167"/>
         <source>This constraint specifies a set of activities and a maximum number of days. FET will place these activities over the week. In the final timetable, we consider the affected activities in the ascending (or descending) order of their scheduled days, and each pair of adjacent activities in this order must respect the maximum days between them.</source>
         <translation>Questo vincolo indica un gruppo di attività e un numero max di giorni. FET collocherà le attività nella settimana. Nell&apos;orario finale, verranno considerate le attività indicate nell&apos;ordine ascendente (o discendente) dei giorni programmati; ogni coppia di attività adiacenti in questo ordine dovranno rispettare il vincolo di max giorni tra loro.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9181"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9182"/>
         <source>(The data file could include also a constraint min 1 days 100% between these 4 activities, but this is not mandatory.)</source>
         <translation>(Il file di dati potrebbe anche includere un vincolo min 1 giorno (100%) tra queste 4 attività, ma non è obbligatorio).</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9188"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9189"/>
         <source>For instance, if the week is: Monday, Tuesday, Wednesday, Thursday, Friday, and the user selected &apos;Circular&apos;, if the first activity of the week is placed on Tuesday and the last activity of the week is placed on Friday, the number of days between these two activities is 2 (the index of Tuesday) + 5 (the number of days per week) - 5 (the index of Friday) = 2.</source>
         <translation>Ad esempio, se la settimana è lunedì, martedì, mercoledì, giovedì, venerdì e si seleziona &apos;Circolare&apos;: se la prima attività della settimana è il martedì e l&apos;ultima il venerdì, il numero di giorni tra queste due attività sarà 2 (indice di martedì) + 5 (numero di giorni della settimana) - 5 (indice di venerdì) = 2.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9204"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9205"/>
         <source>This constraint was suggested by %1 and %2.</source>
         <comment>%1 and %2 are the persons who suggested this constraint.</comment>
         <translation>Questo vincolo è stato suggerito da %1 e %2.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9207"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9226"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9251"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9208"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9227"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9252"/>
         <source>The rules for activity tag changes are: if an activity has no tags, it is completely ignored; if we have activity A1 (set of tags 1), followed (not necessarily immediately - between them there can be empty periods or other activities without tags) by A2 (set of tags 2), we do not count a tag change if set of tags 1 has at least a common tag with set of tags 2, and we count a tag change if set of tags 1 does not have any common tag with set of tags 2 (assuming, of course, that set of tags 1 and set of tags 2 are not empty).</source>
         <translation>Le regole per i cambi di chiave attività sono: se un&apos;attività non ha chiavi viene totalmente ignorata. Se c&apos;è l&apos;attività A1 (gruppo di chiavi 1) è seguita (anche non immediatamente, possono esserci ore vuote o altre attività senza chiavi) da A2 (gruppo di chiavi 2) non viene contato un cambio di chiavi se il gruppo 1 ha almeno una chiave in comune con il gruppo 2; viene contato cambio di chiavi se il gruppo di chiavi 1 non ha nessuna chiave in comune con 2 (posto ovviamente che 1 e 2 non siano vuoti).</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9257"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9258"/>
         <source>The number of activity tag changes per week is computed as the sum of the number of activity tag changes on each day.</source>
         <translation>Il numero di cambi chiave attività la settimana viene calcolato come somma dei cambi di chiave attività di ogni giorno.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9269"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9284"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9300"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9270"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9295"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9321"/>
         <source>This constraint was suggested by %1, %2, and %3.</source>
         <comment>%1, %2, and %3 are the persons who suggested this constraint.</comment>
         <translation>Questo vincolo è stato suggerito da %1, %2 e %3.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9272"/>
-        <source>A single early morning gap means that on a certain real day the affected students begin their activities at the second morning hour.</source>
-        <translation>Un&apos;ora buca singola al mattino presto significa che in un certo giorno intero gli studenti indicati iniziano le loro attività alla seconda ora del mattino.</translation>
-    </message>
-    <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9287"/>
-        <source>A single early afternoon gap means that on a certain real day the affected students begin their afternoon activities at the second afternoon hour.</source>
-        <translation>Un&apos;ora buca singola il pomeriggio presto significa che in un certo giorno intero gli studenti indicati iniziano le attività del pomeriggio alla seconda ora pomeridiana.</translation>
-    </message>
-    <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9324"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9356"/>
         <source>This constraint was suggested by %1, and maybe by other users in the past.</source>
         <comment>%1 is the person who suggested this constraint.</comment>
         <translation>Questo vincolo è stato suggerito da %1 e forse da altri utenti in passato.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9327"/>
-        <source>A single early gap means that on a certain day the affected teacher(s)/students (set) begin their activities at the second hour.</source>
-        <translation>Un&apos;ora buca singola presto significa che in un certo giorno l&apos;insegnante/i o gli studenti (gruppi di) iniziano le attività alla seconda ora.</translation>
-    </message>
-    <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9390"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9432"/>
         <source>No: %1 / %2</source>
         <comment>%1 represents the number of visible active time constraints, %2 represents the total number of visible time constraints</comment>
         <translation>N: %1 / %2</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9420"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9462"/>
         <source>To move a time constraint up, the &apos;Sorted&apos; check box must not be checked.</source>
         <translation>Per spostare in su un vincolo di tempo, la casella &apos;Ordina&apos; non deve essere selezionata.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9475"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9517"/>
         <source>A constraint was moved up:</source>
         <comment>This is a History item. Following is the detailed description of the constraint which was moved up.</comment>
         <translation>Un vincolo è stato spostato in su:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9507"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9549"/>
         <source>To move a time constraint down, the &apos;Sorted&apos; check box must not be checked.</source>
         <translation>Per spostare in giù un vincolo di tempo, la casella &apos;Ordina&apos; non deve essere selezionata.</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9562"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9604"/>
         <source>A constraint was moved down:</source>
         <comment>This is a History item. Following is the detailed description of the constraint which was moved down.</comment>
         <translation>Un vincolo è stato spostato in giù:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9600"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9642"/>
         <source>Activate the selected time constraints?</source>
         <translation>Attivare i vincoli di tempo selezionati?</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9628"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9670"/>
         <source>Activated %1 time constraints:</source>
         <comment>%1 is the number of activated time constraints</comment>
         <translation>Abilitati %1 vincoli di tempo:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9651"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9693"/>
         <source>Activated %1 time constraints</source>
         <translation>Abilitati %1 vincoli di tempo</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9665"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9707"/>
         <source>Deactivate the selected time constraints? (Note that the basic compulsory time constraints will not be deactivated, even if they are selected.)</source>
         <translation>Disabilitare i vincoli di tempo selezionati? (notare che i vincoli di base obbligatori non verranno disabilitati anche se selezionati)</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9695"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9737"/>
         <source>Deactivated %1 time constraints:</source>
         <comment>%1 is the number of deactivated time constraints</comment>
         <translation>Disabilitati %1 vincoli di tempo:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9718"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9760"/>
         <source>Deactivated %1 time constraints</source>
         <translation>Disabilitati %1 vincoli di tempo</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9744"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9786"/>
         <source>Constraint comments</source>
         <translation>Commenti sul vincolo</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9746"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9788"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9748"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9790"/>
         <source>Cancel</source>
         <translation>Annulla</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9817"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9859"/>
         <source>%1 / %2 time constraints</source>
         <comment>%1 represents the number of visible active time constraints, %2 represents the total number of visible time constraints</comment>
         <translation>%1 / %2 vincoli di tempo</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9841"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9883"/>
         <source>Multiple selection: %1 / %2</source>
         <comment>It refers to the list of selected time constraints, %1 is the number of active selected time constraints, %2 is the total number of selected time constraints</comment>
         <translation>Selezione multipla: %1/%2</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9860"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9902"/>
         <source>No constraints from your selection can change their weight (remember that some types of constraints are allowed to have only 100% weight).</source>
         <translation>Nessun vincolo tra quelli selezionati può essere modificato nel peso (ricordare che alcuni tipi di vincoli possono avere solo peso 100%).</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9870"/>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9879"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9912"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9921"/>
         <source>Modify the weights of the selected time constraints</source>
         <comment>The title of a dialog to modify the weights of the selected constraints with a single click</comment>
         <translation>Modifica il peso dei vincoli di tempo selezionati</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9872"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9914"/>
         <source>You will modify %1 selected time constraints.
 Please enter the new weight percentage:</source>
         <comment>Translators: please split this field with new line characters, similarly to the original field, so that it is not too wide. You can use more lines (3 or even 4), if needed. %1 is the number of constraints which will change.</comment>
@@ -72119,7 +72147,7 @@ Please enter the new weight percentage:</source>
 Inserire il nuovo peso percentuale:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9881"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9923"/>
         <source>You will modify %1 time constraints from your
 selection (remember that some types of constraints
 are only allowed to have 100% weight, so %2
@@ -72133,7 +72161,7 @@ vincoli tra i %3 selezionati non cambieranno).
 Inserire il nuovo peso percentuale:</translation>
     </message>
     <message>
-        <location filename="../src/interface/listtimeconstraints.cpp" line="9919"/>
+        <location filename="../src/interface/listtimeconstraints.cpp" line="9961"/>
         <source>Changed the weights of the following %1 selected time constraints to %2%:</source>
         <comment>%1 is the number of time constraints for which the user has changed the weight, %2 is the new weight for all the selected constraints</comment>
         <translation>Modificato a %2% il peso percentuale dei seguenti %1 vincoli di tempo selezionati:</translation>
@@ -74229,12 +74257,12 @@ consentito: 0,0%-100,0%)</translation>
     </message>
     <message>
         <location filename="../src/interface/helpaboutform.cpp" line="69"/>
-        <location filename="../src/interface/helpaboutform.cpp" line="86"/>
         <source>October</source>
         <translation>ottobre</translation>
     </message>
     <message>
         <location filename="../src/interface/helpaboutform.cpp" line="71"/>
+        <location filename="../src/interface/helpaboutform.cpp" line="86"/>
         <source>November</source>
         <translation>novembre</translation>
     </message>

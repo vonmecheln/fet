@@ -8959,11 +8959,12 @@ void ListTimeConstraints::helpClicked()
 				 .arg("Yush Yuen");
 				s+="\n\n";
 				s+=tr("This constraint is useful if you want to avoid small chunks of free time"
-				 " between classes. A gap is defined as a single FET hour between two"
-				 " activities. Select the students/teachers for whom you want this"
+				 " between activities. A gap is defined as a single empty FET hour between two"
+				 " activities, completely ignoring the breaks and not available slots."
+				 " Select the students/teachers for whom you want this"
 				 " constraint applied to, then select the time slots where you DO NOT want gaps"
 				 " to appear. The maximum allowed number of single gaps is defaulted to zero. Increasing"
-				 " this number will result in more gaps appearing within the select time"
+				 " this number will result in more gaps appearing within the selected time"
 				 " slots. This might be helpful in troubleshooting an impossible timetable."
 				 " Note that two consecutive single gaps are not considered a 'gap'.");
 				s+="\n";
@@ -9269,7 +9270,17 @@ void ListTimeConstraints::helpClicked()
 				QString s=tr("This constraint was suggested by %1, %2, and %3.", "%1, %2, and %3 are the persons who suggested this constraint.")
 				 .arg("Youssef Bourdha").arg("Bahri Abderezak").arg("Mohamed Harmich");
 				s+="\n\n";
-				s+=tr("A single early morning gap means that on a certain real day the affected students begin their activities at the second morning hour.");
+				s+=tr("A single early morning gap means that on a certain real day the affected students begin their activities at the second available morning hour.");
+
+				s+="\n\n";
+				s+=tr("More details:");
+				s+="\n\n";
+				s+=tr("This constraint is useful if you want to avoid small chunks of free time"
+				 " at the beginning of the mornings. A gap is defined as a single empty FET hour"
+				 " at the first hour of one morning, immediately followed by at least one activity,"
+				 " completely ignoring the breaks and not available slots."
+				 " Note that two consecutive single gaps are not considered a 'gap'.");
+				s+="\n";
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
 
@@ -9285,7 +9296,17 @@ void ListTimeConstraints::helpClicked()
 				 .arg("Youssef Bourdha").arg("Bahri Abderezak").arg("Mohamed Harmich");
 				s+="\n\n";
 				s+=tr("A single early afternoon gap means that on a certain real day the affected students begin their afternoon activities at the"
-				 " second afternoon hour.");
+				 " second available afternoon hour.");
+
+				s+="\n\n";
+				s+=tr("More details:");
+				s+="\n\n";
+				s+=tr("This constraint is useful if you want to avoid small chunks of free time"
+				 " at the beginning of the afternoons. A gap is defined as a single empty FET hour"
+				 " at the first hour of one afternoon, immediately followed by at least one activity,"
+				 " completely ignoring the breaks and not available slots."
+				 " Note that two consecutive single gaps are not considered a 'gap'.");
+				s+="\n";
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
 
@@ -9301,9 +9322,20 @@ void ListTimeConstraints::helpClicked()
 				 .arg("Youssef Bourdha").arg("Bahri Abderezak").arg("Mohamed Harmich");
 				s+="\n\n";
 				s+=tr("A single gap between morning and afternoon means that on a certain real day the affected students: 1) have an activity on the"
-				 " last morning hour, are free on the first afternoon hour, and have an activity on the second afternoon hour, or"
-				 " 2) have an activity on the penultimate morning hour, are free on the last morning hour, and have an activity"
-				 " on the first afternoon hour.");
+				 " last available morning hour, are free on the first available afternoon hour, and have an activity on the second available afternoon hour, or"
+				 " 2) have an activity on the penultimate available morning hour, are free on the last available morning hour, and have an activity"
+				 " on the first available afternoon hour.");
+
+				s+="\n\n";
+				s+=tr("More details:");
+				s+="\n\n";
+				s+=tr("This constraint is useful if you want to avoid small chunks of free time"
+				 " between the mornings and afternoons. A gap is defined as a single empty FET hour"
+				 " between a morning and an afternoon, where the previous hour is occupied by a morning activity"
+				 " and the next hour is occupied by an afternoon activity,"
+				 " completely ignoring the breaks and not available slots."
+				 " Note that two consecutive single gaps are not considered a 'gap'.");
+				s+="\n";
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
 
@@ -9324,7 +9356,17 @@ void ListTimeConstraints::helpClicked()
 				QString s=tr("This constraint was suggested by %1, and maybe by other users in the past.", "%1 is the person who suggested this constraint.")
 				 .arg("Eleni Damaskou");
 				s+="\n\n";
-				s+=tr("A single early gap means that on a certain day the affected teacher(s)/students (set) begin their activities at the second hour.");
+				s+=tr("A single early gap means that on a certain day the affected teacher(s)/students (set) begin their activities at the second available hour.");
+
+				s+="\n\n";
+				s+=tr("More details:");
+				s+="\n\n";
+				s+=tr("This constraint is useful if you want to avoid small chunks of free time"
+				 " at the beginning of the days. A gap is defined as a single empty FET hour"
+				 " at the first hour of one day, immediately followed by at least one activity,"
+				 " completely ignoring the breaks and not available slots."
+				 " Note that two consecutive single gaps are not considered a 'gap'.");
+				s+="\n";
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
 

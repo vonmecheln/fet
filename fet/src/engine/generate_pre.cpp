@@ -3854,7 +3854,7 @@ bool computeSubgroupsMaxHoursDailyRealDays(QWidget* parent)
 					if(!breakDayHour[2*d+1][h] && !subgroupNotAvailableDayHour[sb][2*d+1][h])
 						nAllowedSlotsPerDay[d]++;
 				}
-				nAllowedSlotsPerDay[d]=std::min(nAllowedSlotsPerDay[d],subgroupsMaxHoursDailyRealDaysMaxHours1[sb]);
+				nAllowedSlotsPerDay[d]=std::min(nAllowedSlotsPerDay[d],subgroupsMaxHoursDailyRealDaysMaxHours2[sb]);
 			}
 
 			for(int d=0; d<gt.rules.nDaysPerWeek/2; d++)
@@ -4452,7 +4452,7 @@ bool computeRoomsOccupyMaxSetsOfTimeSlotsFromSelection(QWidget* parent)
 				 " It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not"
 				 " appear in any set of real rooms of any virtual room. Please correct this.", "%1 is the room, %2 is the count of the attached constraints of this type for this room")
 				 .arg(gt.rules.internalRoomsList[rm]->name)
-				 .arg(roomsMaxActivityTagsPerDayFromSetPercentages[rm].count());
+				 .arg(romsotsfsListForRoom[rm].count());
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
@@ -4475,7 +4475,7 @@ bool computeRoomsOccupyMaxSetsOfTimeSlotsFromSelection(QWidget* parent)
 				 " appear in any set of real rooms of any virtual room. Please correct this.", "%1 is the room, %2 is the count of the attached constraints of this type for this room"
 				 ", %3 is the list of virtual rooms which include the real room %1 in at least one of their sets")
 				 .arg(gt.rules.internalRoomsList[rm]->name)
-				 .arg(roomsMaxActivityTagsPerDayFromSetPercentages[rm].count())
+				 .arg(romsotsfsListForRoom[rm].count())
 				 .arg(ts.join(translatedCommaSpace()));
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
@@ -4602,7 +4602,7 @@ bool computeRoomsPairOfMutuallyExclusiveTimeSlots(QWidget* parent)
 				 " It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not"
 				 " appear in any set of real rooms of any virtual room. Please correct this.", "%1 is the room, %2 is the count of the attached constraints of this type for this room")
 				 .arg(gt.rules.internalRoomsList[rm]->name)
-				 .arg(roomsMaxActivityTagsPerDayFromSetPercentages[rm].count());
+				 .arg(roomsPairOfMutuallyExclusiveTimeSlotsPercentages[rm].count());
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
@@ -4625,7 +4625,7 @@ bool computeRoomsPairOfMutuallyExclusiveTimeSlots(QWidget* parent)
 				 " appear in any set of real rooms of any virtual room. Please correct this.", "%1 is the room, %2 is the count of the attached constraints of this type for this room"
 				 ", %3 is the list of virtual rooms which include the real room %1 in at least one of their sets")
 				 .arg(gt.rules.internalRoomsList[rm]->name)
-				 .arg(roomsMaxActivityTagsPerDayFromSetPercentages[rm].count())
+				 .arg(roomsPairOfMutuallyExclusiveTimeSlotsPercentages[rm].count())
 				 .arg(ts.join(translatedCommaSpace()));
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
@@ -4729,7 +4729,7 @@ bool computeRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent)
 				 " It is impossible for FET to start the generation of a timetable in this case. Each constraint of this type must be attached only to a real room, room which should also not"
 				 " appear in any set of real rooms of any virtual room. Please correct this.", "%1 is the room, %2 is the count of the attached constraints of this type for this room")
 				 .arg(gt.rules.internalRoomsList[rm]->name)
-				 .arg(roomsMaxActivityTagsPerDayFromSetPercentages[rm].count());
+				 .arg(rpomesotsListForRoom[rm].count());
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
@@ -4752,7 +4752,7 @@ bool computeRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent)
 				 " appear in any set of real rooms of any virtual room. Please correct this.", "%1 is the room, %2 is the count of the attached constraints of this type for this room"
 				 ", %3 is the list of virtual rooms which include the real room %1 in at least one of their sets")
 				 .arg(gt.rules.internalRoomsList[rm]->name)
-				 .arg(roomsMaxActivityTagsPerDayFromSetPercentages[rm].count())
+				 .arg(rpomesotsListForRoom[rm].count())
 				 .arg(ts.join(translatedCommaSpace()));
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
@@ -8658,7 +8658,7 @@ bool computeTeachersMaxHoursDailyRealDays(QWidget* parent)
 					if(!breakDayHour[2*d+1][h] && !teacherNotAvailableDayHour[tc][2*d+1][h])
 						nAllowedSlotsPerDay[d]++;
 				}
-				nAllowedSlotsPerDay[d]=std::min(nAllowedSlotsPerDay[d],teachersMaxHoursDailyRealDaysMaxHours1[tc]);
+				nAllowedSlotsPerDay[d]=std::min(nAllowedSlotsPerDay[d],teachersMaxHoursDailyRealDaysMaxHours2[tc]);
 			}
 
 			for(int d=0; d<gt.rules.nDaysPerWeek/2; d++)
@@ -17085,7 +17085,7 @@ bool computeMaxHourlySpan(QWidget* parent)
 						int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
 						 GeneratePreTranslate::tr("Cannot optimize, because you have a constraint activities max hourly span containing the activity with id=%1"
 						 " having duration=%2, which is greater than the maximum allowed hourly span. The constraint is: %3. Please correct that.")
-						 .arg(gt.rules.internalActivitiesList[ai1].id).arg(ms->maxHourlySpan).arg(ms->getDetailedDescription(gt.rules)),
+						 .arg(gt.rules.internalActivitiesList[ai1].id).arg(gt.rules.internalActivitiesList[ai1].duration).arg(ms->getDetailedDescription(gt.rules)),
 						 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 						 1, 0 );
 						
@@ -19467,13 +19467,16 @@ bool computeTwoSetsOfActivitiesSameSections(QWidget* parent)
 
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
 				 GeneratePreTranslate::tr("Cannot optimize, because you have a constraint of type 'two sets of activities have the same sections'"
-				 " with a different number of active activities between the first and in the second set. The constraint is:\n%1").arg(cn->getDetailedDescription(gt.rules))
+				 " with a different number of active activities between the first and the second set of activities. The constraint is:\n%1")
+				 .arg(cn->getDetailedDescription(gt.rules))
 				 ,
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
 
 				if(t==0)
 					return false;
+
+				continue; //crash bug fix, reported by fetviewer on 2026-11-09.
 			}
 
 			//for(int ai : std::as_const(cn->_activitiesAIndices)){

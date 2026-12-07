@@ -1,0 +1,179 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+
+<!DOCTYPE FET><FET version="5.11.0">
+
+<Institution_Name>Default institution</Institution_Name>
+
+<Comments>Default comments</Comments>
+
+<Hours_List>
+	<Number>12</Number>
+	<Name>08:00</Name>
+	<Name>09:00</Name>
+	<Name>10:00</Name>
+	<Name>11:00</Name>
+	<Name>12:00</Name>
+	<Name>13:00</Name>
+	<Name>14:00</Name>
+	<Name>15:00</Name>
+	<Name>16:00</Name>
+	<Name>17:00</Name>
+	<Name>18:00</Name>
+	<Name>19:00</Name>
+</Hours_List>
+
+<Days_List>
+	<Number>5</Number>
+	<Name>Monday</Name>
+	<Name>Tuesday</Name>
+	<Name>Wednesday</Name>
+	<Name>Thursday</Name>
+	<Name>Friday</Name>
+</Days_List>
+
+<Students_List>
+<Year>
+<Name>y1</Name>
+<Number_of_Students>0</Number_of_Students>
+</Year>
+</Students_List>
+
+<Teachers_List>
+<Teacher>
+	<Name>t1</Name>
+</Teacher>
+</Teachers_List>
+
+<Subjects_List>
+<Subject>
+	<Name>s1</Name>
+</Subject>
+</Subjects_List>
+
+<Activity_Tags_List>
+<Activity_Tag>
+	<Name>at1</Name>
+</Activity_Tag>
+</Activity_Tags_List>
+
+<Activities_List>
+<Activity>
+	<Teacher>t1</Teacher>
+	<Subject>s1</Subject>
+	<Activity_Tag>at1</Activity_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>1</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>true</Active>
+	<Students>y1</Students>
+</Activity>
+<Activity>
+	<Teacher>t1</Teacher>
+	<Subject>s1</Subject>
+	<Activity_Tag>at1</Activity_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>5</Total_Duration>
+	<Id>2</Id>
+	<Activity_Group_Id>2</Activity_Group_Id>
+	<Active>true</Active>
+	<Students>y1</Students>
+</Activity>
+<Activity>
+	<Teacher>t1</Teacher>
+	<Subject>s1</Subject>
+	<Activity_Tag>at1</Activity_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>5</Total_Duration>
+	<Id>3</Id>
+	<Activity_Group_Id>2</Activity_Group_Id>
+	<Active>true</Active>
+	<Students>y1</Students>
+</Activity>
+<Activity>
+	<Teacher>t1</Teacher>
+	<Subject>s1</Subject>
+	<Activity_Tag>at1</Activity_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>5</Total_Duration>
+	<Id>4</Id>
+	<Activity_Group_Id>2</Activity_Group_Id>
+	<Active>true</Active>
+	<Students>y1</Students>
+</Activity>
+<Activity>
+	<Teacher>t1</Teacher>
+	<Subject>s1</Subject>
+	<Activity_Tag>at1</Activity_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>5</Total_Duration>
+	<Id>5</Id>
+	<Activity_Group_Id>2</Activity_Group_Id>
+	<Active>true</Active>
+	<Students>y1</Students>
+</Activity>
+<Activity>
+	<Teacher>t1</Teacher>
+	<Subject>s1</Subject>
+	<Activity_Tag>at1</Activity_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>5</Total_Duration>
+	<Id>6</Id>
+	<Activity_Group_Id>2</Activity_Group_Id>
+	<Active>true</Active>
+	<Students>y1</Students>
+</Activity>
+</Activities_List>
+
+<Buildings_List>
+</Buildings_List>
+
+<Rooms_List>
+</Rooms_List>
+
+<Time_Constraints_List>
+<ConstraintBasicCompulsoryTime>
+	<Weight_Percentage>100</Weight_Percentage>
+</ConstraintBasicCompulsoryTime>
+<ConstraintMinDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>true</Consecutive_If_Same_Day>
+	<Number_of_Activities>5</Number_of_Activities>
+	<Activity_Id>2</Activity_Id>
+	<Activity_Id>3</Activity_Id>
+	<Activity_Id>4</Activity_Id>
+	<Activity_Id>5</Activity_Id>
+	<Activity_Id>6</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinDaysBetweenActivities>
+<ConstraintTeacherActivityTagMaxHoursDaily>
+	<Weight_Percentage>55</Weight_Percentage>
+	<Teacher_Name>t1</Teacher_Name>
+	<Activity_Tag_Name>at1</Activity_Tag_Name>
+	<Maximum_Hours_Daily>5</Maximum_Hours_Daily>
+</ConstraintTeacherActivityTagMaxHoursDaily>
+<ConstraintTeachersActivityTagMaxHoursDaily>
+	<Weight_Percentage>66</Weight_Percentage>
+	<Activity_Tag_Name>at1</Activity_Tag_Name>
+	<Maximum_Hours_Daily>6</Maximum_Hours_Daily>
+</ConstraintTeachersActivityTagMaxHoursDaily>
+<ConstraintStudentsSetActivityTagMaxHoursDaily>
+	<Weight_Percentage>77.77</Weight_Percentage>
+	<Maximum_Hours_Daily>7</Maximum_Hours_Daily>
+	<Students>y1</Students>
+	<Activity_Tag>at1</Activity_Tag>
+</ConstraintStudentsSetActivityTagMaxHoursDaily>
+<ConstraintStudentsActivityTagMaxHoursDaily>
+	<Weight_Percentage>88.888</Weight_Percentage>
+	<Activity_Tag>at1</Activity_Tag>
+	<Maximum_Hours_Daily>8</Maximum_Hours_Daily>
+</ConstraintStudentsActivityTagMaxHoursDaily>
+</Time_Constraints_List>
+
+<Space_Constraints_List>
+<ConstraintBasicCompulsorySpace>
+	<Weight_Percentage>100</Weight_Percentage>
+</ConstraintBasicCompulsorySpace>
+</Space_Constraints_List>
+
+</FET>

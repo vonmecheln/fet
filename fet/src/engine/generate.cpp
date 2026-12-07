@@ -12693,7 +12693,7 @@ impossibleactivityendsstudentsday:
 			//No, we cannot use this trick to avoid "skip" cumulating. I think the justification is: The activities might be: A1(Y2), A2(Y1,Y2), Ai(Y1,Y2),
 			//in this daily order, in which until now A1 begins day and A2 ends day. Then we check A2 for Y1, it is correct at begin of day,
 			//we add it to visitedActivities, but we won't check it for Y2!!!
-			//Counterexample which crashes if we do this is a modified Craiova file: fet-v.v.v/examples/tests/2025-09-29-activities-begin-or-end-day/test-craiova.fet.
+			//Counterexample which crashes if we do this is a modified Craiova file: fet-v.v.v/tests/2025-09-29-activities-begin-or-end-day/test-craiova.fet.
 			for(int sb : std::as_const(act->iSubgroupsList)){
 				int oldair=-1;
 				for(int hr=0; hr<gt.rules.nHoursPerDay; hr++){

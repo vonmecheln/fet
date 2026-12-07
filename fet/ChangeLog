@@ -1,3 +1,13 @@
+ 7.12.1
+	- Bug fixes, in the Mornings-Afternoons mode: when using two constraints of type teacher(s)/students (set) max hours
+	daily per real day, with different weights, the program might have incorrectly reported an impossible timetable
+	and refused to start the generation (reported by fetviewer).
+	- Crash bug fixed, when having an incorrect constraint two sets of activities same sections (reported by fetviewer).
+	- Corrected some messages displayed in case of an impossible generation (reported by fetviewer).
+	- Improved the help of the constraints of type 'max single gaps' (suggested by Benahmed Abdelkrim).
+	- Corrected the Arabic translation, by Benahmed Abdelkrim.
+	- Added a new example file, by pinnabilli.
+	- Added more test files (they can be found in the program source package, in the new 'tests' directory).
  7.12.0
 	- Added a new type of space constraint: teacher max activities in room (suggested by ABDELJALIL LAABAD). You will specify
 	the teacher and the room, unlike the old existing constraints of type room(s) max activities per teacher, where all

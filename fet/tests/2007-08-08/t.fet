@@ -1,0 +1,5211 @@
+<!DOCTYPE FET><FET version="5.1.0">
+
+<Institution_Name>Bethlen Gábor Református Gimnázium</Institution_Name>
+
+<Comments>2006-2007-es tanév &quot;próbája&quot;</Comments>
+
+<Hours_List>
+	<Number>7</Number>
+	<Name>1.</Name>
+	<Name>2.</Name>
+	<Name>3.</Name>
+	<Name>4.</Name>
+	<Name>5.</Name>
+	<Name>6.</Name>
+	<Name>7.</Name>
+	<Name>8.</Name>
+</Hours_List>
+
+<Days_List>
+	<Number>5</Number>
+	<Name>Hétfő</Name>
+	<Name>Kedd</Name>
+	<Name>Szerda</Name>
+	<Name>Csütörtök</Name>
+	<Name>Péntek</Name>
+</Days_List>
+
+<Students_List>
+<Year>
+<Name>2006/2007</Name>
+<Number_of_Students>500</Number_of_Students>
+	<Group>
+	<Name>5. A</Name>
+	<Number_of_Students>27</Number_of_Students>
+		<Subgroup>
+		<Name>5.A-NAZO-CSNÉ</Name>
+		<Number_of_Students>7</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>5.A-NAZO-KOER</Name>
+		<Number_of_Students>7</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>5.A-DOMI-CSNÉ</Name>
+		<Number_of_Students>7</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>5.A-DOMI-KOER</Name>
+		<Number_of_Students>7</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>6. A</Name>
+	<Number_of_Students>22</Number_of_Students>
+		<Subgroup>
+		<Name>6.A-NAZO</Name>
+		<Number_of_Students>14</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>6.A-DOMI</Name>
+		<Number_of_Students>8</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>7. A</Name>
+	<Number_of_Students>29</Number_of_Students>
+		<Subgroup>
+		<Name>7.A-FAMA-JEER-CESÁ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-FAMA-JEER-JANÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-FAMA-JEER-RANÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-NAZO-JEER-CESÁ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-NAZO-JEER-JANÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-NAZO-JEER-RANÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>8. A</Name>
+	<Number_of_Students>29</Number_of_Students>
+		<Subgroup>
+		<Name>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-NAZO-KOER-RANÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-NAZO-KOER-PINÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-DOMI-KOER-RANÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-DOMI-KOER-PINÉ-VEDÁ1</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>9. A</Name>
+	<Number_of_Students>25</Number_of_Students>
+		<Subgroup>
+		<Name>9.A-NAZO-DENÉ-PRGY</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-NAZO-JANÉ-MOLÁ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-NAZO-RANÉ-PRGY</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-NAZO-MOTÜ-PRGY</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-FAMA-DENÉ-PRGY</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-FAMA-JANÉ-MÓLÁ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-FAMA-RANÉ-PRGY</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.A-FAMA-MOTÜ-PRGY</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>9. B</Name>
+	<Number_of_Students>33</Number_of_Students>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KRED-JANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KRED-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KRED-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KRED-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KRED-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KRED-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-JEER-JANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-JEER-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-JEER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-JEER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-JEER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-JEER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KOER-JANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KOER-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KOER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KOER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KOER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-NBCS-KOER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KRED-JANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KRED-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KRED-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KRED-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KRED-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KRED-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-JEER-JANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-JEER-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-JEER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-JEER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-JEER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-JEER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KOER-JANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KOER-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KOER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KOER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KOER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mt-FAMA-KOER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KRED-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KRED-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KRED-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KRED-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KRED-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-JEER-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-JEER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-JEER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-JEER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-JEER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KOER-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KOER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KOER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KOER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-NBCS-KOER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KRED-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KRED-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KRED-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KRED-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KRED-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-JEER-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-JEER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-JEER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-JEER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-JEER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KOER-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KOER-MOTÜ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KOER-KOKÁ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KOER-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.B-mf-FAMA-KOER-BOÉV</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>9. C</Name>
+	<Number_of_Students>35</Number_of_Students>
+		<Subgroup>
+		<Name>9.C-bk-NBCS-KRED</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-bk-NBCS-JEER</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-bk-NBCS-KOER</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-bk-EDIT-KRED</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-bk-EDIT-JEER</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-bk-EDIT-KOER</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-NBCS-DENÉ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-NBCS-RANÉ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-NBCS-MOTÜ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-NBCS-KOKÁ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-NBCS-KINÉ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-EDIT-DENÉ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-EDIT-RANÉ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-EDIT-MOTÜ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-EDIT-KOKÁ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.C-spa-EDIT-KINÉ</Name>
+		<Number_of_Students>2</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>9. D</Name>
+	<Number_of_Students>20</Number_of_Students>
+		<Subgroup>
+		<Name>9.D-1</Name>
+		<Number_of_Students>10</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>9.D-2</Name>
+		<Number_of_Students>10</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>10. B</Name>
+	<Number_of_Students>26</Number_of_Students>
+		<Subgroup>
+		<Name>10.B-1-NAZO-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-NAZO-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-NAZO-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-NAZO-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-NAZO-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-NAZO-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-FAMA-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-FAMA-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-FAMA-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-FAMA-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-FAMA-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-1-FAMA-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-NAZO-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-NAZO-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-NAZO-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-NAZO-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-NAZO-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-NAZO-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-FAMA-DENÉ</Name>
+		<Number_of_Students>0</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-FAMA-HAEN</Name>
+		<Number_of_Students>0</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-FAMA-RANÉ</Name>
+		<Number_of_Students>0</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-FAMA-PINÉ</Name>
+		<Number_of_Students>0</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-FAMA-SZZS</Name>
+		<Number_of_Students>0</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.B-2-FAMA-KINÉ</Name>
+		<Number_of_Students>0</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>10. C</Name>
+	<Number_of_Students>33</Number_of_Students>
+		<Subgroup>
+		<Name>10.C-mf-NAZO-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-NAZO-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-NAZO-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-NAZO-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-NAZO-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-NAZO-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-DOMI-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-DOMI-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-DOMI-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-DOMI-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-DOMI-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-mf-DOMI-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-NAZO-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-NAZO-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-NAZO-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-NAZO-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-NAZO-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-NAZO-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-DOMI-DENÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-DOMI-HAEN</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-DOMI-RANÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-DOMI-PINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-DOMI-SZZS</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.C-spa-DOMI-KINÉ</Name>
+		<Number_of_Students>1</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>10. D</Name>
+	<Number_of_Students>35</Number_of_Students>
+		<Subgroup>
+		<Name>10.D-1-NAZO-DENÉ</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-1-NAZO-HAEN</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-1-FAMA-DENÉ</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-1-FAMA-HAEN</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-2-NAZO-DENÉ</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-2-NAZO-HAEN</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-2-FAMA-DENÉ</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.D-2-FAMA-HAEN</Name>
+		<Number_of_Students>5</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>10. E</Name>
+	<Number_of_Students>22</Number_of_Students>
+		<Subgroup>
+		<Name>10.E-1-NBCS-BINÉ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-1-NBCS-KOKÁ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-1-FAMA-BINÉ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-1-FAMA-KOKÁ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-2-NBCS-BINÉ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-2-NBCS-KOKÁ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-2-FAMA-BINÉ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+		<Subgroup>
+		<Name>10.E-2-FAMA-KOKÁ</Name>
+		<Number_of_Students>3</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>11. A</Name>
+	<Number_of_Students>35</Number_of_Students>
+		<Subgroup>
+		<Name>11. A WHOLE GROUP</Name>
+		<Number_of_Students>35</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>11. B</Name>
+	<Number_of_Students>34</Number_of_Students>
+		<Subgroup>
+		<Name>11. B WHOLE GROUP</Name>
+		<Number_of_Students>34</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>11. C</Name>
+	<Number_of_Students>32</Number_of_Students>
+		<Subgroup>
+		<Name>11. C WHOLE GROUP</Name>
+		<Number_of_Students>32</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>11. D</Name>
+	<Number_of_Students>24</Number_of_Students>
+		<Subgroup>
+		<Name>11. D WHOLE GROUP</Name>
+		<Number_of_Students>24</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>12. A</Name>
+	<Number_of_Students>35</Number_of_Students>
+		<Subgroup>
+		<Name>12. A WHOLE GROUP</Name>
+		<Number_of_Students>35</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>12. C</Name>
+	<Number_of_Students>29</Number_of_Students>
+		<Subgroup>
+		<Name>12. C WHOLE GROUP</Name>
+		<Number_of_Students>29</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>12. D</Name>
+	<Number_of_Students>22</Number_of_Students>
+		<Subgroup>
+		<Name>12. D WHOLE GROUP</Name>
+		<Number_of_Students>22</Number_of_Students>
+		</Subgroup>
+	</Group>
+	<Group>
+	<Name>12. E</Name>
+	<Number_of_Students>30</Number_of_Students>
+		<Subgroup>
+		<Name>12. E WHOLE GROUP</Name>
+		<Number_of_Students>30</Number_of_Students>
+		</Subgroup>
+	</Group>
+</Year>
+</Students_List>
+
+<Teachers_List>
+<Teacher>
+	<Name>BAIM</Name>
+</Teacher>
+<Teacher>
+	<Name>BEJÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>BINÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>BVNÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>CESÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>CSMÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>CSNÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>DENÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>DOMI</Name>
+</Teacher>
+<Teacher>
+	<Name>EDIT</Name>
+</Teacher>
+<Teacher>
+	<Name>FAMA</Name>
+</Teacher>
+<Teacher>
+	<Name>FRNÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>GULÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>HAEN</Name>
+</Teacher>
+<Teacher>
+	<Name>JANÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>JEER</Name>
+</Teacher>
+<Teacher>
+	<Name>JSZK</Name>
+</Teacher>
+<Teacher>
+	<Name>JÓNÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>KIGA</Name>
+</Teacher>
+<Teacher>
+	<Name>KIMÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>KMNÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>KOER</Name>
+</Teacher>
+<Teacher>
+	<Name>KOKÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>LENÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>LTIS</Name>
+</Teacher>
+<Teacher>
+	<Name>MIOR</Name>
+</Teacher>
+<Teacher>
+	<Name>MOAL</Name>
+</Teacher>
+<Teacher>
+	<Name>MOLÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>MOTÜ</Name>
+</Teacher>
+<Teacher>
+	<Name>MPNÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>NATI</Name>
+</Teacher>
+<Teacher>
+	<Name>NAZO</Name>
+</Teacher>
+<Teacher>
+	<Name>NBCS</Name>
+</Teacher>
+<Teacher>
+	<Name>PEZS</Name>
+</Teacher>
+<Teacher>
+	<Name>PINÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>POGÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>PRGY</Name>
+</Teacher>
+<Teacher>
+	<Name>RANÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>RINÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>SIFE</Name>
+</Teacher>
+<Teacher>
+	<Name>SINÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>SUKA</Name>
+</Teacher>
+<Teacher>
+	<Name>SZIT</Name>
+</Teacher>
+<Teacher>
+	<Name>SZZS</Name>
+</Teacher>
+<Teacher>
+	<Name>TANÉ</Name>
+</Teacher>
+<Teacher>
+	<Name>UDZS</Name>
+</Teacher>
+<Teacher>
+	<Name>VEDÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>VIPÁ</Name>
+</Teacher>
+<Teacher>
+	<Name>ÁZNÉ</Name>
+</Teacher>
+</Teachers_List>
+
+<Subjects_List>
+<Subject>
+	<Name>1. nyelv</Name>
+</Subject>
+<Subject>
+	<Name>2. nyelv</Name>
+</Subject>
+<Subject>
+	<Name>Biológia</Name>
+</Subject>
+<Subject>
+	<Name>Filozófia/etika</Name>
+</Subject>
+<Subject>
+	<Name>Fizika</Name>
+</Subject>
+<Subject>
+	<Name>Földrajz</Name>
+</Subject>
+<Subject>
+	<Name>Hittan</Name>
+</Subject>
+<Subject>
+	<Name>Informatika</Name>
+</Subject>
+<Subject>
+	<Name>Kémia</Name>
+</Subject>
+<Subject>
+	<Name>Magyar</Name>
+</Subject>
+<Subject>
+	<Name>Matematika</Name>
+</Subject>
+<Subject>
+	<Name>Osztályfőnöki</Name>
+</Subject>
+<Subject>
+	<Name>Rajz</Name>
+</Subject>
+<Subject>
+	<Name>Testnevelés</Name>
+</Subject>
+<Subject>
+	<Name>Történelem</Name>
+</Subject>
+<Subject>
+	<Name>Ének</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-magyar</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-történelem</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-francia</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-német</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-matematika</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-fizika</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-kémia</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-biológia</Name>
+</Subject>
+<Subject>
+	<Name>Sáv-informatika</Name>
+</Subject>
+<Subject>
+	<Name>Életvitel</Name>
+</Subject>
+</Subjects_List>
+
+<Subject_Tags_List>
+</Subject_Tags_List>
+
+<Activities_List>
+<Activity>
+	<Teacher>CSMÁ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>1</Id>
+	<Activity_Group_Id>1</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSMÁ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>2</Id>
+	<Activity_Group_Id>1</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSMÁ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>3</Id>
+	<Activity_Group_Id>1</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSMÁ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>4</Id>
+	<Activity_Group_Id>1</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>5</Id>
+	<Activity_Group_Id>5</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>6</Id>
+	<Activity_Group_Id>5</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>7</Id>
+	<Activity_Group_Id>7</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-CSNÉ</Students>
+	<Students>5.A-NAZO-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>8</Id>
+	<Activity_Group_Id>7</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-CSNÉ</Students>
+	<Students>5.A-NAZO-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>DOMI</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>9</Id>
+	<Activity_Group_Id>9</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-DOMI-CSNÉ</Students>
+	<Students>5.A-DOMI-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>DOMI</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>10</Id>
+	<Activity_Group_Id>9</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-DOMI-CSNÉ</Students>
+	<Students>5.A-DOMI-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>11</Id>
+	<Activity_Group_Id>11</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-CSNÉ</Students>
+	<Students>5.A-DOMI-CSNÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>12</Id>
+	<Activity_Group_Id>11</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-CSNÉ</Students>
+	<Students>5.A-DOMI-CSNÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>13</Id>
+	<Activity_Group_Id>11</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-CSNÉ</Students>
+	<Students>5.A-DOMI-CSNÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>14</Id>
+	<Activity_Group_Id>11</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-CSNÉ</Students>
+	<Students>5.A-DOMI-CSNÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>15</Id>
+	<Activity_Group_Id>15</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-KOER</Students>
+	<Students>5.A-DOMI-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>16</Id>
+	<Activity_Group_Id>15</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-KOER</Students>
+	<Students>5.A-DOMI-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>17</Id>
+	<Activity_Group_Id>15</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-KOER</Students>
+	<Students>5.A-DOMI-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>18</Id>
+	<Activity_Group_Id>15</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5.A-NAZO-KOER</Students>
+	<Students>5.A-DOMI-KOER</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>19</Id>
+	<Activity_Group_Id>19</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>20</Id>
+	<Activity_Group_Id>19</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>21</Id>
+	<Activity_Group_Id>19</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>RINÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>22</Id>
+	<Activity_Group_Id>22</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>RINÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>23</Id>
+	<Activity_Group_Id>22</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>RINÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>24</Id>
+	<Activity_Group_Id>22</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>RINÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>25</Id>
+	<Activity_Group_Id>22</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JÓNÉ</Teacher>
+	<Subject>Biológia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>26</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JÓNÉ</Teacher>
+	<Subject>Életvitel</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>27</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>TANÉ</Teacher>
+	<Subject>Ének</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>28</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PEZS</Teacher>
+	<Subject>Rajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>29</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>POGÉ</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>30</Id>
+	<Activity_Group_Id>30</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>POGÉ</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>31</Id>
+	<Activity_Group_Id>30</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>Osztályfőnöki</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>32</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>5. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JSZK</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>45</Id>
+	<Activity_Group_Id>45</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JSZK</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>46</Id>
+	<Activity_Group_Id>45</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JSZK</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>47</Id>
+	<Activity_Group_Id>45</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JSZK</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>48</Id>
+	<Activity_Group_Id>45</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>49</Id>
+	<Activity_Group_Id>49</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>50</Id>
+	<Activity_Group_Id>49</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>51</Id>
+	<Activity_Group_Id>51</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6.A-NAZO</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>52</Id>
+	<Activity_Group_Id>51</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6.A-NAZO</Students>
+</Activity>
+<Activity>
+	<Teacher>DOMI</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>53</Id>
+	<Activity_Group_Id>53</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6.A-DOMI</Students>
+</Activity>
+<Activity>
+	<Teacher>DOMI</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>54</Id>
+	<Activity_Group_Id>53</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6.A-DOMI</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>55</Id>
+	<Activity_Group_Id>55</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>56</Id>
+	<Activity_Group_Id>55</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>57</Id>
+	<Activity_Group_Id>55</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>58</Id>
+	<Activity_Group_Id>55</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>HAEN</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>59</Id>
+	<Activity_Group_Id>59</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>HAEN</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>60</Id>
+	<Activity_Group_Id>59</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>HAEN</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>61</Id>
+	<Activity_Group_Id>59</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>62</Id>
+	<Activity_Group_Id>62</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>63</Id>
+	<Activity_Group_Id>62</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>64</Id>
+	<Activity_Group_Id>62</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>65</Id>
+	<Activity_Group_Id>62</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Biológia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>66</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Életvitel</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>67</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>TANÉ</Teacher>
+	<Subject>Ének</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>68</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PEZS</Teacher>
+	<Subject>Rajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>69</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BAIM</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>70</Id>
+	<Activity_Group_Id>70</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BAIM</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>71</Id>
+	<Activity_Group_Id>70</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Osztályfőnöki</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>72</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VEDÁ</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>73</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>6. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SIFE</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>74</Id>
+	<Activity_Group_Id>74</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SIFE</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>75</Id>
+	<Activity_Group_Id>74</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SIFE</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>76</Id>
+	<Activity_Group_Id>74</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SIFE</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>77</Id>
+	<Activity_Group_Id>74</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>78</Id>
+	<Activity_Group_Id>78</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>79</Id>
+	<Activity_Group_Id>78</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>80</Id>
+	<Activity_Group_Id>80</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>81</Id>
+	<Activity_Group_Id>80</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>FAMA</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>82</Id>
+	<Activity_Group_Id>82</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>FAMA</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>83</Id>
+	<Activity_Group_Id>82</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>LENÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>84</Id>
+	<Activity_Group_Id>84</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>LENÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>85</Id>
+	<Activity_Group_Id>84</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>LENÉ</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>86</Id>
+	<Activity_Group_Id>84</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>JEER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>87</Id>
+	<Activity_Group_Id>87</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>JEER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>88</Id>
+	<Activity_Group_Id>87</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>JEER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>89</Id>
+	<Activity_Group_Id>87</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>90</Id>
+	<Activity_Group_Id>90</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>91</Id>
+	<Activity_Group_Id>90</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>CESÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>92</Id>
+	<Activity_Group_Id>90</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>JANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>93</Id>
+	<Activity_Group_Id>93</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>JANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>94</Id>
+	<Activity_Group_Id>93</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>JANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>95</Id>
+	<Activity_Group_Id>93</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>96</Id>
+	<Activity_Group_Id>96</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>97</Id>
+	<Activity_Group_Id>96</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>98</Id>
+	<Activity_Group_Id>96</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>99</Id>
+	<Activity_Group_Id>99</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>100</Id>
+	<Activity_Group_Id>99</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>101</Id>
+	<Activity_Group_Id>99</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BEJÁ</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>102</Id>
+	<Activity_Group_Id>102</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BEJÁ</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>103</Id>
+	<Activity_Group_Id>102</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Kémia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>104</Id>
+	<Activity_Group_Id>104</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Kémia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>105</Id>
+	<Activity_Group_Id>104</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JÓNÉ</Teacher>
+	<Subject>Biológia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>106</Id>
+	<Activity_Group_Id>106</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JÓNÉ</Teacher>
+	<Subject>Biológia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>107</Id>
+	<Activity_Group_Id>106</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Földrajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>108</Id>
+	<Activity_Group_Id>108</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Földrajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>109</Id>
+	<Activity_Group_Id>108</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>TANÉ</Teacher>
+	<Subject>Ének</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>110</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PEZS</Teacher>
+	<Subject>Rajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>111</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VEDÁ</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>112</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-FAMA-JEER-RANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-CESÁ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-JANÉ-VEDÁ2</Students>
+	<Students>7.A-NAZO-JEER-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>VEDÁ</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>113</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7.A-FAMA-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-FAMA-LENÉ-RANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-CESÁ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-JANÉ-VEDÁ1</Students>
+	<Students>7.A-NAZO-LENÉ-RANÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>POGÉ</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>114</Id>
+	<Activity_Group_Id>114</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>POGÉ</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>115</Id>
+	<Activity_Group_Id>114</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SINÉ</Teacher>
+	<Subject>Osztályfőnöki</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>116</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>7. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>117</Id>
+	<Activity_Group_Id>117</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>118</Id>
+	<Activity_Group_Id>117</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>119</Id>
+	<Activity_Group_Id>117</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>120</Id>
+	<Activity_Group_Id>117</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>121</Id>
+	<Activity_Group_Id>121</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>122</Id>
+	<Activity_Group_Id>121</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>123</Id>
+	<Activity_Group_Id>121</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>124</Id>
+	<Activity_Group_Id>124</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>LTIS</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>125</Id>
+	<Activity_Group_Id>124</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Kémia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>126</Id>
+	<Activity_Group_Id>126</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Kémia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>127</Id>
+	<Activity_Group_Id>126</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>KIGA</Teacher>
+	<Subject>Biológia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>128</Id>
+	<Activity_Group_Id>128</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>KIGA</Teacher>
+	<Subject>Biológia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>129</Id>
+	<Activity_Group_Id>128</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Földrajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>130</Id>
+	<Activity_Group_Id>130</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Földrajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>131</Id>
+	<Activity_Group_Id>130</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>TANÉ</Teacher>
+	<Subject>Ének</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>132</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PEZS</Teacher>
+	<Subject>Rajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>133</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BAIM</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>134</Id>
+	<Activity_Group_Id>134</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BAIM</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>135</Id>
+	<Activity_Group_Id>134</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Osztályfőnöki</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>136</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>137</Id>
+	<Activity_Group_Id>137</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>138</Id>
+	<Activity_Group_Id>137</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>KOER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>139</Id>
+	<Activity_Group_Id>137</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>VEDÁ</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>140</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+</Activity>
+<Activity>
+	<Teacher>VEDÁ</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>141</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>SUKA</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>142</Id>
+	<Activity_Group_Id>142</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>SUKA</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>143</Id>
+	<Activity_Group_Id>142</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>SUKA</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>144</Id>
+	<Activity_Group_Id>142</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>145</Id>
+	<Activity_Group_Id>145</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>146</Id>
+	<Activity_Group_Id>145</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>DOMI</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>147</Id>
+	<Activity_Group_Id>147</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>DOMI</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>148</Id>
+	<Activity_Group_Id>147</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>KOKÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>149</Id>
+	<Activity_Group_Id>149</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>KOKÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>150</Id>
+	<Activity_Group_Id>149</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>KOKÁ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>151</Id>
+	<Activity_Group_Id>149</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-KOKÁ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-KOKÁ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-KOKÁ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>152</Id>
+	<Activity_Group_Id>152</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>153</Id>
+	<Activity_Group_Id>152</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>154</Id>
+	<Activity_Group_Id>152</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-RANÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-RANÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-RANÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>PINÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>155</Id>
+	<Activity_Group_Id>155</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>PINÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>156</Id>
+	<Activity_Group_Id>155</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>PINÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>157</Id>
+	<Activity_Group_Id>155</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8.A-NAZO-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-NAZO-SUKA-PINÉ-VEDÁ2</Students>
+	<Students>8.A-DOMI-KOER-PINÉ-VEDÁ1</Students>
+	<Students>8.A-DOMI-SUKA-PINÉ-VEDÁ2</Students>
+</Activity>
+<Activity>
+	<Teacher>SINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>158</Id>
+	<Activity_Group_Id>158</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>159</Id>
+	<Activity_Group_Id>158</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>8. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>160</Id>
+	<Activity_Group_Id>160</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>161</Id>
+	<Activity_Group_Id>160</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>162</Id>
+	<Activity_Group_Id>160</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>CSNÉ</Teacher>
+	<Subject>Magyar</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>163</Id>
+	<Activity_Group_Id>160</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>164</Id>
+	<Activity_Group_Id>164</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>165</Id>
+	<Activity_Group_Id>164</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PINÉ</Teacher>
+	<Subject>Történelem</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>166</Id>
+	<Activity_Group_Id>164</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BVNÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>167</Id>
+	<Activity_Group_Id>167</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BVNÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>168</Id>
+	<Activity_Group_Id>167</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BVNÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>169</Id>
+	<Activity_Group_Id>167</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BVNÉ</Teacher>
+	<Subject>Matematika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>4</Total_Duration>
+	<Id>170</Id>
+	<Activity_Group_Id>167</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NATI</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>171</Id>
+	<Activity_Group_Id>171</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NATI</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>172</Id>
+	<Activity_Group_Id>171</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NATI</Teacher>
+	<Subject>Fizika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>173</Id>
+	<Activity_Group_Id>171</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Kémia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>174</Id>
+	<Activity_Group_Id>174</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>SZIT</Teacher>
+	<Subject>Kémia</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>175</Id>
+	<Activity_Group_Id>174</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Földrajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>176</Id>
+	<Activity_Group_Id>176</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>VIPÁ</Teacher>
+	<Subject>Földrajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>177</Id>
+	<Activity_Group_Id>176</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>TANÉ</Teacher>
+	<Subject>Ének</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>178</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PEZS</Teacher>
+	<Subject>Rajz</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>179</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>POGÉ</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>180</Id>
+	<Activity_Group_Id>180</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>POGÉ</Teacher>
+	<Subject>Testnevelés</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>181</Id>
+	<Activity_Group_Id>180</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>BVNÉ</Teacher>
+	<Subject>Osztályfőnöki</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>182</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>183</Id>
+	<Activity_Group_Id>183</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-DENÉ-PRGY</Students>
+	<Students>9.A-NAZO-JANÉ-MOLÁ</Students>
+	<Students>9.A-NAZO-RANÉ-PRGY</Students>
+	<Students>9.A-NAZO-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>NAZO</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>184</Id>
+	<Activity_Group_Id>183</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-DENÉ-PRGY</Students>
+	<Students>9.A-NAZO-JANÉ-MOLÁ</Students>
+	<Students>9.A-NAZO-RANÉ-PRGY</Students>
+	<Students>9.A-NAZO-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>FAMA</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>185</Id>
+	<Activity_Group_Id>185</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-FAMA-DENÉ-PRGY</Students>
+	<Students>9.A-FAMA-JANÉ-MÓLÁ</Students>
+	<Students>9.A-FAMA-RANÉ-PRGY</Students>
+	<Students>9.A-FAMA-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>FAMA</Teacher>
+	<Subject>Hittan</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>2</Total_Duration>
+	<Id>186</Id>
+	<Activity_Group_Id>185</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-FAMA-DENÉ-PRGY</Students>
+	<Students>9.A-FAMA-JANÉ-MÓLÁ</Students>
+	<Students>9.A-FAMA-RANÉ-PRGY</Students>
+	<Students>9.A-FAMA-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>JEER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>187</Id>
+	<Activity_Group_Id>187</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JEER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>188</Id>
+	<Activity_Group_Id>187</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>JEER</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>189</Id>
+	<Activity_Group_Id>187</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>MOAL</Teacher>
+	<Subject>1. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>190</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9. A</Students>
+</Activity>
+<Activity>
+	<Teacher>PRGY</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>191</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-DENÉ-PRGY</Students>
+	<Students>9.A-NAZO-RANÉ-PRGY</Students>
+	<Students>9.A-NAZO-MOTÜ-PRGY</Students>
+	<Students>9.A-FAMA-DENÉ-PRGY</Students>
+	<Students>9.A-FAMA-RANÉ-PRGY</Students>
+	<Students>9.A-FAMA-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>MOLÁ</Teacher>
+	<Subject>Informatika</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>1</Total_Duration>
+	<Id>192</Id>
+	<Activity_Group_Id>0</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-JANÉ-MOLÁ</Students>
+	<Students>9.A-FAMA-JANÉ-MÓLÁ</Students>
+</Activity>
+<Activity>
+	<Teacher>DENÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>193</Id>
+	<Activity_Group_Id>193</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-DENÉ-PRGY</Students>
+	<Students>9.A-FAMA-DENÉ-PRGY</Students>
+	<Students>9.B-mf-NBCS-KRED-DENÉ</Students>
+	<Students>9.B-mf-NBCS-JEER-DENÉ</Students>
+	<Students>9.B-mf-NBCS-KOER-DENÉ</Students>
+	<Students>9.B-mf-FAMA-KRED-DENÉ</Students>
+	<Students>9.B-mf-FAMA-JEER-DENÉ</Students>
+	<Students>9.B-mf-FAMA-KOER-DENÉ</Students>
+	<Students>9.C-spa-NBCS-DENÉ</Students>
+	<Students>9.C-spa-EDIT-DENÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>DENÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>194</Id>
+	<Activity_Group_Id>193</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-DENÉ-PRGY</Students>
+	<Students>9.A-FAMA-DENÉ-PRGY</Students>
+	<Students>9.B-mf-NBCS-KRED-DENÉ</Students>
+	<Students>9.B-mf-NBCS-JEER-DENÉ</Students>
+	<Students>9.B-mf-NBCS-KOER-DENÉ</Students>
+	<Students>9.B-mf-FAMA-KRED-DENÉ</Students>
+	<Students>9.B-mf-FAMA-JEER-DENÉ</Students>
+	<Students>9.B-mf-FAMA-KOER-DENÉ</Students>
+	<Students>9.C-spa-NBCS-DENÉ</Students>
+	<Students>9.C-spa-EDIT-DENÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>DENÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>195</Id>
+	<Activity_Group_Id>193</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-DENÉ-PRGY</Students>
+	<Students>9.A-FAMA-DENÉ-PRGY</Students>
+	<Students>9.B-mf-NBCS-KRED-DENÉ</Students>
+	<Students>9.B-mf-NBCS-JEER-DENÉ</Students>
+	<Students>9.B-mf-NBCS-KOER-DENÉ</Students>
+	<Students>9.B-mf-FAMA-KRED-DENÉ</Students>
+	<Students>9.B-mf-FAMA-JEER-DENÉ</Students>
+	<Students>9.B-mf-FAMA-KOER-DENÉ</Students>
+	<Students>9.C-spa-NBCS-DENÉ</Students>
+	<Students>9.C-spa-EDIT-DENÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>JANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>196</Id>
+	<Activity_Group_Id>196</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-JANÉ-MOLÁ</Students>
+	<Students>9.A-FAMA-JANÉ-MÓLÁ</Students>
+	<Students>9.B-mt-NBCS-KRED-JANÉ</Students>
+	<Students>9.B-mt-NBCS-JEER-JANÉ</Students>
+	<Students>9.B-mt-NBCS-KOER-JANÉ</Students>
+	<Students>9.B-mt-FAMA-KRED-JANÉ</Students>
+	<Students>9.B-mt-FAMA-JEER-JANÉ</Students>
+	<Students>9.B-mt-FAMA-KOER-JANÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>JANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>197</Id>
+	<Activity_Group_Id>196</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-JANÉ-MOLÁ</Students>
+	<Students>9.A-FAMA-JANÉ-MÓLÁ</Students>
+	<Students>9.B-mt-NBCS-KRED-JANÉ</Students>
+	<Students>9.B-mt-NBCS-JEER-JANÉ</Students>
+	<Students>9.B-mt-NBCS-KOER-JANÉ</Students>
+	<Students>9.B-mt-FAMA-KRED-JANÉ</Students>
+	<Students>9.B-mt-FAMA-JEER-JANÉ</Students>
+	<Students>9.B-mt-FAMA-KOER-JANÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>JANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>198</Id>
+	<Activity_Group_Id>196</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-JANÉ-MOLÁ</Students>
+	<Students>9.A-FAMA-JANÉ-MÓLÁ</Students>
+	<Students>9.B-mt-NBCS-KRED-JANÉ</Students>
+	<Students>9.B-mt-NBCS-JEER-JANÉ</Students>
+	<Students>9.B-mt-NBCS-KOER-JANÉ</Students>
+	<Students>9.B-mt-FAMA-KRED-JANÉ</Students>
+	<Students>9.B-mt-FAMA-JEER-JANÉ</Students>
+	<Students>9.B-mt-FAMA-KOER-JANÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>199</Id>
+	<Activity_Group_Id>199</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-RANÉ-PRGY</Students>
+	<Students>9.A-FAMA-RANÉ-PRGY</Students>
+	<Students>9.B-mt-NBCS-KRED-RANÉ</Students>
+	<Students>9.B-mt-NBCS-JEER-RANÉ</Students>
+	<Students>9.B-mt-NBCS-KOER-RANÉ</Students>
+	<Students>9.B-mt-FAMA-KRED-RANÉ</Students>
+	<Students>9.B-mt-FAMA-JEER-RANÉ</Students>
+	<Students>9.B-mt-FAMA-KOER-RANÉ</Students>
+	<Students>9.C-spa-NBCS-RANÉ</Students>
+	<Students>9.C-spa-EDIT-RANÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>200</Id>
+	<Activity_Group_Id>199</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-RANÉ-PRGY</Students>
+	<Students>9.A-FAMA-RANÉ-PRGY</Students>
+	<Students>9.B-mt-NBCS-KRED-RANÉ</Students>
+	<Students>9.B-mt-NBCS-JEER-RANÉ</Students>
+	<Students>9.B-mt-NBCS-KOER-RANÉ</Students>
+	<Students>9.B-mt-FAMA-KRED-RANÉ</Students>
+	<Students>9.B-mt-FAMA-JEER-RANÉ</Students>
+	<Students>9.B-mt-FAMA-KOER-RANÉ</Students>
+	<Students>9.C-spa-NBCS-RANÉ</Students>
+	<Students>9.C-spa-EDIT-RANÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>RANÉ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>201</Id>
+	<Activity_Group_Id>199</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-RANÉ-PRGY</Students>
+	<Students>9.A-FAMA-RANÉ-PRGY</Students>
+	<Students>9.B-mt-NBCS-KRED-RANÉ</Students>
+	<Students>9.B-mt-NBCS-JEER-RANÉ</Students>
+	<Students>9.B-mt-NBCS-KOER-RANÉ</Students>
+	<Students>9.B-mt-FAMA-KRED-RANÉ</Students>
+	<Students>9.B-mt-FAMA-JEER-RANÉ</Students>
+	<Students>9.B-mt-FAMA-KOER-RANÉ</Students>
+	<Students>9.C-spa-NBCS-RANÉ</Students>
+	<Students>9.C-spa-EDIT-RANÉ</Students>
+</Activity>
+<Activity>
+	<Teacher>MOTÜ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>202</Id>
+	<Activity_Group_Id>202</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-MOTÜ-PRGY</Students>
+	<Students>9.A-FAMA-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>MOTÜ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>203</Id>
+	<Activity_Group_Id>202</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-MOTÜ-PRGY</Students>
+	<Students>9.A-FAMA-MOTÜ-PRGY</Students>
+</Activity>
+<Activity>
+	<Teacher>MOTÜ</Teacher>
+	<Subject>2. nyelv</Subject>
+	<Subject_Tag></Subject_Tag>
+	<Duration>1</Duration>
+	<Total_Duration>3</Total_Duration>
+	<Id>204</Id>
+	<Activity_Group_Id>202</Activity_Group_Id>
+	<Active>yes</Active>
+	<Students>9.A-NAZO-MOTÜ-PRGY</Students>
+	<Students>9.A-FAMA-MOTÜ-PRGY</Students>
+</Activity>
+</Activities_List>
+
+<Rooms_List>
+<Room>
+	<Name>F1</Name>
+	<Capacity>32</Capacity>
+</Room>
+<Room>
+	<Name>F2</Name>
+	<Capacity>38</Capacity>
+</Room>
+<Room>
+	<Name>F3</Name>
+	<Capacity>30</Capacity>
+</Room>
+<Room>
+	<Name>F4</Name>
+	<Capacity>28</Capacity>
+</Room>
+<Room>
+	<Name>F5</Name>
+	<Capacity>38</Capacity>
+</Room>
+<Room>
+	<Name>F6</Name>
+	<Capacity>24</Capacity>
+</Room>
+<Room>
+	<Name>FUT</Name>
+	<Capacity>30</Capacity>
+</Room>
+<Room>
+	<Name>FUD</Name>
+	<Capacity>30</Capacity>
+</Room>
+<Room>
+	<Name>1E1</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>1E3</Name>
+	<Capacity>34</Capacity>
+</Room>
+<Room>
+	<Name>1E4</Name>
+	<Capacity>28</Capacity>
+</Room>
+<Room>
+	<Name>1E5</Name>
+	<Capacity>38</Capacity>
+</Room>
+<Room>
+	<Name>1E6</Name>
+	<Capacity>22</Capacity>
+</Room>
+<Room>
+	<Name>MÉD</Name>
+	<Capacity>40</Capacity>
+</Room>
+<Room>
+	<Name>BOD</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>KÉM</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>FIE</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>FIL</Name>
+	<Capacity>30</Capacity>
+</Room>
+<Room>
+	<Name>N1</Name>
+	<Capacity>21</Capacity>
+</Room>
+<Room>
+	<Name>N2</Name>
+	<Capacity>16</Capacity>
+</Room>
+<Room>
+	<Name>BIE</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>BIL</Name>
+	<Capacity>24</Capacity>
+</Room>
+<Room>
+	<Name>ZEN</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>TOR</Name>
+	<Capacity>100</Capacity>
+</Room>
+<Room>
+	<Name>SZJ</Name>
+	<Capacity>20</Capacity>
+</Room>
+<Room>
+	<Name>SZB</Name>
+	<Capacity>18</Capacity>
+</Room>
+<Room>
+	<Name>OLV</Name>
+	<Capacity>36</Capacity>
+</Room>
+<Room>
+	<Name>KTK</Name>
+	<Capacity>8</Capacity>
+</Room>
+<Room>
+	<Name>FIT</Name>
+	<Capacity>12</Capacity>
+</Room>
+<Room>
+	<Name>SZÁM</Name>
+	<Capacity>43</Capacity>
+</Room>
+</Rooms_List>
+
+<Time_Constraints_List>
+<ConstraintBasicCompulsoryTime>
+	<Weight_Percentage>100</Weight_Percentage>
+</ConstraintBasicCompulsoryTime>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>1</Activity_Id>
+	<Activity_Id>2</Activity_Id>
+	<Activity_Id>3</Activity_Id>
+	<Activity_Id>4</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>5</Activity_Id>
+	<Activity_Id>6</Activity_Id>
+	<MinDays>2</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>7</Activity_Id>
+	<Activity_Id>8</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>9</Activity_Id>
+	<Activity_Id>10</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>11</Activity_Id>
+	<Activity_Id>12</Activity_Id>
+	<Activity_Id>13</Activity_Id>
+	<Activity_Id>14</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>15</Activity_Id>
+	<Activity_Id>16</Activity_Id>
+	<Activity_Id>17</Activity_Id>
+	<Activity_Id>18</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>19</Activity_Id>
+	<Activity_Id>20</Activity_Id>
+	<Activity_Id>21</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>22</Activity_Id>
+	<Activity_Id>23</Activity_Id>
+	<Activity_Id>24</Activity_Id>
+	<Activity_Id>25</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>30</Activity_Id>
+	<Activity_Id>31</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintStudentsMaxHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Maximum_Hours_Daily>7</Maximum_Hours_Daily>
+</ConstraintStudentsMaxHoursDaily>
+<ConstraintStudentsNoGaps>
+	<Weight_Percentage>100</Weight_Percentage>
+</ConstraintStudentsNoGaps>
+<ConstraintStudentsSetEarly>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Students>2006/2007</Students>
+</ConstraintStudentsSetEarly>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>LTIS</Teacher_Name>
+	<Day>Hétfő</Day>
+	<Start_Hour>7.</Start_Hour>
+	<End_Hour>8.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>LTIS</Teacher_Name>
+	<Day>Kedd</Day>
+	<Start_Hour>7.</Start_Hour>
+	<End_Hour>8.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>LTIS</Teacher_Name>
+	<Day>Szerda</Day>
+	<Start_Hour>7.</Start_Hour>
+	<End_Hour>8.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>LTIS</Teacher_Name>
+	<Day>Csütörtök</Day>
+	<Start_Hour>7.</Start_Hour>
+	<End_Hour>8.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>LTIS</Teacher_Name>
+	<Day>Péntek</Day>
+	<Start_Hour>7.</Start_Hour>
+	<End_Hour>8.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>UDZS</Teacher_Name>
+	<Day>Csütörtök</Day>
+	<Start_Hour>1.</Start_Hour>
+	<End_Hour>2.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintTeacherNotAvailable>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>VIPÁ</Teacher_Name>
+	<Day>Hétfő</Day>
+	<Start_Hour>1.</Start_Hour>
+	<End_Hour>8.</End_Hour>
+</ConstraintTeacherNotAvailable>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>45</Activity_Id>
+	<Activity_Id>46</Activity_Id>
+	<Activity_Id>47</Activity_Id>
+	<Activity_Id>48</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>49</Activity_Id>
+	<Activity_Id>50</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>51</Activity_Id>
+	<Activity_Id>52</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>53</Activity_Id>
+	<Activity_Id>54</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>55</Activity_Id>
+	<Activity_Id>56</Activity_Id>
+	<Activity_Id>57</Activity_Id>
+	<Activity_Id>58</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>59</Activity_Id>
+	<Activity_Id>60</Activity_Id>
+	<Activity_Id>61</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>62</Activity_Id>
+	<Activity_Id>63</Activity_Id>
+	<Activity_Id>64</Activity_Id>
+	<Activity_Id>65</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>70</Activity_Id>
+	<Activity_Id>71</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintActivitiesPreferredTimes>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name>CESÁ</Teacher_Name>
+	<Students_Name>5. A</Students_Name>
+	<Subject_Name>Osztályfőnöki</Subject_Name>
+	<Subject_Tag_Name></Subject_Tag_Name>
+	<Number_of_Preferred_Times>15</Number_of_Preferred_Times>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>5.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>5.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>5.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>5.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>5.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+</ConstraintActivitiesPreferredTimes>
+<ConstraintStudentsSetNoGaps>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Students>2006/2007</Students>
+</ConstraintStudentsSetNoGaps>
+<ConstraintStudentsSetMaxHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Maximum_Hours_Daily>6</Maximum_Hours_Daily>
+	<Students>6. A</Students>
+</ConstraintStudentsSetMaxHoursDaily>
+<ConstraintStudentsSetMaxHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Maximum_Hours_Daily>6</Maximum_Hours_Daily>
+	<Students>5. A</Students>
+</ConstraintStudentsSetMaxHoursDaily>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>74</Activity_Id>
+	<Activity_Id>75</Activity_Id>
+	<Activity_Id>76</Activity_Id>
+	<Activity_Id>77</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>78</Activity_Id>
+	<Activity_Id>79</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>80</Activity_Id>
+	<Activity_Id>81</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>82</Activity_Id>
+	<Activity_Id>83</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>84</Activity_Id>
+	<Activity_Id>85</Activity_Id>
+	<Activity_Id>86</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>87</Activity_Id>
+	<Activity_Id>88</Activity_Id>
+	<Activity_Id>89</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>90</Activity_Id>
+	<Activity_Id>91</Activity_Id>
+	<Activity_Id>92</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>93</Activity_Id>
+	<Activity_Id>94</Activity_Id>
+	<Activity_Id>95</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>96</Activity_Id>
+	<Activity_Id>97</Activity_Id>
+	<Activity_Id>98</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>99</Activity_Id>
+	<Activity_Id>100</Activity_Id>
+	<Activity_Id>101</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>102</Activity_Id>
+	<Activity_Id>103</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>104</Activity_Id>
+	<Activity_Id>105</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>106</Activity_Id>
+	<Activity_Id>107</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>108</Activity_Id>
+	<Activity_Id>109</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintActivitiesPreferredTimes>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name></Teacher_Name>
+	<Students_Name>6. A</Students_Name>
+	<Subject_Name>Osztályfőnöki</Subject_Name>
+	<Subject_Tag_Name></Subject_Tag_Name>
+	<Number_of_Preferred_Times>10</Number_of_Preferred_Times>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+</ConstraintActivitiesPreferredTimes>
+<ConstraintActivitiesPreferredTimes>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Teacher_Name></Teacher_Name>
+	<Students_Name>7. A</Students_Name>
+	<Subject_Name>Osztályfőnöki</Subject_Name>
+	<Subject_Tag_Name></Subject_Tag_Name>
+	<Number_of_Preferred_Times>10</Number_of_Preferred_Times>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>6.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Hétfő</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Kedd</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Szerda</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Csütörtök</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+	<Preferred_Time>
+		<Preferred_Day>Péntek</Preferred_Day>
+		<Preferred_Hour>7.</Preferred_Hour>
+	</Preferred_Time>
+</ConstraintActivitiesPreferredTimes>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>114</Activity_Id>
+	<Activity_Id>115</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>117</Activity_Id>
+	<Activity_Id>118</Activity_Id>
+	<Activity_Id>119</Activity_Id>
+	<Activity_Id>120</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>121</Activity_Id>
+	<Activity_Id>122</Activity_Id>
+	<Activity_Id>123</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>124</Activity_Id>
+	<Activity_Id>125</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>126</Activity_Id>
+	<Activity_Id>127</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>128</Activity_Id>
+	<Activity_Id>129</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>130</Activity_Id>
+	<Activity_Id>131</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>134</Activity_Id>
+	<Activity_Id>135</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>137</Activity_Id>
+	<Activity_Id>138</Activity_Id>
+	<Activity_Id>139</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>142</Activity_Id>
+	<Activity_Id>143</Activity_Id>
+	<Activity_Id>144</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>145</Activity_Id>
+	<Activity_Id>146</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>147</Activity_Id>
+	<Activity_Id>148</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>149</Activity_Id>
+	<Activity_Id>150</Activity_Id>
+	<Activity_Id>151</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>152</Activity_Id>
+	<Activity_Id>153</Activity_Id>
+	<Activity_Id>154</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>155</Activity_Id>
+	<Activity_Id>156</Activity_Id>
+	<Activity_Id>157</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>158</Activity_Id>
+	<Activity_Id>159</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>160</Activity_Id>
+	<Activity_Id>161</Activity_Id>
+	<Activity_Id>162</Activity_Id>
+	<Activity_Id>163</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>164</Activity_Id>
+	<Activity_Id>165</Activity_Id>
+	<Activity_Id>166</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>4</Number_of_Activities>
+	<Activity_Id>167</Activity_Id>
+	<Activity_Id>168</Activity_Id>
+	<Activity_Id>169</Activity_Id>
+	<Activity_Id>170</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>171</Activity_Id>
+	<Activity_Id>172</Activity_Id>
+	<Activity_Id>173</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>174</Activity_Id>
+	<Activity_Id>175</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>176</Activity_Id>
+	<Activity_Id>177</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>180</Activity_Id>
+	<Activity_Id>181</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>183</Activity_Id>
+	<Activity_Id>184</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>2</Number_of_Activities>
+	<Activity_Id>185</Activity_Id>
+	<Activity_Id>186</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>187</Activity_Id>
+	<Activity_Id>188</Activity_Id>
+	<Activity_Id>189</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>193</Activity_Id>
+	<Activity_Id>194</Activity_Id>
+	<Activity_Id>195</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>196</Activity_Id>
+	<Activity_Id>197</Activity_Id>
+	<Activity_Id>198</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>199</Activity_Id>
+	<Activity_Id>200</Activity_Id>
+	<Activity_Id>201</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintMinNDaysBetweenActivities>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Consecutive_If_Same_Day>yes</Consecutive_If_Same_Day>
+	<Number_of_Activities>3</Number_of_Activities>
+	<Activity_Id>202</Activity_Id>
+	<Activity_Id>203</Activity_Id>
+	<Activity_Id>204</Activity_Id>
+	<MinDays>1</MinDays>
+</ConstraintMinNDaysBetweenActivities>
+<ConstraintStudentsSetMinHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Minimum_Hours_Daily>5</Minimum_Hours_Daily>
+	<Students>5. A</Students>
+</ConstraintStudentsSetMinHoursDaily>
+<ConstraintStudentsSetMinHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Minimum_Hours_Daily>5</Minimum_Hours_Daily>
+	<Students>6. A</Students>
+</ConstraintStudentsSetMinHoursDaily>
+<ConstraintStudentsSetMinHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Minimum_Hours_Daily>6</Minimum_Hours_Daily>
+	<Students>7. A</Students>
+</ConstraintStudentsSetMinHoursDaily>
+<ConstraintStudentsSetMinHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Minimum_Hours_Daily>6</Minimum_Hours_Daily>
+	<Students>8. A</Students>
+</ConstraintStudentsSetMinHoursDaily>
+<ConstraintStudentsSetMinHoursDaily>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Minimum_Hours_Daily>6</Minimum_Hours_Daily>
+	<Students>9. A</Students>
+</ConstraintStudentsSetMinHoursDaily>
+</Time_Constraints_List>
+
+<Space_Constraints_List>
+<ConstraintBasicCompulsorySpace>
+	<Weight_Percentage>100</Weight_Percentage>
+</ConstraintBasicCompulsorySpace>
+<ConstraintSubjectPreferredRooms>
+	<Weight_Percentage>95</Weight_Percentage>
+	<Subject>Fizika</Subject>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>FIE</Preferred_Room>
+	<Preferred_Room>FIL</Preferred_Room>
+</ConstraintSubjectPreferredRooms>
+<ConstraintSubjectPreferredRooms>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Subject>Informatika</Subject>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>SZÁM</Preferred_Room>
+	<Preferred_Room>MÉD</Preferred_Room>
+</ConstraintSubjectPreferredRooms>
+<ConstraintSubjectPreferredRooms>
+	<Weight_Percentage>50</Weight_Percentage>
+	<Subject>Biológia</Subject>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>BIE</Preferred_Room>
+	<Preferred_Room>BIL</Preferred_Room>
+</ConstraintSubjectPreferredRooms>
+<ConstraintSubjectPreferredRoom>
+	<Weight_Percentage>70</Weight_Percentage>
+	<Subject>Kémia</Subject>
+	<Room>KÉM</Room>
+</ConstraintSubjectPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>1</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>2</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>3</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>4</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>5</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>6</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>22</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>23</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>24</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>25</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>27</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>45</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>46</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>47</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>48</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>49</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>50</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>62</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>63</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>64</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>65</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>72</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>11</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>12</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>13</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>14</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>15</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>16</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>17</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>18</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>32</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>11</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>19</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>20</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>21</Activity_Id>
+	<Room>1E4</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>18</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>55</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>56</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>57</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>58</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>59</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>60</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>61</Activity_Id>
+	<Room>1E6</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>17</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>18</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>15</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>74</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>75</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>76</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>77</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>78</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>79</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>99</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>100</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>101</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>108</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>109</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>116</Activity_Id>
+	<Room>F1</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>84</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>85</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>86</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>87</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>88</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>89</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>90</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>91</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>92</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>93</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>94</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>95</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>96</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>97</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>98</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>117</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>118</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>119</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>120</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>121</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>122</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>123</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>130</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>131</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>136</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>136</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>158</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>159</Activity_Id>
+	<Room>F3</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>160</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>161</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>162</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>163</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>164</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>165</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>166</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>167</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>168</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>169</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>170</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>176</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>177</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>90</Weight_Percentage>
+	<Activity_Id>182</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>182</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRoom>
+	<Weight_Percentage>100</Weight_Percentage>
+	<Activity_Id>190</Activity_Id>
+	<Room>BOD</Room>
+</ConstraintActivityPreferredRoom>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>142</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>143</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>144</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>149</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>150</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>151</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>152</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>153</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>154</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>155</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>156</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>157</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>193</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>194</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>195</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>196</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>197</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>198</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>199</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>200</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>201</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>202</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>203</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+<ConstraintActivityPreferredRooms>
+	<Weight_Percentage>30</Weight_Percentage>
+	<Activity_Id>204</Activity_Id>
+	<Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
+	<Preferred_Room>N1</Preferred_Room>
+	<Preferred_Room>N2</Preferred_Room>
+</ConstraintActivityPreferredRooms>
+</Space_Constraints_List>
+
+</FET>

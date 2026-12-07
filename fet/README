@@ -1,4 +1,4 @@
-This is FET version 7.12.0
+This is FET version 7.12.1
 
 Program description:
 
@@ -13,16 +13,16 @@ Program description:
 
 Requirements:
 
-	FET is created in the following environment: openSUSE Tumbleweed GNU/Linux distribution, Linux 7.2.9, Xfce 4.20,
-	Xfce Terminal Emulator 1.2.0, Midnight Commander 4.8.33, Krusader 2.9.0, Kate 26.08.2, KDiff3 0.9.99-beta, grep 3.12, sed 4.10,
-	Thunar Bulk Rename 4.20.10, Qt 6.12.0, QMake 3.1, CMake 4.4.3, Ninja 1.13.2, Qt Creator 20.0.2, GCC 16.2.1, Clang 23.1.2, GNU Make 4.4.1,
-	GDB 16.3, Valgrind 3.27.1, Coverity Scan 2024.12.1, Cppcheck 2.19, SpeedCrunch 1.0, QCAD Community Edition 3.26.0.0, Inkscape 1.4.4,
-	GIMP 3.2.6, ImageMagick 7.1.2-32, International Ispell 3.1.20 / Aspell 0.60.8.2, tar 1.35, Gzip 1.15, bzip2 1.0.8, xz 5.8.4,
+	FET is created in the following environment: openSUSE Tumbleweed GNU/Linux distribution, Linux 7.3.3, Xfce 4.20,
+	Xfce Terminal Emulator 1.2.0, Midnight Commander 4.8.33, Krusader 2.9.0, Kate 26.08.3, KDiff3 0.9.99-beta, grep 3.12, sed 4.10,
+	Thunar Bulk Rename 4.20.10, Qt 6.12.0, QMake 3.1, CMake 4.4.4, Ninja 1.13.2, Qt Creator 20.0.2, GCC 16.2.1, Clang 23.1.4, GNU Make 4.4.1,
+	GDB 17.2, Valgrind 3.27.1, Coverity Scan 2024.12.1, Cppcheck 2.19, SpeedCrunch 1.1, QCAD Community Edition 3.26.0.0, Inkscape 1.4.4,
+	GIMP 3.2.6, ImageMagick 7.1.2-35, International Ispell 3.1.20 / Aspell 0.60.8.2, tar 1.35, Gzip 1.15, bzip2 1.0.8, xz 5.8.4,
 	other great software (most of these software packages are free software, in the sense defined by The Free Software Foundation).
 
 	The executable version of FET for Windows is obtained in the following environment: Windows 11 operating system,
-	Command Prompt, Total Commander 11.58, Notepad, Python 3.9.7, ActivePerl 5.28, CMake 3.30.5, Ninja 1.12.1, Qt 6.12.0,
-	QMake 3.1, Qt Creator 20.0.1, MinGW 13.1.0, Microsoft Visual C++ 2019, 7-Zip 26.04.
+	Command Prompt, Total Commander 11.58.1, Notepad, Python 3.9.7, ActivePerl 5.28, CMake 3.30.5, Ninja 1.12.1, Qt 6.12.0,
+	QMake 3.1, Qt Creator 20.0.1, MinGW 13.1.0, Microsoft Visual C++ 2019, 7-Zip 26.06.
 
 	The executable version of FET for GNU/Linux is obtained in the following environment: GNU/Linux Mint 21.3 "Virginia" Xfce Edition
 	with the standard packages, Qt 6.12.0, and possibly linuxdeploy 1-alpha (most of these software packages are free software,
@@ -351,6 +351,18 @@ Running FET:
 	Available platform plugins are: eglfs, wayland-egl, vkkhrdisplay, xcb, offscreen, vnc, minimalegl, linuxfb, minimal, wayland.
 	Aborted (core dumped)",
 	try to install xcb-cursor0 or libxcb-cursor0.
+
+	Note3: A potential problem reported by Michael Towers, regarding GNU/Linux, Qt 6.12.0, and FET:
+	I have noticed a (further) problem with Qt 6.12.0 on Linux.
+	It concerns starting via a symlink when compiled on distributions which place the libraries in "lib64" instead of "lib", i.e. something other
+	than Debian/Ubuntu. Thus this problem should not arise when using the "official" binaries, but it might be a problem if someone out there
+	compiles from source.
+	If you start fet via a symlink (when the Qt libraries are in ../lib64 relative to the fet binary) it will not work (it crashes) if you start
+	fet using the absolute address of the symlink, say "/home/user/bin/fet". Strangely, however, it works if you start using a relative path
+	to the symlink, say "bin/fet". This is where "/home/user/bin/fet" is a symlink to the actual binary.
+	Workaround:
+	Best: don't use Qt 6.12.0 (6.11.3 is fine).
+	Alternative: in CMakeLists.txt force use of "lib" for libraries, set(CMAKE_INSTALL_LIBDIR "lib").
 
 	Note for macOS about using translations: If you want to use FET in a language other than the default, you'll need to move the translation files
 	into the appropriate location. The files you need to move can be found in /Users/YOURUSERNAME/Downloads/fet-v.v.v/translations. You'll want to

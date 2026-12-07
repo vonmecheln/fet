@@ -14046,7 +14046,7 @@ From Michael Towers (on forum):
 
 https://lalescu.ro/liviu/fet/forum/index.php?topic=6942.0
 
- I've been playing around with some ideas to make graphical installers for FET. My first attempt was for Windows using NSIS. It seemed to work, but is limited to Windows and I find NSIS a bit arcane.
+I've been playing around with some ideas to make graphical installers for FET. My first attempt was for Windows using NSIS. It seemed to work, but is limited to Windows and I find NSIS a bit arcane.
 
 Then I thought it should be possible to make an installer using Qt – one which uses the same program libraries as FET itself, so the additional size would be minimal. I have now got one which works on Linux, with a matching uninstaller. Also desktop menu entries and file-type associations are possible.
 
@@ -14545,3 +14545,252 @@ Liviu Lalescu:
 
 Unfortunately, begin at second hour is used in another meaning, for students (begin early max beginnings at second
 hour). It means that the students will arrive at the first hour or at the second as a limit.
+
+917--------------------------------------------------------
+From papxr (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7007.msg39249#msg39249
+
+Indeed, the silver background used to separate the days looks great and works very well!
+
+Just for the sake of visual elegance rather than functionality, I think it would be even nicer if the same silver background were also applied to the top row containing the days of the week.
+
+I've attached an image to show how it would look with the silver background applied there as well.
+
+--->>>>> Finally, I would like to suggest one more feature that I believe would be quite practical.
+
+It would be very useful to have a field in the print dialog where users could enter a custom heading for the timetable they are about to print.
+
+Currently, I have to go to the Institution Information section and manually add extra details, such as the date from which the printed timetable will take effect. Sometimes I even forget to do this and end up having to print the timetable all over again!
+
+Having a simple field labeled "Heading or Subheading" directly in the print dialog would be incredibly convenient and a really welcome improvement!
+
+Snapshot here: Silver background days of the week
+
+Volker Dirr:
+
+That feature is already included.
+
+Use:
+Code Select
+th.xAxis {
+  background-color: silver;
+}
+
+Liviu Lalescu:
+
+Maybe, Volker, but papxr meant in the Print option.
+
+Volker Dirr:
+
+ahh... ok. I just saw my suggestion is for the hours (not the days).
+
+the days are:
+Code Select
+thead {
+  background-color: silver;
+}
+
+But this suggestions must be optional only, since there is text in cells and that might be critical to read with some printers.
+
+Željko Vrabec:
+
+Could you somehow add an option for user to be able to include custom css into print view? Tables in print dialog are uneven.
+
+918--------------------------------------------------------
+From kilindor (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7018.0
+
+I put "group max daily hours"=7.
+How to not repeat a certain number of daily hours more than once a week for a group?
+I have a timetable where one a group studies for 7 hours a day for three consecutive days.
+How can I prevent this and limit it to one day a week?
+In other words, if a group has to study for 7 hours a day, let it be only one day a week; the other days should have fewer hours.
+
+919--------------------------------------------------------
+From Abdelillah Benjelloul (on Facebook):
+
+Subject: Feature suggestion: Automatically lock teachers' working half-days when regenerating timetables.
+
+I have a suggestion regarding the development of FET. Currently, I have to regenerate the timetables due to an increase in
+the number of teachers and classes. I would like to regenerate the timetable while keeping the exact same working half-days
+(mornings/afternoons) for the existing teachers as in the previous timetable. Could you please add an automatic option in FET to lock or
+preserve the teachers' working half-days? Thank you very much.
+
+920--------------------------------------------------------
+From kilindor (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7021.0
+
+I wonder if there is any constraint in morning/evening mode that prevent breaks (or gaps) between morning and evening.
+The study periods are: Morning from 8:00 to 12:00 and Evening from 13:00 to 17:00 (4 hours morning and 4 hours evening).
+The problem is that, sometimes, students study from 8:00 to 10:00 and rest (or gap) until 15:00 to 17:00.
+What I want is if the students study from 8:00 to 10:00, and there are any evening sessions, they must begin at 13:00 or 14:00 NOT 15:00.
+
+There is one more thing.
+I want to avoid a situation where students have only two sessions a day and these two sessions are in LAST two hours of the afternoon.
+What I mean is, for example, on Monday, you might find a group that only has lessons during the last two hours of the afternoon. I want to prevent this.
+
+Liviu Lalescu:
+
+For the first problem, you might want to try students max gaps per real day.
+
+For the second problem, we need a new constraint, to ensure that if a students set has activities in some slots, it must have activities in other slots.
+This is unfortunately more complicated.
+
+kilindor:
+
+"For the first problem, you might want to try students max gaps per real day."
+
+Good it works, thank you.
+
+pinnabilli:
+
+I have a suggestion for the second problem, since I had to face something similar.
+
+In the following, I assume that the timetable spans over 5 real days and consider a sample group of students taking a total of 30 time slots occupied
+with activities. Hopefully the idea is clearer with explicit values.
+
+    Create a placeholder activity, with no students and no teachers, consisting of 5 subactivities with duration 1 (A1 to A5). Set "min 1 days between"
+    to make sure the subactivities spread over the week, once every real day.
+    Add constraint "preferred time slots", so that A1 to A5 have to be placed between 8:00 and 15:00 (non-critical hours).
+    Add constraint "a set of activities occupies max time slots from selection" with all real activities of the group and the additional placeholder
+    activity; mark every time slot of the timetable and set 30 as the maximum. The real activities cannot overlap, because of the students assignment,
+    so every placeholder subactivity is forced to be paired with one real (sub)activity; since placeholders are not in the critical hours, at least
+    one real activity per day is kept away as well.
+
+Repeating the steps with every distinct group of students yields the expected constraint overall. Did I miss something?
+
+921--------------------------------------------------------
+From pinnabilli (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7022.0
+
+In the window "Generate multiple timetables", there is a small variation in the upper box appearance between tabs. In case of multiple threads, the first
+one shows the text and buttons "Pause" and "Restart" slightly offset, when compared to the other tabs.
+
+Build: FET 7.12.0 for GNU/Linux.
+
+922--------------------------------------------------------
+From kilindor (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7023.0
+
+On windows, in the fet settings, I put the alert when fet success generating a table on multi thread option.
+But I don't hear anything when fet generates a table.
+also I tell fet to run an mp3 audio when success but doesn't work either.
+
+I just tested on my Windows 11. I selected the option to beep after each timetable in the multiple generation. It worked, in fet-7.12.0.exe,
+fet-7.12.0-qt5.exe, and fet-7.12.0-qt5-32bit.exe. It beeped loudly after each successful timetable in a multiple generation. I did not verify
+the external command, but if you want I can also verify that.
+
+923--------------------------------------------------------
+From Michael Towers (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7024.0
+
+I have noticed a (further) problem with Qt 6.12.0 on Linux.
+
+It concerns starting via a symlink when compiled on distributions which place the libraries in "lib64" instead of "lib", i.e. something other
+than Debian/Ubuntu. Thus this problem should not arise when using the "official" binaries, but it might be a problem if someone out there compiles from source.
+
+If you start fet via a symlink (when the Qt libraries are in ../lib64 relative to the fet binary) it will not work (it crashes) if you start fet
+using the absolute address of the symlink, say "/home/user/bin/fet". Strangely, however, it works if you start using a relative path to the symlink,
+say "bin/fet". This is where "/home/user/bin/fet" is a symlink to the actual binary.
+
+Workaround:
+
+Best: don't use Qt 6.12.0 (6.11.2 is fine).
+Alternative: in CMakeLists.txt force use of "lib" for libraries, set(CMAKE_INSTALL_LIBDIR "lib").
+
+924--------------------------------------------------------
+From Benahmed Abdelkrim (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7025.0
+
+I have a suggestion that I believe is necessary: for activities shared by multiple subgroups, in order to reduce clutter and avoid confusion for
+students, I suggest that the HTML files should only display the specific subgroups relevant to each student's own timetable.
+
+Liviu Lalescu:
+
+Could you please detail the suggestion? Maybe show an example.
+
+Benahmed Abdelkrim:
+
+Here is a screenshot showing activities shared by several subgroups. It is clear that each student group's timetable displays these activities, while also showing all the subgroups from other groups.
+I suggest adding an option to display only the subgroups relevant to the specific group in question. This would declutter the timetables, result in better-looking printouts, and make the schedules easier for students to understand.
+
+Liviu Lalescu:
+
+I understood now, dear Benahmed! I will add in the TODO.
+
+Until then, may I instruct you to create additional groups to help you? Use the option to add existing subgroups in a group with a double click.
+How could this work? There are two possible different directions:
+
+1) You create a group for all showing subgroups in a group. The timetable will show only these fewer groups, not all subgroups;
+
+or
+
+2) You create a group for all subgroups of that activity, and in the legend explain the contents of this group.
+
+925--------------------------------------------------------
+From Cyrus Ireri (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7030.0
+
+I have shared 2 timetable for students, One is the usual one and another has more information about the subjects.
+Can we achieve the modified one with fet? The essence of the capability of adding more information on the timetable
+is to specify like in the block A, this is the subjects you are doing and this are the teachers. That will need a teacher
+to copy paste. It will help students to know what specifically they do as a class and other teachers will know too if
+interested. This is essential for schools that have many classes and syou get a blocked subject with many teachers and
+subjects taught at the same time.
+
+---
+
+Legend can't help. If we can have Comment 2 /description under students/
+groups, that would solve everything since i would go for one group to the
+other giving description i want for certain class that will be different
+from another. Any teacher or student can confirm essential information about
+their class. As for the comments we have been having, retain it where it has
+been.
+
+About Comments 2 (for students sets):
+
+If there is a way it can have bold and underline option,it can be great.
+
+One write 
+PLEASE NOTE:
+
+BLOCK A:.....
+BLOCK B:....
+Bold option to take care of a word like PLEASE NOTE
+
+---
+
+In the future, consider adding total teachers activities in the teachers
+timetables. It would help instead of counting to confirm teachers
+sessions.
+
+926--------------------------------------------------------
+From Benahmed Abdelkrim (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7033.0
+
+It may sometimes be desirable to avoid any gap between two different activity tags for a students set (all); therefore I suggest adding the following constraint:
+Max gaps between an ordered pair of activity tags for students set(all).
+
+Liviu Lalescu:
+
+Yes, you are right! Unfortunately, it is not so easy to implement. If there were a condition that on each day there are only maximum two activities
+A1 and A2 with affected tags AT1 and AT2, and possibly other activities without the tags AT1 and AT2, then it would be easy. But on a day we might
+have 3 or more affected activities (having either AT1 or AT2). In such cases I cannot imagine an efficient way to implement the constraint.
+
+Anyway, I will add your suggestion in the TODO list.
+
+Edit: if you see the Block planning mode, the last activities time constraint has a constraint, max gaps between activities, and this constraint
+has an explanation. Is that what you would intend? I could port this constraint to the other modes, if needed. But it might be stronger than what you intend.
+
+Benahmed Abdelkrim:
+
+No, that's not what I wanted... If it's difficult, we could consider other solutions...
