@@ -1,4 +1,4 @@
-This is FET version 7.13.0
+This is FET version 7.14.0
 
 Program description:
 
@@ -15,9 +15,9 @@ Requirements:
 
 	FET is created in the following environment: openSUSE Tumbleweed GNU/Linux distribution, Linux 7.3.5, Xfce 4.20,
 	Xfce Terminal Emulator 1.2.0, Midnight Commander 4.8.33, Krusader 2.9.0, Kate 26.08.3, KDiff3 0.9.99-beta, grep 3.12, sed 4.10,
-	Thunar Bulk Rename 4.20.10, Qt 6.12.1, QMake 3.1, CMake 4.5.0, Ninja 1.13.2, Qt Creator 21.0.0, GCC 16.2.1, Clang 23.1.6, GNU Make 4.4.1,
+	Thunar Bulk Rename 4.20.10, Qt 6.12.1, QMake 3.1, CMake 4.5.1, Ninja 1.13.2, Qt Creator 21.0.0, GCC 16.2.1, Clang 23.1.6, GNU Make 4.4.1,
 	GDB 17.2, Valgrind 3.27.1, Coverity Scan 2024.12.1, Cppcheck 2.19, SpeedCrunch 1.1, QCAD Community Edition 3.26.0.0, Inkscape 1.4.4,
-	GIMP 3.2.6, ImageMagick 7.1.2-35, International Ispell 3.1.20 / Aspell 0.60.8.2, tar 1.35, Gzip 1.15, bzip2 1.0.8, xz 5.8.4,
+	GIMP 3.2.8, ImageMagick 7.1.2-35, International Ispell 3.1.20 / Aspell 0.60.8.2, tar 1.35, Gzip 1.15, bzip2 1.0.8, xz 5.8.4,
 	other great software (most of these software packages are free software, in the sense defined by The Free Software Foundation).
 
 	The executable version of FET for Windows is obtained in the following environment: Windows 11 operating system,

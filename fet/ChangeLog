@@ -1,3 +1,13 @@
+ 7.14.0
+	- Slightly improved the XML structure: for the constraints of type teacher/students set home rooms, the number of home
+	rooms is now marked with 'Number_of_Home_Rooms', instead of 'Number_of_Preferred_Rooms', and the home rooms are now
+	marked with 'Home_Room', instead of 'Preferred_Room'.
+	- Improved the error reporting when reading an incorrect file (suggested by more users in the past). Volker Dirr,
+	assisted by ChatGPT, helped correcting some important bugs and had important suggestions.
+	- Bug fixes, including an important generation bug related to the constraints of type 'max single gaps' (reported by
+	Volker Dirr, assisted by ChatGPT). Hopefully, the generation bug was not critical, but could have unnecessarily
+	slowed down some timetables.
+	- Bug fixes and improvements.
  7.13.0
 	- Updated to Qt 6.12.1.
 	- Generalized the constraints of type building(s) min one activity in each available time slot to the constraints of type

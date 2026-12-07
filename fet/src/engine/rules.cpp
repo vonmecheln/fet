@@ -29,6 +29,9 @@ File rules.cpp
 #include <algorithm>
 #include <iostream>
 
+//for std::isfinite
+#include <cmath>
+
 #include <QTextStream>
 #include <QFile>
 #include <QFileDevice>
@@ -98,6 +101,174 @@ int savedStateIterator=0;
 class QWidget;
 class FetMainForm;
 extern FetMainForm* pFetMainForm;
+
+static QSet<QString> subjectsRead;
+static bool correctSubject(const QString& subjectName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && subjectName.isEmpty()) || (!subjectName.isEmpty() && subjectsRead.contains(subjectName)))
+		return true;
+	
+	return false;
+}
+///////
+static QSet<QString> activityTagsRead;
+static bool correctActivityTag(const QString& activityTagName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && activityTagName.isEmpty()) || (!activityTagName.isEmpty() && activityTagsRead.contains(activityTagName)))
+		return true;
+	
+	return false;
+}
+///////
+static QSet<QString> teachersRead;
+static bool correctTeacher(const QString& teacherName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && teacherName.isEmpty()) || (!teacherName.isEmpty() && teachersRead.contains(teacherName)))
+		return true;
+	
+	return false;
+}
+///////
+static QHash<QString, StudentsSet*> currentStudentsHash;
+static bool correctStudentsSet(const QString& studentsSetName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && studentsSetName.isEmpty()) || (!studentsSetName.isEmpty() && currentStudentsHash.contains(studentsSetName)))
+		return true;
+	
+	return false;
+}
+///////
+static QSet<QString> roomsRead;
+static bool correctRoom(const QString& roomName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && roomName.isEmpty()) || (!roomName.isEmpty() && roomsRead.contains(roomName)))
+		return true;
+	
+	return false;
+}
+///////
+static QSet<QString> realRoomsRead;
+static bool correctRealRoom(const QString& realRoomName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && realRoomName.isEmpty()) || (!realRoomName.isEmpty() && realRoomsRead.contains(realRoomName)))
+		return true;
+	
+	return false;
+}
+///////
+static QSet<QString> buildingsRead;
+static bool correctBuilding(const QString& buildingName, bool canBeEmpty=false)
+{
+	if((canBeEmpty && buildingName.isEmpty()) || (!buildingName.isEmpty() && buildingsRead.contains(buildingName)))
+		return true;
+	
+	return false;
+}
+///////
+static QSet<int> activityIdsRead;
+static bool correctActivityId(const QString& activityId)
+{
+	int idn=activityId.toInt();
+
+	if(idn>0 && activityIdsRead.contains(idn))
+		return true;
+	
+	return false;
+}
+static bool correctActivityIdInt(int activityId)
+{
+	if(activityId>0 && activityIdsRead.contains(activityId))
+		return true;
+	
+	return false;
+}
+static bool uniqueActivityIds(const QList<int>& activityIds)
+{
+	QSet<int> ts(activityIds.constBegin(), activityIds.constEnd());
+
+	if(activityIds.count()==ts.count())
+		return true;
+	
+	return false;
+}
+
+static void verifyDoubleValue(QWidget* parent, const QXmlStreamReader& xmlReader, double& val, double minAllowed, double maxAllowed)
+{
+	if(!std::isfinite(val)) //Bug and solution reported by Volker Dirr, assisted by ChatGPT
+		val=minAllowed-1.0;
+
+	assert(minAllowed<=maxAllowed);
+	if(val<minAllowed){
+		RulesReconcilableMessage::warning(parent,
+		 QCoreApplication::translate("Rules", "FET warning", nullptr),
+		 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'double'"
+		 " (real number) is too small, invalid, or missing - it will be made %3.", nullptr)
+		 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()).arg(CustomFETString::number(minAllowed)));
+		val=minAllowed;
+	}
+	else if(val>maxAllowed){
+		RulesReconcilableMessage::warning(parent,
+		 QCoreApplication::translate("Rules", "FET warning", nullptr),
+		 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'double'"
+		 " (real number) is too large, invalid, or missing - it will be made %3.", nullptr)
+		 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()).arg(CustomFETString::number(maxAllowed)));
+		val=maxAllowed;
+	}
+	assert(val>=minAllowed);
+	assert(val<=maxAllowed);
+}
+
+static void verifyIntValue(QWidget* parent, const QXmlStreamReader& xmlReader, int& val, int minAllowed, int maxAllowed)
+{
+	//assert(minAllowed<=maxAllowed); Don't! In some cases if the number of days per week is 1 or
+	//the number of hours per day is 1 it can fail, as reported by Volker Dirr, assisted by ChatGPT.
+	if(minAllowed>maxAllowed){ //Dirty trick to solve this.
+		maxAllowed=minAllowed;
+		if(val<minAllowed){
+			RulesReconcilableMessage::warning(parent,
+			 QCoreApplication::translate("Rules", "FET warning", nullptr),
+			 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'int'"
+			 " (integer number) is too small, invalid, or missing - it will be made %3.", nullptr)
+			 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()).arg(CustomFETString::number(minAllowed)));
+			val=minAllowed;
+		}
+		else if(val>maxAllowed){
+			RulesReconcilableMessage::warning(parent,
+			 QCoreApplication::translate("Rules", "FET warning", nullptr),
+			 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'int'"
+			 " (integer number) is too large, invalid, or missing - it will be made %3.", nullptr)
+			 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()).arg(CustomFETString::number(maxAllowed)));
+			val=maxAllowed;
+		}
+		else{
+			assert(val==minAllowed);
+			assert(val==maxAllowed);
+			RulesReconcilableMessage::warning(parent,
+			 QCoreApplication::translate("Rules", "FET warning", nullptr),
+			 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'int'"
+			 " (integer number) is invalid.", nullptr)
+			 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()));
+		}
+	}
+	else if(val<minAllowed){
+		RulesReconcilableMessage::warning(parent,
+		 QCoreApplication::translate("Rules", "FET warning", nullptr),
+		 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'int'"
+		 " (integer number) is too small, invalid, or missing - it will be made %3.", nullptr)
+		 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()).arg(CustomFETString::number(minAllowed)));
+		val=minAllowed;
+	}
+	else if(val>maxAllowed){
+		RulesReconcilableMessage::warning(parent,
+		 QCoreApplication::translate("Rules", "FET warning", nullptr),
+		 QCoreApplication::translate("Rules", "XML error in line %1, column %2: The value of type 'int'"
+		 " (integer number) is too large, invalid, or missing - it will be made %3.", nullptr)
+		 .arg(xmlReader.lineNumber()).arg(xmlReader.columnNumber()).arg(CustomFETString::number(maxAllowed)));
+		val=maxAllowed;
+	}
+	assert(val>=minAllowed);
+	assert(val<=maxAllowed);
+}
 
 void showStatusBarAutosaved();
 void updateFetMainFormAfterHistoryRestored(int iterationsBackward);
@@ -15333,6 +15504,15 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 
 bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, const QString& commandLineDirectory) //commandLineDirectory has trailing FILE_SEP
 {
+	subjectsRead.clear();
+	activityTagsRead.clear();
+	teachersRead.clear();
+	currentStudentsHash.clear();
+	roomsRead.clear();
+	realRoomsRead.clear();
+	buildingsRead.clear();
+	activityIdsRead.clear();
+	
 	//Clear old rules, initialize new rules
 	if(this->initialized)
 		this->clear();
@@ -16314,7 +16494,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			}
 		}
 		else if(xmlReader.name()==QString("Subjects_List")){
-			QSet<QString> subjectsRead;
+			//QSet<QString> subjectsRead;
 		
 			int tmp=0;
 			assert(xmlReader.isStartElement());
@@ -16387,7 +16567,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			}
 		}
 		else if(xmlReader.name()==QString("Subject_Tags_List")){
-			QSet<QString> activityTagsRead;
+			//QSet<QString> activityTagsRead;
 		
 			RulesReconcilableMessage::information(parent, tr("FET information"), tr("Your file contains subject tags list"
 			  ", which is named in versions>=5.5.0 activity tags list"));
@@ -16453,8 +16633,8 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			}
 		}
 		else if(xmlReader.name()==QString("Activity_Tags_List")){
-			QSet<QString> activityTagsRead;
-		
+			//QSet<QString> activityTagsRead;
+			
 			int tmp=0;
 			assert(xmlReader.isStartElement());
 			while(xmlReader.readNextStartElement()){
@@ -16534,11 +16714,13 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			}
 		}
 		else if(xmlReader.name()==QString("Teachers_List")){
-			QSet<QString> teachersRead;
+			//teachersRead.clear();
 			
-			QSet<QString> subjectsRead; //we assume that the reading of the subjects is done before the reading of the teachers
+			//QSet<QString> teachersRead;
+			
+			/*QSet<QString> subjectsRead; //we assume that the reading of the subjects is done before the reading of the teachers
 			for(Subject* sbj : std::as_const(subjectsList))
-				subjectsRead.insert(sbj->name);
+				subjectsRead.insert(sbj->name);*/
 		
 			int tmp=0;
 			assert(xmlReader.isStartElement());
@@ -16948,16 +17130,16 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 		//end 2021-03-20
 		else if(xmlReader.name()==QString("Students_List")){
 			QSet<StudentsSet*> allAllocatedStudentsSets;
-		
+			
 			bool okStudents=true;
-	
+			
 			//permanentStudentsHash.clear();
-		
-			QHash<QString, StudentsSet*> currentStudentsHash;
-		
+			
+			//QHash<QString, StudentsSet*> currentStudentsHash;
+			
 			int tsgr=0;
 			int tgr=0;
-		
+			
 			int ny=0;
 			assert(xmlReader.isStartElement());
 			while(xmlReader.readNextStartElement()){
@@ -17761,6 +17943,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						xmlReader.raiseError(tr("%1 is incorrect").arg("Number_of_Students"));
 					else if(correct){
 						assert(id>=0 && gid>=0);
+						
+						assert(!activityIdsRead.contains(id));
+						activityIdsRead.insert(id);
+						
 						assert(d>0);
 						if(td<0)
 							td=d;
@@ -17817,7 +18003,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			//NOT! xmlReaderNumberOfUnrecognizedFields++; because this entry was once allowed
 		}
 		else if(xmlReader.name()==QString("Buildings_List")){
-			QSet<QString> buildingsRead;
+			//QSet<QString> buildingsRead;
 		
 			int tmp=0;
 			assert(xmlReader.isStartElement());
@@ -17893,8 +18079,8 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			}
 		}
 		else if(xmlReader.name()==QString("Rooms_List")){
-			QSet<QString> roomsRead;
-		
+			//QSet<QString> roomsRead;
+			
 			int tmp=0;
 			assert(xmlReader.isStartElement());
 			while(xmlReader.readNextStartElement()){
@@ -18047,6 +18233,8 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						}
 						else{
 							roomsRead.insert(rm->name);
+							if(!rm->isVirtual)
+								realRoomsRead.insert(rm->name);
 							addRoomFast(rm);
 							tmp++;
 							xmlReadingLog+="   Room inserted\n";
@@ -18104,7 +18292,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				xmlReadingLog+="   Found "+xmlReader.name().toString()+" tag\n";
 				crt_constraint=nullptr;
 				if(xmlReader.name()==QString("ConstraintBasicCompulsoryTime")){
-					crt_constraint=readBasicCompulsoryTime(xmlReader, xmlReadingLog);
+					crt_constraint=readBasicCompulsoryTime(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherNotAvailable")){
 					if(reportTeacherNotAvailableChange){
@@ -18116,27 +18304,27 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportTeacherNotAvailableChange=false;
 					}
 
-					crt_constraint=readTeacherNotAvailable(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherNotAvailable(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherNotAvailableTimes")){
-					crt_constraint=readTeacherNotAvailableTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherNotAvailableTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherMaxDaysPerWeek")){
-					crt_constraint=readTeacherMaxDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeachersMaxDaysPerWeek")){
-					crt_constraint=readTeachersMaxDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherMinDaysPerWeek")){
-					crt_constraint=readTeacherMinDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeachersMinDaysPerWeek")){
-					crt_constraint=readTeachersMinDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherIntervalMaxDaysPerWeek")){
@@ -18169,10 +18357,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportStudentsSetNotAvailableChange=false;
 					}
 
-					crt_constraint=readStudentsSetNotAvailable(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetNotAvailable(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetNotAvailableTimes")){
-					crt_constraint=readStudentsSetNotAvailableTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetNotAvailableTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMinNDaysBetweenActivities")){
 					crt_constraint=readMinNDaysBetweenActivities(parent, xmlReader, xmlReadingLog);
@@ -18184,107 +18372,107 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					crt_constraint=readMinHalfDaysBetweenActivities(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMaxDaysBetweenActivities")){
-					crt_constraint=readMaxDaysBetweenActivities(xmlReader, xmlReadingLog);
+					crt_constraint=readMaxDaysBetweenActivities(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesMaxHourlySpan")){
-					crt_constraint=readActivitiesMaxHourlySpan(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMaxHourlySpan(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMaxHalfDaysBetweenActivities")){
-					crt_constraint=readMaxHalfDaysBetweenActivities(xmlReader, xmlReadingLog);
+					crt_constraint=readMaxHalfDaysBetweenActivities(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMaxTermsBetweenActivities")){
-					crt_constraint=readMaxTermsBetweenActivities(xmlReader, xmlReadingLog);
+					crt_constraint=readMaxTermsBetweenActivities(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMinGapsBetweenActivities")){
-					crt_constraint=readMinGapsBetweenActivities(xmlReader, xmlReadingLog);
+					crt_constraint=readMinGapsBetweenActivities(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMaxGapsBetweenActivities")){
-					crt_constraint=readMaxGapsBetweenActivities(xmlReader, xmlReadingLog);
+					crt_constraint=readMaxGapsBetweenActivities(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesNotOverlapping")){
-					crt_constraint=readActivitiesNotOverlapping(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesNotOverlapping(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityTagsNotOverlapping")){
-					crt_constraint=readActivityTagsNotOverlapping(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityTagsNotOverlapping(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesSameStartingTime")){
-					crt_constraint=readActivitiesSameStartingTime(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesSameStartingTime(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesSameStartingHour")){
-					crt_constraint=readActivitiesSameStartingHour(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesSameStartingHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesSameStartingDay")){
-					crt_constraint=readActivitiesSameStartingDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesSameStartingDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeachersMaxHoursDaily")){
-					crt_constraint=readTeachersMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherMaxHoursDaily")){
-					crt_constraint=readTeacherMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxHoursContinuously")){
-					crt_constraint=readTeachersMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 				//2025-05-30
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxHoursPerTerm")){
-					crt_constraint=readTeacherMaxHoursPerTerm(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxHoursPerTerm(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxHoursPerTerm")){
-					crt_constraint=readTeachersMaxHoursPerTerm(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxHoursPerTerm(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxHoursContinuously")){
-					crt_constraint=readTeacherMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursContinuously")){
-					crt_constraint=readTeacherActivityTagMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherActivityTagMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursContinuously")){
-					crt_constraint=readTeachersActivityTagMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersActivityTagMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxActivityTagChangesPerDay")){
-					crt_constraint=readTeacherMaxActivityTagChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxActivityTagChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxActivityTagChangesPerDay")){
-					crt_constraint=readTeachersMaxActivityTagChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxActivityTagChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxActivityTagChangesPerWeek")){
-					crt_constraint=readTeacherMaxActivityTagChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxActivityTagChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxActivityTagChangesPerWeek")){
-					crt_constraint=readTeachersMaxActivityTagChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxActivityTagChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagChangesPerDay")){
-					crt_constraint=readStudentsSetMaxActivityTagChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxActivityTagChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxActivityTagChangesPerDay")){
-					crt_constraint=readStudentsMaxActivityTagChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxActivityTagChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagChangesPerWeek")){
-					crt_constraint=readStudentsSetMaxActivityTagChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxActivityTagChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxActivityTagChangesPerWeek")){
-					crt_constraint=readStudentsMaxActivityTagChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxActivityTagChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursDaily")){
-					crt_constraint=readTeacherActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursDaily")){
-					crt_constraint=readTeachersActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherActivityTagMinHoursDaily")){
-					crt_constraint=readTeacherActivityTagMinHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherActivityTagMinHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersActivityTagMinHoursDaily")){
-					crt_constraint=readTeachersActivityTagMinHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersActivityTagMinHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeachersMinHoursDaily")){
@@ -18330,45 +18518,45 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsMaxHoursDaily")){
-					crt_constraint=readStudentsMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDaily")){
-					crt_constraint=readStudentsSetMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxHoursContinuously")){
-					crt_constraint=readStudentsMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuously")){
-					crt_constraint=readStudentsSetMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxHoursContinuouslyRealDays")){
-					crt_constraint=readStudentsMaxHoursContinuouslyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxHoursContinuouslyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuouslyRealDays")){
-					crt_constraint=readStudentsSetMaxHoursContinuouslyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxHoursContinuouslyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursContinuously")){
-					crt_constraint=readStudentsSetActivityTagMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetActivityTagMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursContinuously")){
-					crt_constraint=readStudentsActivityTagMaxHoursContinuously(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsActivityTagMaxHoursContinuously(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursDaily")){
-					crt_constraint=readStudentsSetActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursDaily")){
-					crt_constraint=readStudentsActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetActivityTagMinHoursDaily")){
-					crt_constraint=readStudentsSetActivityTagMinHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetActivityTagMinHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsActivityTagMinHoursDaily")){
-					crt_constraint=readStudentsActivityTagMinHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsActivityTagMinHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsMinHoursDaily")){
@@ -18378,77 +18566,77 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					crt_constraint=readStudentsSetMinHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTags")){
-					crt_constraint=readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTags")){
-					crt_constraint=readStudentsMinGapsBetweenOrderedPairOfActivityTags(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenOrderedPairOfActivityTags(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTags")){
-					crt_constraint=readTeacherMinGapsBetweenOrderedPairOfActivityTags(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenOrderedPairOfActivityTags(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTags")){
-					crt_constraint=readTeachersMinGapsBetweenOrderedPairOfActivityTags(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenOrderedPairOfActivityTags(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenActivityTag")){
-					crt_constraint=readStudentsSetMinGapsBetweenActivityTag(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenActivityTag(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenActivityTag")){
-					crt_constraint=readStudentsMinGapsBetweenActivityTag(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenActivityTag(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenActivityTag")){
-					crt_constraint=readTeacherMinGapsBetweenActivityTag(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenActivityTag(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenActivityTag")){
-					crt_constraint=readTeachersMinGapsBetweenActivityTag(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenActivityTag(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay")){
-					crt_constraint=readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay")){
-					crt_constraint=readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay")){
-					crt_constraint=readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay")){
-					crt_constraint=readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenActivityTagPerRealDay")){
-					crt_constraint=readStudentsSetMinGapsBetweenActivityTagPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenActivityTagPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenActivityTagPerRealDay")){
-					crt_constraint=readStudentsMinGapsBetweenActivityTagPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenActivityTagPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenActivityTagPerRealDay")){
-					crt_constraint=readTeacherMinGapsBetweenActivityTagPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenActivityTagPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenActivityTagPerRealDay")){
-					crt_constraint=readTeachersMinGapsBetweenActivityTagPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenActivityTagPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				/////
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon")){
-					crt_constraint=readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon")){
-					crt_constraint=readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon")){
-					crt_constraint=readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon")){
-					crt_constraint=readTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				/////
 				else if(xmlReader.name()==QString("ConstraintActivityPreferredTime")){
@@ -18471,78 +18659,78 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						reportUnspecifiedPermanentlyLockedTime, reportUnspecifiedDayOrHourPreferredStartingTime);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityPreferredDay")){
-					crt_constraint=readActivityPreferredDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityPreferredDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityEndsStudentsDay")){
-					crt_constraint=readActivityEndsStudentsDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityEndsStudentsDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesEndStudentsDay")){
-					crt_constraint=readActivitiesEndStudentsDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesEndStudentsDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityEndsTeachersDay")){
-					crt_constraint=readActivityEndsTeachersDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityEndsTeachersDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesEndTeachersDay")){
-					crt_constraint=readActivitiesEndTeachersDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesEndTeachersDay(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintActivityBeginsStudentsDay")){
-					crt_constraint=readActivityBeginsStudentsDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityBeginsStudentsDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesBeginStudentsDay")){
-					crt_constraint=readActivitiesBeginStudentsDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesBeginStudentsDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityBeginsTeachersDay")){
-					crt_constraint=readActivityBeginsTeachersDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityBeginsTeachersDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesBeginTeachersDay")){
-					crt_constraint=readActivitiesBeginTeachersDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesBeginTeachersDay(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintActivityBeginsOrEndsStudentsDay")){
-					crt_constraint=readActivityBeginsOrEndsStudentsDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityBeginsOrEndsStudentsDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesBeginOrEndStudentsDay")){
-					crt_constraint=readActivitiesBeginOrEndStudentsDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesBeginOrEndStudentsDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityBeginsOrEndsTeachersDay")){
-					crt_constraint=readActivityBeginsOrEndsTeachersDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityBeginsOrEndsTeachersDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesBeginOrEndTeachersDay")){
-					crt_constraint=readActivitiesBeginOrEndTeachersDay(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesBeginOrEndTeachersDay(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				//old, with 2 and 3
 				else if(xmlReader.name()==QString("Constraint2ActivitiesConsecutive")){
-					crt_constraint=read2ActivitiesConsecutive(xmlReader, xmlReadingLog);
+					crt_constraint=read2ActivitiesConsecutive(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("Constraint2ActivitiesGrouped")){
-					crt_constraint=read2ActivitiesGrouped(xmlReader, xmlReadingLog);
+					crt_constraint=read2ActivitiesGrouped(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("Constraint3ActivitiesGrouped")){
-					crt_constraint=read3ActivitiesGrouped(xmlReader, xmlReadingLog);
+					crt_constraint=read3ActivitiesGrouped(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("Constraint2ActivitiesOrdered")){
-					crt_constraint=read2ActivitiesOrdered(xmlReader, xmlReadingLog);
+					crt_constraint=read2ActivitiesOrdered(parent, xmlReader, xmlReadingLog);
 				}
 				//end old
 				else if(xmlReader.name()==QString("ConstraintTwoActivitiesConsecutive")){
-					crt_constraint=readTwoActivitiesConsecutive(xmlReader, xmlReadingLog);
+					crt_constraint=readTwoActivitiesConsecutive(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTwoActivitiesGrouped")){
-					crt_constraint=readTwoActivitiesGrouped(xmlReader, xmlReadingLog);
+					crt_constraint=readTwoActivitiesGrouped(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintThreeActivitiesGrouped")){
-					crt_constraint=readThreeActivitiesGrouped(xmlReader, xmlReadingLog);
+					crt_constraint=readThreeActivitiesGrouped(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTwoActivitiesOrdered")){
-					crt_constraint=readTwoActivitiesOrdered(xmlReader, xmlReadingLog);
+					crt_constraint=readTwoActivitiesOrdered(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTwoSetsOfActivitiesOrdered")){
-					crt_constraint=readTwoSetsOfActivitiesOrdered(xmlReader, xmlReadingLog);
+					crt_constraint=readTwoSetsOfActivitiesOrdered(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTwoActivitiesOrderedIfSameDay")){
-					crt_constraint=readTwoActivitiesOrderedIfSameDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTwoActivitiesOrderedIfSameDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityEndsDay") && !skipDeprecatedConstraints ){
 					int t=RulesReconcilableMessage::warning(parent, tr("FET warning"),
@@ -18568,13 +18756,13 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportActivityPreferredTimesChange=false;
 					}
 					
-					crt_constraint=readActivityPreferredTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityPreferredTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityPreferredTimeSlots")){
-					crt_constraint=readActivityPreferredTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityPreferredTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityPreferredStartingTimes")){
-					crt_constraint=readActivityPreferredStartingTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityPreferredStartingTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBreak")){
 					if(reportBreakChange){
@@ -18586,31 +18774,31 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportBreakChange=false;
 					}
 					
-					crt_constraint=readBreak(xmlReader, xmlReadingLog);
+					crt_constraint=readBreak(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBreakTimes")){
-					crt_constraint=readBreakTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readBreakTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersNoGaps")){
-					crt_constraint=readTeachersNoGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersNoGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxGapsPerWeek")){
-					crt_constraint=readTeachersMaxGapsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxGapsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxGapsPerWeek")){
-					crt_constraint=readTeacherMaxGapsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxGapsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxGapsPerDay")){
-					crt_constraint=readTeachersMaxGapsPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxGapsPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxGapsPerDay")){
-					crt_constraint=readTeacherMaxGapsPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxGapsPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxGapsPerMorningAndAfternoon")){
-					crt_constraint=readTeachersMaxGapsPerMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxGapsPerMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxGapsPerMorningAndAfternoon")){
-					crt_constraint=readTeacherMaxGapsPerMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxGapsPerMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsNoGaps")){
 					if(reportMaxGapsChange){
@@ -18624,7 +18812,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportMaxGapsChange=false;
 					}
 					
-					crt_constraint=readStudentsNoGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsNoGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetNoGaps")){
 					if(reportMaxGapsChange){
@@ -18638,66 +18826,66 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportMaxGapsChange=false;
 					}
 					
-					crt_constraint=readStudentsSetNoGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetNoGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxGapsPerWeek")){
-					crt_constraint=readStudentsMaxGapsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxGapsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerWeek")){
-					crt_constraint=readStudentsSetMaxGapsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxGapsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxGapsPerDay")){
-					crt_constraint=readStudentsMaxGapsPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxGapsPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerDay")){
-					crt_constraint=readStudentsSetMaxGapsPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxGapsPerDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleGapsInSelectedTimeSlots")){
-					crt_constraint=readStudentsSetMaxSingleGapsInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSingleGapsInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleGapsInSelectedTimeSlots")){
-					crt_constraint=readStudentsMaxSingleGapsInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSingleGapsInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxSingleGapsInSelectedTimeSlots")){
-					crt_constraint=readTeacherMaxSingleGapsInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxSingleGapsInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxSingleGapsInSelectedTimeSlots")){
-					crt_constraint=readTeachersMaxSingleGapsInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxSingleGapsInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyMorningGaps")){
-					crt_constraint=readStudentsSetMaxSingleEarlyMorningGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSingleEarlyMorningGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyMorningGaps")){
-					crt_constraint=readStudentsMaxSingleEarlyMorningGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSingleEarlyMorningGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyAfternoonGaps")){
-					crt_constraint=readStudentsSetMaxSingleEarlyAfternoonGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSingleEarlyAfternoonGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyAfternoonGaps")){
-					crt_constraint=readStudentsMaxSingleEarlyAfternoonGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSingleEarlyAfternoonGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsMaxSingleGapsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSingleGapsBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyGaps")){
-					crt_constraint=readStudentsSetMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSingleEarlyGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyGaps")){
-					crt_constraint=readStudentsMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSingleEarlyGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxSingleEarlyGaps")){
-					crt_constraint=readTeacherMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxSingleEarlyGaps(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxSingleEarlyGaps")){
-					crt_constraint=readTeachersMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxSingleEarlyGaps(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsEarly")){
@@ -18712,10 +18900,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportMaxBeginningsAtSecondHourChange=false;
 					}
 					
-					crt_constraint=readStudentsEarly(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsEarly(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readStudentsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetEarly")){
 					if(reportMaxBeginningsAtSecondHourChange){
@@ -18729,10 +18917,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportMaxBeginningsAtSecondHourChange=false;
 					}
 					
-					crt_constraint=readStudentsSetEarly(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetEarly(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readStudentsSetEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesPreferredTimes")){
 					if(reportActivitiesPreferredTimesChange){
@@ -18747,40 +18935,40 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportActivitiesPreferredTimesChange=false;
 					}
 					
-					crt_constraint=readActivitiesPreferredTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesPreferredTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesPreferredTimeSlots")){
-					crt_constraint=readActivitiesPreferredTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesPreferredTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesPreferredStartingTimes")){
-					crt_constraint=readActivitiesPreferredStartingTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesPreferredStartingTimes(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 				else if(xmlReader.name()==QString("ConstraintSubactivitiesPreferredTimeSlots")){
-					crt_constraint=readSubactivitiesPreferredTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readSubactivitiesPreferredTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintSubactivitiesPreferredStartingTimes")){
-					crt_constraint=readSubactivitiesPreferredStartingTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readSubactivitiesPreferredStartingTimes(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////2025-04-02
 				else if(xmlReader.name()==QString("ConstraintTwoSetsOfActivitiesSameSections")){
-					crt_constraint=readTwoSetsOfActivitiesSameSections(xmlReader, xmlReadingLog);
+					crt_constraint=readTwoSetsOfActivitiesSameSections(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////2025-08-09
 				else if(xmlReader.name()==QString("ConstraintActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readActivitiesPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////2025-09-22
 				//old deprecated name
 				else if(xmlReader.name()==QString("ConstraintActivitiesOverlapCompletelyOrDontOverlap")){
-					crt_constraint=readActivitiesOverlapCompletelyOrDontOverlap(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOverlapCompletelyOrDontOverlap(parent, xmlReader, xmlReadingLog);
 				}
 				//2025-09-26
 				else if(xmlReader.name()==QString("ConstraintActivitiesOverlapCompletelyOrDoNotOverlap")){
-					crt_constraint=readActivitiesOverlapCompletelyOrDoNotOverlap(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOverlapCompletelyOrDoNotOverlap(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////2026-07-18 - for Yush Yuen
 				else if(xmlReader.name()==QString("ConstraintMaxDaysBetweenEachPairOfConsecutiveActivities")){
@@ -18788,52 +18976,52 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				}
 ////////////////2011-09-25
 				else if(xmlReader.name()==QString("ConstraintActivitiesOccupyMaxTimeSlotsFromSelection")){
-					crt_constraint=readActivitiesOccupyMaxTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOccupyMaxTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2026-06-28
 				else if(xmlReader.name()==QString("ConstraintActivitiesMaxActivityTagsFromSetInSelectedTimeSlots")){
-					crt_constraint=readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2025-10-18
 				else if(xmlReader.name()==QString("ConstraintActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots")){
-					crt_constraint=readActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2019-11-16
 				else if(xmlReader.name()==QString("ConstraintActivitiesOccupyMinTimeSlotsFromSelection")){
-					crt_constraint=readActivitiesOccupyMinTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOccupyMinTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2011-09-30
 				else if(xmlReader.name()==QString("ConstraintActivitiesMaxSimultaneousInSelectedTimeSlots")){
-					crt_constraint=readActivitiesMaxSimultaneousInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMaxSimultaneousInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2019-11-16
 				else if(xmlReader.name()==QString("ConstraintActivitiesMinSimultaneousInSelectedTimeSlots")){
-					crt_constraint=readActivitiesMinSimultaneousInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMinSimultaneousInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2020-05-02
 				else if(xmlReader.name()==QString("ConstraintMaxTotalActivitiesFromSetInSelectedTimeSlots")){
-					crt_constraint=readMaxTotalActivitiesFromSetInSelectedTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readMaxTotalActivitiesFromSetInSelectedTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2020-01-14
 				else if(xmlReader.name()==QString("ConstraintActivitiesMaxInATerm")){
-					crt_constraint=readActivitiesMaxInATerm(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMaxInATerm(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2022-05-20
 				else if(xmlReader.name()==QString("ConstraintActivitiesMinInATerm")){
-					crt_constraint=readActivitiesMinInATerm(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesMinInATerm(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2020-01-14
 				else if(xmlReader.name()==QString("ConstraintActivitiesOccupyMaxTerms")){
-					crt_constraint=readActivitiesOccupyMaxTerms(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOccupyMaxTerms(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 
@@ -18862,31 +19050,31 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				/////////begin 2017-02-07
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherMaxSpanPerDay")){
-					crt_constraint=readTeacherMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeachersMaxSpanPerDay")){
-					crt_constraint=readTeachersMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsSetMaxSpanPerDay")){
-					crt_constraint=readStudentsSetMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsMaxSpanPerDay")){
-					crt_constraint=readStudentsMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinRestingHours")){
-					crt_constraint=readTeacherMinRestingHours(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinRestingHours(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinRestingHours")){
-					crt_constraint=readTeachersMinRestingHours(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinRestingHours(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinRestingHours")){
-					crt_constraint=readStudentsSetMinRestingHours(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinRestingHours(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinRestingHours")){
-					crt_constraint=readStudentsMinRestingHours(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinRestingHours(parent, xmlReader, xmlReadingLog);
 				}
 
 				/////////  end 2017-02-07
@@ -18903,10 +19091,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherMaxDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherMaxDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxRealDaysPerWeek")){
-					crt_constraint=readTeacherMaxRealDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxRealDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -18920,17 +19108,17 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersMaxDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersMaxDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxRealDaysPerWeek")){
-					crt_constraint=readTeachersMaxRealDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxRealDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxAfternoonsPerWeek")){
-					crt_constraint=readTeacherMaxAfternoonsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxAfternoonsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxAfternoonsPerWeek")){
-					crt_constraint=readTeachersMaxAfternoonsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxAfternoonsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxTwoActivityTagsPerDayFromN1N2N3")){
@@ -18944,7 +19132,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readTeacherMaxTwoActivityTagsPerDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxTwoActivityTagsPerDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxTwoActivityTagsPerDayFromN1N2N3")){
 					if(reportN1N2N3Change){
@@ -18957,7 +19145,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readTeachersMaxTwoActivityTagsPerDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxTwoActivityTagsPerDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3")){
@@ -18971,7 +19159,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxTwoActivityTagsPerDayFromN1N2N3")){
 					if(reportN1N2N3Change){
@@ -18984,7 +19172,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readStudentsMaxTwoActivityTagsPerDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxTwoActivityTagsPerDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3")){
@@ -18998,7 +19186,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3")){
 					if(reportN1N2N3Change){
@@ -19011,7 +19199,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3")){
@@ -19025,7 +19213,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3")){
 					if(reportN1N2N3Change){
@@ -19038,55 +19226,55 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportN1N2N3Change=false;
 					}
 
-					crt_constraint=readStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxActivityTagsPerDayFromSet")){
-					crt_constraint=readTeacherMaxActivityTagsPerDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxActivityTagsPerDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxActivityTagsPerDayFromSet")){
-					crt_constraint=readTeachersMaxActivityTagsPerDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxActivityTagsPerDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagsPerDayFromSet")){
-					crt_constraint=readStudentsSetMaxActivityTagsPerDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxActivityTagsPerDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxActivityTagsPerDayFromSet")){
-					crt_constraint=readStudentsMaxActivityTagsPerDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxActivityTagsPerDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxActivityTagsPerRealDayFromSet")){
-					crt_constraint=readTeacherMaxActivityTagsPerRealDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxActivityTagsPerRealDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxActivityTagsPerRealDayFromSet")){
-					crt_constraint=readTeachersMaxActivityTagsPerRealDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxActivityTagsPerRealDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet")){
-					crt_constraint=readStudentsSetMaxActivityTagsPerRealDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxActivityTagsPerRealDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxActivityTagsPerRealDayFromSet")){
-					crt_constraint=readStudentsMaxActivityTagsPerRealDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxActivityTagsPerRealDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxMorningsPerWeek")){
-					crt_constraint=readTeacherMaxMorningsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxMorningsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxMorningsPerWeek")){
-					crt_constraint=readTeachersMaxMorningsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxMorningsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxTwoConsecutiveMornings")){
-					crt_constraint=readTeacherMaxTwoConsecutiveMornings(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxTwoConsecutiveMornings(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxTwoConsecutiveMornings")){
-					crt_constraint=readTeachersMaxTwoConsecutiveMornings(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxTwoConsecutiveMornings(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxTwoConsecutiveAfternoons")){
-					crt_constraint=readTeacherMaxTwoConsecutiveAfternoons(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxTwoConsecutiveAfternoons(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxTwoConsecutiveAfternoons")){
-					crt_constraint=readTeachersMaxTwoConsecutiveAfternoons(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxTwoConsecutiveAfternoons(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19100,10 +19288,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherMinDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherMinDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinRealDaysPerWeek")){
-					crt_constraint=readTeacherMinRealDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinRealDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19117,23 +19305,23 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersMinDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersMinDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinRealDaysPerWeek")){
-					crt_constraint=readTeachersMinRealDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinRealDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMinMorningsPerWeek")){
-					crt_constraint=readTeacherMinMorningsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinMorningsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinMorningsPerWeek")){
-					crt_constraint=readTeachersMinMorningsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinMorningsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinAfternoonsPerWeek")){
-					crt_constraint=readTeacherMinAfternoonsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinAfternoonsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinAfternoonsPerWeek")){
-					crt_constraint=readTeachersMinAfternoonsPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinAfternoonsPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMorningIntervalMaxDaysPerWeek")){
@@ -19161,10 +19349,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsSetMaxDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsSetMaxDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxRealDaysPerWeek")){
-					crt_constraint=readStudentsSetMaxRealDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxRealDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19178,10 +19366,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsMaxDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsMaxDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxRealDaysPerWeek")){
-					crt_constraint=readStudentsMaxRealDaysPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxRealDaysPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				//2020-06-25
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxAfternoonsPerWeek")){
@@ -19237,10 +19425,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxHoursDailyRealDays")){
-					crt_constraint=readTeachersMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19254,10 +19442,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxHoursDailyRealDays")){
-					crt_constraint=readTeacherMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19271,7 +19459,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersMaxHoursDailyHalfDays(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersMaxHoursDailyHalfDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherMaxHoursDailyHalfDays")){
@@ -19284,7 +19472,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherMaxHoursDailyHalfDays(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherMaxHoursDailyHalfDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19298,10 +19486,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursDailyRealDays")){
-					crt_constraint=readTeacherActivityTagMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherActivityTagMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19315,25 +19503,25 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursDailyRealDays")){
-					crt_constraint=readTeachersActivityTagMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersActivityTagMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				//2020-06-28
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxHoursPerAllAfternoons")){
-					crt_constraint=readTeacherMaxHoursPerAllAfternoons(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxHoursPerAllAfternoons(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxHoursPerAllAfternoons")){
-					crt_constraint=readTeachersMaxHoursPerAllAfternoons(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxHoursPerAllAfternoons(parent, xmlReader, xmlReadingLog);
 				}
 				//2020-06-28
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursPerAllAfternoons")){
-					crt_constraint=readStudentsSetMaxHoursPerAllAfternoons(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxHoursPerAllAfternoons(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxHoursPerAllAfternoons")){
-					crt_constraint=readStudentsMaxHoursPerAllAfternoons(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxHoursPerAllAfternoons(parent, xmlReader, xmlReadingLog);
 				}
 				//
 
@@ -19368,10 +19556,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxHoursDailyRealDays")){
-					crt_constraint=readStudentsMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19385,10 +19573,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsSetMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsSetMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDailyRealDays")){
-					crt_constraint=readStudentsSetMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19402,10 +19590,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsSetActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsSetActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursDailyRealDays")){
-					crt_constraint=readStudentsSetActivityTagMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetActivityTagMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19419,10 +19607,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsActivityTagMaxHoursDaily(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsActivityTagMaxHoursDaily(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursDailyRealDays")){
-					crt_constraint=readStudentsActivityTagMaxHoursDailyRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsActivityTagMaxHoursDailyRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsMinHoursPerMorning")){
@@ -19440,63 +19628,63 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readTeachersAfternoonsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersAfternoonsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherAfternoonsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readTeachersMorningsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMorningsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMorningsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readTeacherMorningsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMorningsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxGapsPerRealDay")){
-					crt_constraint=readTeachersMaxGapsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxGapsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxGapsPerRealDay")){
-					crt_constraint=readTeacherMaxGapsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxGapsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxZeroGapsPerAfternoon")){
-					crt_constraint=readTeacherMaxZeroGapsPerAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxZeroGapsPerAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxZeroGapsPerAfternoon")){
-					crt_constraint=readTeachersMaxZeroGapsPerAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxZeroGapsPerAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxGapsPerRealDay")){
-					crt_constraint=readStudentsMaxGapsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxGapsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerRealDay")){
-					crt_constraint=readStudentsSetMaxGapsPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxGapsPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxGapsPerWeekForRealDays")){
-					crt_constraint=readTeachersMaxGapsPerWeekForRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxGapsPerWeekForRealDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxGapsPerWeekForRealDays")){
-					crt_constraint=readTeacherMaxGapsPerWeekForRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxGapsPerWeekForRealDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxGapsPerWeekForRealDays")){
-					crt_constraint=readStudentsMaxGapsPerWeekForRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxGapsPerWeekForRealDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerWeekForRealDays")){
-					crt_constraint=readStudentsSetMaxGapsPerWeekForRealDays(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxGapsPerWeekForRealDays(parent, xmlReader, xmlReadingLog);
 				}
 
 				//////////
 				else if(xmlReader.name()==QString("ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readStudentsAfternoonsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsAfternoonsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				//////////
 				else if(xmlReader.name()==QString("ConstraintStudentsMorningsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readStudentsMorningsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMorningsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMorningsEarlyMaxBeginningsAtSecondHour")){
-					crt_constraint=readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(parent, xmlReader, xmlReadingLog);
 				}
 				//////////
 
@@ -19511,10 +19699,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxSpanPerRealDay")){
-					crt_constraint=readTeacherMaxSpanPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxSpanPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19528,10 +19716,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxSpanPerRealDay")){
-					crt_constraint=readTeachersMaxSpanPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxSpanPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19545,10 +19733,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsSetMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsSetMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSpanPerRealDay")){
-					crt_constraint=readStudentsSetMaxSpanPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxSpanPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -19562,31 +19750,31 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldTimeConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsMaxSpanPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsMaxSpanPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxSpanPerRealDay")){
-					crt_constraint=readStudentsMaxSpanPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxSpanPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherMinRestingHoursBetweenMorningAndAfternoon")){
-					crt_constraint=readTeacherMinRestingHoursBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinRestingHoursBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon")){
-					crt_constraint=readTeachersMinRestingHoursBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinRestingHoursBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinRestingHoursBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsSetMinRestingHoursBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinRestingHoursBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon")){
-					crt_constraint=readStudentsMinRestingHoursBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinRestingHoursBetweenMorningAndAfternoon(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherNoTwoConsecutiveDays")){
-					crt_constraint=readTeacherNoTwoConsecutiveDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherNoTwoConsecutiveDays(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersNoTwoConsecutiveDays")){
-					crt_constraint=readTeachersNoTwoConsecutiveDays(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersNoTwoConsecutiveDays(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxThreeConsecutiveDays")){
@@ -19604,59 +19792,59 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxHoursDailyInInterval")){
-					crt_constraint=readTeacherMaxHoursDailyInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxHoursDailyInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxHoursDailyInInterval")){
-					crt_constraint=readTeachersMaxHoursDailyInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxHoursDailyInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDailyInInterval")){
-					crt_constraint=readStudentsSetMaxHoursDailyInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxHoursDailyInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxHoursDailyInInterval")){
-					crt_constraint=readStudentsMaxHoursDailyInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxHoursDailyInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readTeacherPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readTeachersPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readStudentsSetPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readStudentsPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readTeacherPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readTeachersPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readStudentsPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintTeacherOccupiesMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readTeacherOccupiesMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherOccupiesMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersOccupyMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readTeachersOccupyMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersOccupyMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsOccupyMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readStudentsOccupyMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsOccupyMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else if(xmlReader.name()==QString("ConstraintActivitiesOccupyMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readActivitiesOccupyMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOccupyMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 				//
 				else{
@@ -19712,7 +19900,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				xmlReadingLog+="   Found "+xmlReader.name().toString()+" tag\n";
 				crt_constraint=nullptr;
 				if(xmlReader.name()==QString("ConstraintBasicCompulsorySpace")){
-					crt_constraint=readBasicCompulsorySpace(xmlReader, xmlReadingLog);
+					crt_constraint=readBasicCompulsorySpace(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomNotAvailable")){
 					if(reportRoomNotAvailableChange){
@@ -19724,13 +19912,13 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportRoomNotAvailableChange=false;
 					}
 					
-					crt_constraint=readRoomNotAvailable(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomNotAvailable(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomNotAvailableTimes")){
-					crt_constraint=readRoomNotAvailableTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomNotAvailableTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherRoomNotAvailableTimes")){
-					crt_constraint=readTeacherRoomNotAvailableTimes(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherRoomNotAvailableTimes(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomMaxTeachersRepetitions")){
 					if(reportRoomsMaxTeachersRepetitions){
@@ -19743,7 +19931,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportRoomsMaxTeachersRepetitions=false;
 					}
 					
-					crt_constraint=readRoomMaxTeachersRepetitions(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomMaxTeachersRepetitions(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsMaxTeachersRepetitions")){
 					if(reportRoomsMaxTeachersRepetitions){
@@ -19756,16 +19944,16 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportRoomsMaxTeachersRepetitions=false;
 					}
 					
-					crt_constraint=readRoomsMaxTeachersRepetitions(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsMaxTeachersRepetitions(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomMaxActivitiesPerTeacher")){
-					crt_constraint=readRoomMaxActivitiesPerTeacher(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomMaxActivitiesPerTeacher(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsMaxActivitiesPerTeacher")){
-					crt_constraint=readRoomsMaxActivitiesPerTeacher(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsMaxActivitiesPerTeacher(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxActivitiesInRoom")){
-					crt_constraint=readTeacherMaxActivitiesInRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxActivitiesInRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachNonBreakTimeSlot")){
 					if(reportBuildingMinOneActivityInEachNonBreakTimeSlot){
@@ -19777,7 +19965,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportBuildingMinOneActivityInEachNonBreakTimeSlot=false;
 					}
 					
-					crt_constraint=readBuildingMinOneActivityInEachNonBreakTimeSlot(xmlReader, xmlReadingLog);
+					crt_constraint=readBuildingMinOneActivityInEachNonBreakTimeSlot(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachNonBreakTimeSlot")){
 					if(reportBuildingMinOneActivityInEachNonBreakTimeSlot){
@@ -19789,7 +19977,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportBuildingMinOneActivityInEachNonBreakTimeSlot=false;
 					}
 					
-					crt_constraint=readBuildingsMinOneActivityInEachNonBreakTimeSlot(xmlReader, xmlReadingLog);
+					crt_constraint=readBuildingsMinOneActivityInEachNonBreakTimeSlot(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachAvailableTimeSlot")){
 					if(reportBuildingMinOneActivityInEachAvailableTimeSlot){
@@ -19801,7 +19989,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportBuildingMinOneActivityInEachAvailableTimeSlot=false;
 					}
 					
-					crt_constraint=readBuildingMinOneActivityInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
+					crt_constraint=readBuildingMinOneActivityInEachAvailableTimeSlot(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot")){
 					if(reportBuildingMinOneActivityInEachAvailableTimeSlot){
@@ -19813,13 +20001,13 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							reportBuildingMinOneActivityInEachAvailableTimeSlot=false;
 					}
 					
-					crt_constraint=readBuildingsMinOneActivityInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
+					crt_constraint=readBuildingsMinOneActivityInEachAvailableTimeSlot(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingMinActivitiesInEachAvailableTimeSlot")){
-					crt_constraint=readBuildingMinActivitiesInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
+					crt_constraint=readBuildingMinActivitiesInEachAvailableTimeSlot(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot")){
-					crt_constraint=readBuildingsMinActivitiesInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
+					crt_constraint=readBuildingsMinActivitiesInEachAvailableTimeSlot(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomTypeNotAllowedSubjects") && !skipDeprecatedConstraints){
 				
@@ -19910,7 +20098,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					crt_constraint=readActivityPreferredRoom(parent, xmlReader, xmlReadingLog, reportUnspecifiedPermanentlyLockedSpace);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityPreferredRooms")){
-					crt_constraint=readActivityPreferredRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityPreferredRooms(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivitiesSameRoom") && !skipDeprecatedConstraints){
 				
@@ -19925,41 +20113,41 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					xmlReader.skipCurrentElement();
 				}
 				else if(xmlReader.name()==QString("ConstraintSubjectPreferredRoom")){
-					crt_constraint=readSubjectPreferredRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readSubjectPreferredRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintSubjectPreferredRooms")){
-					crt_constraint=readSubjectPreferredRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readSubjectPreferredRooms(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintSubjectSubjectTagPreferredRoom")){
-					crt_constraint=readSubjectSubjectTagPreferredRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readSubjectSubjectTagPreferredRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintSubjectSubjectTagPreferredRooms")){
-					crt_constraint=readSubjectSubjectTagPreferredRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readSubjectSubjectTagPreferredRooms(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintSubjectActivityTagPreferredRoom")){
-					crt_constraint=readSubjectActivityTagPreferredRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readSubjectActivityTagPreferredRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintSubjectActivityTagPreferredRooms")){
-					crt_constraint=readSubjectActivityTagPreferredRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readSubjectActivityTagPreferredRooms(parent, xmlReader, xmlReadingLog);
 				}
 				//added 6 apr 2009
 				else if(xmlReader.name()==QString("ConstraintActivityTagPreferredRoom")){
-					crt_constraint=readActivityTagPreferredRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityTagPreferredRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintActivityTagPreferredRooms")){
-					crt_constraint=readActivityTagPreferredRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readActivityTagPreferredRooms(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetHomeRoom")){
-					crt_constraint=readStudentsSetHomeRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetHomeRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetHomeRooms")){
-					crt_constraint=readStudentsSetHomeRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetHomeRooms(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherHomeRoom")){
-					crt_constraint=readTeacherHomeRoom(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherHomeRoom(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherHomeRooms")){
-					crt_constraint=readTeacherHomeRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherHomeRooms(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintMaxBuildingChangesPerDayForTeachers") && !skipDeprecatedConstraints){
 				
@@ -20011,90 +20199,90 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					xmlReader.skipCurrentElement();
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerDay")){
-					crt_constraint=readTeacherMaxBuildingChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxBuildingChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerDay")){
-					crt_constraint=readTeachersMaxBuildingChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxBuildingChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerWeek")){
-					crt_constraint=readTeacherMaxBuildingChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxBuildingChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerWeek")){
-					crt_constraint=readTeachersMaxBuildingChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxBuildingChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenBuildingChanges")){
-					crt_constraint=readTeacherMinGapsBetweenBuildingChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenBuildingChanges(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenBuildingChanges")){
-					crt_constraint=readTeachersMinGapsBetweenBuildingChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenBuildingChanges(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerDay")){
-					crt_constraint=readStudentsSetMaxBuildingChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxBuildingChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerDay")){
-					crt_constraint=readStudentsMaxBuildingChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxBuildingChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerWeek")){
-					crt_constraint=readStudentsSetMaxBuildingChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxBuildingChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerWeek")){
-					crt_constraint=readStudentsMaxBuildingChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxBuildingChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenBuildingChanges")){
-					crt_constraint=readStudentsSetMinGapsBetweenBuildingChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenBuildingChanges(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenBuildingChanges")){
-					crt_constraint=readStudentsMinGapsBetweenBuildingChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenBuildingChanges(parent, xmlReader, xmlReadingLog);
 				}
 				//2019-11-14
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerDay")){
-					crt_constraint=readTeacherMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerDay")){
-					crt_constraint=readTeachersMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerWeek")){
-					crt_constraint=readTeacherMaxRoomChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxRoomChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerWeek")){
-					crt_constraint=readTeachersMaxRoomChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxRoomChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenRoomChanges")){
-					crt_constraint=readTeacherMinGapsBetweenRoomChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMinGapsBetweenRoomChanges(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenRoomChanges")){
-					crt_constraint=readTeachersMinGapsBetweenRoomChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMinGapsBetweenRoomChanges(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerDay")){
-					crt_constraint=readStudentsSetMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if((version6AndAbove || (!probably5Morocco && !probably5Algeria && !probably5MA))
 				 && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerDay")){
-					crt_constraint=readStudentsMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerWeek")){
-					crt_constraint=readStudentsSetMaxRoomChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxRoomChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerWeek")){
-					crt_constraint=readStudentsMaxRoomChangesPerWeek(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxRoomChangesPerWeek(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenRoomChanges")){
-					crt_constraint=readStudentsSetMinGapsBetweenRoomChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMinGapsBetweenRoomChanges(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenRoomChanges")){
-					crt_constraint=readStudentsMinGapsBetweenRoomChanges(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMinGapsBetweenRoomChanges(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////2012-04-29
 				else if(xmlReader.name()==QString("ConstraintActivitiesOccupyMaxDifferentRooms")){
-					crt_constraint=readActivitiesOccupyMaxDifferentRooms(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesOccupyMaxDifferentRooms(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 ////////////////2013-09-14
 				else if(xmlReader.name()==QString("ConstraintActivitiesSameRoomIfConsecutive")){
-					crt_constraint=readActivitiesSameRoomIfConsecutive(xmlReader, xmlReadingLog);
+					crt_constraint=readActivitiesSameRoomIfConsecutive(parent, xmlReader, xmlReadingLog);
 				}
 ////////////////
 
@@ -20110,14 +20298,14 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldSpaceConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeacherMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeacherMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerRealDay")){
-					crt_constraint=readTeacherMaxRoomChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxRoomChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerRealDay")){
-					crt_constraint=readTeacherMaxBuildingChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxBuildingChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -20131,14 +20319,14 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldSpaceConstraintsChange=false;
 					}
-					crt_constraint=readOldMATeachersMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMATeachersMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerRealDay")){
-					crt_constraint=readTeachersMaxRoomChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxRoomChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerRealDay")){
-					crt_constraint=readTeachersMaxBuildingChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxBuildingChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -20152,14 +20340,14 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldSpaceConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsSetMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsSetMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerRealDay")){
-					crt_constraint=readStudentsSetMaxRoomChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxRoomChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerRealDay")){
-					crt_constraint=readStudentsSetMaxBuildingChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxBuildingChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if((!version6AndAbove && (probably5Morocco || probably5Algeria || probably5MA))
@@ -20173,108 +20361,108 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						if(t==0)
 							reportMA5OldSpaceConstraintsChange=false;
 					}
-					crt_constraint=readOldMAStudentsMaxRoomChangesPerDay(xmlReader, xmlReadingLog);
+					crt_constraint=readOldMAStudentsMaxRoomChangesPerDay(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerRealDay")){
-					crt_constraint=readStudentsMaxRoomChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxRoomChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerRealDay")){
-					crt_constraint=readStudentsMaxBuildingChangesPerRealDay(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxBuildingChangesPerRealDay(parent, xmlReader, xmlReadingLog);
 				}
 
 				//2024-02-09
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerDayInInterval")){
-					crt_constraint=readStudentsMaxBuildingChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxBuildingChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerDayInInterval")){
-					crt_constraint=readStudentsSetMaxBuildingChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxBuildingChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerDayInInterval")){
-					crt_constraint=readTeachersMaxBuildingChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxBuildingChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerDayInInterval")){
-					crt_constraint=readTeacherMaxBuildingChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxBuildingChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				////////////
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerRealDayInInterval")){
-					crt_constraint=readStudentsMaxBuildingChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxBuildingChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerRealDayInInterval")){
-					crt_constraint=readStudentsSetMaxBuildingChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxBuildingChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerRealDayInInterval")){
-					crt_constraint=readTeachersMaxBuildingChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxBuildingChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerRealDayInInterval")){
-					crt_constraint=readTeacherMaxBuildingChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxBuildingChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 
 				//2024-02-19
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerDayInInterval")){
-					crt_constraint=readStudentsMaxRoomChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxRoomChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerDayInInterval")){
-					crt_constraint=readStudentsSetMaxRoomChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxRoomChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerDayInInterval")){
-					crt_constraint=readTeachersMaxRoomChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxRoomChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerDayInInterval")){
-					crt_constraint=readTeacherMaxRoomChangesPerDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxRoomChangesPerDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				////////////
 				else if(xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerRealDayInInterval")){
-					crt_constraint=readStudentsMaxRoomChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsMaxRoomChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerRealDayInInterval")){
-					crt_constraint=readStudentsSetMaxRoomChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readStudentsSetMaxRoomChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerRealDayInInterval")){
-					crt_constraint=readTeachersMaxRoomChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeachersMaxRoomChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerRealDayInInterval")){
-					crt_constraint=readTeacherMaxRoomChangesPerRealDayInInterval(xmlReader, xmlReadingLog);
+					crt_constraint=readTeacherMaxRoomChangesPerRealDayInInterval(parent, xmlReader, xmlReadingLog);
 				}
 				////////////
 				else if(xmlReader.name()==QString("ConstraintRoomMaxActivityTagsPerDayFromSet")){
-					crt_constraint=readRoomMaxActivityTagsPerDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomMaxActivityTagsPerDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomMaxActivityTagsPerRealDayFromSet")){
-					crt_constraint=readRoomMaxActivityTagsPerRealDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomMaxActivityTagsPerRealDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomMaxActivityTagsPerWeekFromSet")){
-					crt_constraint=readRoomMaxActivityTagsPerWeekFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomMaxActivityTagsPerWeekFromSet(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintRoomPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readRoomPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readRoomPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomOccupiesMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readRoomOccupiesMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomOccupiesMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 				///////
 				else if(xmlReader.name()==QString("ConstraintRoomsMaxActivityTagsPerDayFromSet")){
-					crt_constraint=readRoomsMaxActivityTagsPerDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsMaxActivityTagsPerDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsMaxActivityTagsPerRealDayFromSet")){
-					crt_constraint=readRoomsMaxActivityTagsPerRealDayFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsMaxActivityTagsPerRealDayFromSet(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsMaxActivityTagsPerWeekFromSet")){
-					crt_constraint=readRoomsMaxActivityTagsPerWeekFromSet(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsMaxActivityTagsPerWeekFromSet(parent, xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintRoomsPairOfMutuallyExclusiveTimeSlots")){
-					crt_constraint=readRoomsPairOfMutuallyExclusiveTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsPairOfMutuallyExclusiveTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsPairOfMutuallyExclusiveSetsOfTimeSlots")){
-					crt_constraint=readRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(parent, xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection")){
-					crt_constraint=readRoomsOccupyMaxSetsOfTimeSlotsFromSelection(xmlReader, xmlReadingLog);
+					crt_constraint=readRoomsOccupyMaxSetsOfTimeSlotsFromSelection(parent, xmlReader, xmlReadingLog);
 				}
 
 				else{
@@ -20316,6 +20504,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				xmlReadingLog+="   Found "+xmlReader.name().toString()+" tag\n";
 				
 				if(xmlReader.name()==QString("GroupActivitiesInInitialOrder")){
+					bool allActivitiesIdsCorrect=true;
 					tgol++;
 					GroupActivitiesInInitialOrderItem* item=new GroupActivitiesInInitialOrderItem();
 					int nActs=-1;
@@ -20330,6 +20519,10 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 						}
 						else if(xmlReader.name()==QString("Activity_Id")){
 							QString text=xmlReader.readElementText();
+							if(!correctActivityId(text)){
+								xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+								allActivitiesIdsCorrect=false;
+							}
 							int id=text.toInt();
 							xmlReadingLog+="    Activity id="+CustomFETString::number(id)+"\n";
 							item->ids.append(id);
@@ -20353,14 +20546,33 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 							xmlReaderNumberOfUnrecognizedFields++;
 						}
 					}
-					if(!(nActs==item->ids.count())){
+					if(!allActivitiesIdsCorrect){
+						xmlReader.raiseError(tr("There was at least an activity with an inexistent id"));
+						delete item;
+					}
+					else if(!(nActs==item->ids.count())){
 						xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Activities").arg("Activity_Id"));
 						delete item;
 					}
 					else{
 						assert(nActs==item->ids.count());
-						item->recomputeActivitiesSet();
-						groupActivitiesInInitialOrderList.append(item);
+						
+						if(item->ids.isEmpty()){
+							xmlReader.raiseError(tr("Empty list of activity id-s in the 'Group activities in initial order' item"));
+							delete item;
+						}
+						else if(item->ids.count()==1){
+							xmlReader.raiseError(tr("Only one activity id in the 'Group activities in initial order' item"));
+							delete item;
+						}
+						else if(!uniqueActivityIds(item->ids)){
+							xmlReader.raiseError(tr("Incorrect list of activity id-s in the 'Group activities in initial order' item - it contains duplicates"));
+							delete item;
+						}
+						else{
+							item->recomputeActivitiesSet();
+							groupActivitiesInInitialOrderList.append(item);
+						}
 					}
 				}
 				else{
@@ -20404,6 +20616,15 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 
 			file2.close();
 		}
+
+		subjectsRead.clear();
+		activityTagsRead.clear();
+		teachersRead.clear();
+		currentStudentsHash.clear();
+		roomsRead.clear();
+		realRoomsRead.clear();
+		buildingsRead.clear();
+		activityIdsRead.clear();
 
 		return false;
 	}
@@ -20488,6 +20709,15 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 		file2.close();
 
 	////////////////////////////////////////
+
+	subjectsRead.clear();
+	activityTagsRead.clear();
+	teachersRead.clear();
+	currentStudentsHash.clear();
+	roomsRead.clear();
+	realRoomsRead.clear();
+	buildingsRead.clear();
+	activityIdsRead.clear();
 
 	return true;
 }
@@ -21003,7 +21233,7 @@ bool Rules::makeActivityTagNotPrintable(const QString& activityTagName)
 	return false;
 }
 
-TimeConstraint* Rules::readBasicCompulsoryTime(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readBasicCompulsoryTime(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBasicCompulsoryTime"));
 	ConstraintBasicCompulsoryTime* cn=new ConstraintBasicCompulsoryTime();
 	while(xmlReader.readNextStartElement()){
@@ -21051,10 +21281,13 @@ TimeConstraint* Rules::readBasicCompulsoryTime(QXmlStreamReader& xmlReader, Fake
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+	
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherNotAvailable(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherNotAvailable(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherNotAvailable"));
 
 	QList<int> days;
@@ -21155,11 +21388,19 @@ TimeConstraint* Rules::readTeacherNotAvailable(QXmlStreamReader& xmlReader, Fake
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				return nullptr;
+			}
 			teacher=text;
 			xmlReadingLog+="    Read teacher name="+teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				return nullptr;
+			}
 			teacher=text;
 			xmlReadingLog+="    Read teacher name="+teacher+"\n";
 		}
@@ -21172,7 +21413,7 @@ TimeConstraint* Rules::readTeacherNotAvailable(QXmlStreamReader& xmlReader, Fake
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
-	
+
 	assert(weightPercentage>=0);
 	if(d<0){
 		xmlReader.raiseError(tr("Field missing: %1").arg("Day"));
@@ -21187,6 +21428,12 @@ TimeConstraint* Rules::readTeacherNotAvailable(QXmlStreamReader& xmlReader, Fake
 		return nullptr;
 	}
 	assert(d>=0 && h1>=0 && h2>=0);
+	
+	if(!correctTeacher(teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, weightPercentage, 0.0, 100.0);
 	
 	ConstraintTeacherNotAvailableTimes* cn = nullptr;
 	
@@ -21229,7 +21476,7 @@ TimeConstraint* Rules::readTeacherNotAvailable(QXmlStreamReader& xmlReader, Fake
 		return nullptr;
 }
 
-TimeConstraint* Rules::readTeacherNotAvailableTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherNotAvailableTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherNotAvailableTimes"));
 	
 	ConstraintTeacherNotAvailableTimes* cn=new ConstraintTeacherNotAvailableTimes();
@@ -21333,6 +21580,12 @@ TimeConstraint* Rules::readTeacherNotAvailableTimes(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
@@ -21345,6 +21598,7 @@ TimeConstraint* Rules::readTeacherNotAvailableTimes(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	assert(i==cn->days.count() && i==cn->hours.count());
 	if(!(i==nNotAvailableSlots)){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Not_Available_Times").arg("Not_Available_Time"));
@@ -21354,10 +21608,18 @@ TimeConstraint* Rules::readTeacherNotAvailableTimes(QXmlStreamReader& xmlReader,
 	}
 	assert(i==nNotAvailableSlots);
 
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxDaysPerWeek"));
 	
 	ConstraintTeacherMaxDaysPerWeek* cn=new ConstraintTeacherMaxDaysPerWeek();
@@ -21399,11 +21661,23 @@ TimeConstraint* Rules::readTeacherMaxDaysPerWeek(QXmlStreamReader& xmlReader, Fa
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -21432,10 +21706,20 @@ TimeConstraint* Rules::readTeacherMaxDaysPerWeek(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxDaysPerWeek"));
 	
 	ConstraintTeachersMaxDaysPerWeek* cn=new ConstraintTeachersMaxDaysPerWeek();
@@ -21480,10 +21764,14 @@ TimeConstraint* Rules::readTeachersMaxDaysPerWeek(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinDaysPerWeek"));
 	
 	ConstraintTeacherMinDaysPerWeek* cn=new ConstraintTeacherMinDaysPerWeek();
@@ -21506,11 +21794,23 @@ TimeConstraint* Rules::readTeacherMinDaysPerWeek(QXmlStreamReader& xmlReader, Fa
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -21539,10 +21839,20 @@ TimeConstraint* Rules::readTeacherMinDaysPerWeek(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDaysPerWeek, 1, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinDaysPerWeek"));
 	
 	ConstraintTeachersMinDaysPerWeek* cn=new ConstraintTeachersMinDaysPerWeek();
@@ -21587,6 +21897,10 @@ TimeConstraint* Rules::readTeachersMinDaysPerWeek(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDaysPerWeek, 1, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -21635,11 +21949,23 @@ TimeConstraint* Rules::readTeacherIntervalMaxDaysPerWeek(QWidget* parent, QXmlSt
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -21713,6 +22039,16 @@ TimeConstraint* Rules::readTeacherIntervalMaxDaysPerWeek(QWidget* parent, QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -21833,6 +22169,10 @@ TimeConstraint* Rules::readTeachersIntervalMaxDaysPerWeek(QWidget* parent, QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -21859,6 +22199,12 @@ TimeConstraint* Rules::readStudentsSetMaxDaysPerWeek(QWidget* parent, QXmlStream
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -21882,6 +22228,16 @@ TimeConstraint* Rules::readStudentsSetMaxDaysPerWeek(QWidget* parent, QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -21925,6 +22281,10 @@ TimeConstraint* Rules::readStudentsMaxDaysPerWeek(QWidget* parent, QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -21973,6 +22333,12 @@ TimeConstraint* Rules::readStudentsSetIntervalMaxDaysPerWeek(QWidget* parent, QX
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -22046,6 +22412,16 @@ TimeConstraint* Rules::readStudentsSetIntervalMaxDaysPerWeek(QWidget* parent, QX
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -22165,10 +22541,14 @@ TimeConstraint* Rules::readStudentsIntervalMaxDaysPerWeek(QWidget* parent, QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetNotAvailable(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetNotAvailable(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetNotAvailable"));
 
 	//ConstraintStudentsSetNotAvailableTimes* cn=new ConstraintStudentsSetNotAvailableTimes();
@@ -22267,6 +22647,10 @@ TimeConstraint* Rules::readStudentsSetNotAvailable(QXmlStreamReader& xmlReader, 
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				return nullptr;
+			}
 			students=text;
 			xmlReadingLog+="    Read students name="+students+"\n";
 		}
@@ -22294,6 +22678,12 @@ TimeConstraint* Rules::readStudentsSetNotAvailable(QXmlStreamReader& xmlReader, 
 		return nullptr;
 	}
 	assert(d>=0 && h1>=0 && h2>=0);
+
+	if(!correctStudentsSet(students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, weightPercentage, 0.0, 100.0);
 	
 	ConstraintStudentsSetNotAvailableTimes* cn = nullptr;
 	
@@ -22337,7 +22727,7 @@ TimeConstraint* Rules::readStudentsSetNotAvailable(QXmlStreamReader& xmlReader, 
 		return nullptr;
 }
 
-TimeConstraint* Rules::readStudentsSetNotAvailableTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetNotAvailableTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetNotAvailableTimes"));
 	
 	ConstraintStudentsSetNotAvailableTimes* cn=new ConstraintStudentsSetNotAvailableTimes();
@@ -22441,6 +22831,12 @@ TimeConstraint* Rules::readStudentsSetNotAvailableTimes(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -22453,6 +22849,7 @@ TimeConstraint* Rules::readStudentsSetNotAvailableTimes(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	assert(i==cn->days.count() && i==cn->hours.count());
 	if(!(i==nNotAvailableSlots)){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Not_Available_Times").arg("Not_Available_Time"));
@@ -22461,6 +22858,14 @@ TimeConstraint* Rules::readStudentsSetNotAvailableTimes(QXmlStreamReader& xmlRea
 		return nullptr;
 	}
 	assert(i==nNotAvailableSlots);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
 
 	return cn;
 }
@@ -22542,13 +22947,20 @@ TimeConstraint* Rules::readMinNDaysBetweenActivities(QWidget* parent, QXmlStream
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
 			
-			int ti=text.toInt();
-			if(cn->activitiesIds.contains(ti)){
-				xmlReader.raiseError(tr("Activity id %1 is a duplicate in this constraint").arg(ti));
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
 				delete cn;
 				cn=nullptr;
 				return nullptr;
 			}
+			
+			int ti=text.toInt();
+			/*if(cn->activitiesIds.contains(ti)){
+				xmlReader.raiseError(tr("Activity id %1 is a duplicate in this constraint").arg(ti));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}*/
 			
 			//cn->activitiesIds[n_act]=text.toInt();
 			cn->activitiesIds.append(ti);
@@ -22581,6 +22993,31 @@ TimeConstraint* Rules::readMinNDaysBetweenActivities(QWidget* parent, QXmlStream
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	if(this->mode!=MORNINGS_AFTERNOONS)
+		verifyIntValue(parent, xmlReader, cn->minDays, 1, this->nDaysPerWeek-1);
+	else
+		verifyIntValue(parent, xmlReader, cn->minDays, 1, this->nDaysPerWeek/2-1);
+
 	return cn;
 /*
 #if 0
@@ -22696,14 +23133,21 @@ TimeConstraint* Rules::readMinDaysBetweenActivities(QWidget* parent, QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
-			
-			int ti=text.toInt();
-			if(cn->activitiesIds.contains(ti)){
-				xmlReader.raiseError(tr("Activity id %1 is a duplicate in this constraint").arg(ti));
+
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
 				delete cn;
 				cn=nullptr;
 				return nullptr;
 			}
+			
+			int ti=text.toInt();
+			/*if(cn->activitiesIds.contains(ti)){
+				xmlReader.raiseError(tr("Activity id %1 is a duplicate in this constraint").arg(ti));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}*/
 			
 			//cn->activitiesIds[n_act]=text.toInt();
 			cn->activitiesIds.append(ti);
@@ -22736,6 +23180,31 @@ TimeConstraint* Rules::readMinDaysBetweenActivities(QWidget* parent, QXmlStreamR
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	if(this->mode!=MORNINGS_AFTERNOONS)
+		verifyIntValue(parent, xmlReader, cn->minDays, 1, this->nDaysPerWeek-1);
+	else
+		verifyIntValue(parent, xmlReader, cn->minDays, 1, this->nDaysPerWeek/2-1);
+
 	return cn;
 /*
 #if 0
@@ -22852,14 +23321,21 @@ TimeConstraint* Rules::readMinHalfDaysBetweenActivities(QWidget* parent, QXmlStr
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
 			//cn->activitiesIds[n_act]=text.toInt();
-			
-			int ti=text.toInt();
-			if(cn->activitiesIds.contains(ti)){
-				xmlReader.raiseError(tr("Activity id %1 is a duplicate in this constraint").arg(ti));
+
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
 				delete cn;
 				cn=nullptr;
 				return nullptr;
 			}
+			
+			int ti=text.toInt();
+			/*if(cn->activitiesIds.contains(ti)){
+				xmlReader.raiseError(tr("Activity id %1 is a duplicate in this constraint").arg(ti));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}*/
 			
 			cn->activitiesIds.append(ti);
 			assert(n_act==cn->activitiesIds.count()-1);
@@ -22891,6 +23367,28 @@ TimeConstraint* Rules::readMinHalfDaysBetweenActivities(QWidget* parent, QXmlStr
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDays, 1, this->nDaysPerWeek-1);
+
 	return cn;
 /*
 #if 0
@@ -22930,7 +23428,7 @@ TimeConstraint* Rules::readMinHalfDaysBetweenActivities(QWidget* parent, QXmlStr
 */
 }
 
-TimeConstraint* Rules::readMaxDaysBetweenActivities(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readMaxDaysBetweenActivities(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintMaxDaysBetweenActivities"));
 	
 	ConstraintMaxDaysBetweenActivities* cn=new ConstraintMaxDaysBetweenActivities();
@@ -22961,6 +23459,12 @@ TimeConstraint* Rules::readMaxDaysBetweenActivities(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
 			//cn->activitiesIds[n_act]=text.toInt();
@@ -22988,10 +23492,35 @@ TimeConstraint* Rules::readMaxDaysBetweenActivities(QXmlStreamReader& xmlReader,
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	if(this->mode!=MORNINGS_AFTERNOONS)
+		verifyIntValue(parent, xmlReader, cn->maxDays, 0, this->nDaysPerWeek-1);
+	else
+		verifyIntValue(parent, xmlReader, cn->maxDays, 0, this->nDaysPerWeek/2-1);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesMaxHourlySpan(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMaxHourlySpan(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMaxHourlySpan"));
 	
 	ConstraintActivitiesMaxHourlySpan* cn=new ConstraintActivitiesMaxHourlySpan();
@@ -23022,6 +23551,12 @@ TimeConstraint* Rules::readActivitiesMaxHourlySpan(QXmlStreamReader& xmlReader, 
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
 			//cn->activitiesIds[n_act]=text.toInt();
@@ -23049,10 +23584,32 @@ TimeConstraint* Rules::readActivitiesMaxHourlySpan(QXmlStreamReader& xmlReader, 
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHourlySpan, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readMaxHalfDaysBetweenActivities(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readMaxHalfDaysBetweenActivities(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintMaxHalfDaysBetweenActivities"));
 	
 	ConstraintMaxHalfDaysBetweenActivities* cn=new ConstraintMaxHalfDaysBetweenActivities();
@@ -23083,6 +23640,12 @@ TimeConstraint* Rules::readMaxHalfDaysBetweenActivities(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
 			//cn->activitiesIds[n_act]=text.toInt();
@@ -23110,10 +23673,32 @@ TimeConstraint* Rules::readMaxHalfDaysBetweenActivities(QXmlStreamReader& xmlRea
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDays, 0, this->nDaysPerWeek-1);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readMaxTermsBetweenActivities(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readMaxTermsBetweenActivities(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintMaxTermsBetweenActivities"));
 	
 	ConstraintMaxTermsBetweenActivities* cn=new ConstraintMaxTermsBetweenActivities();
@@ -23144,6 +23729,12 @@ TimeConstraint* Rules::readMaxTermsBetweenActivities(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
 			//cn->activitiesIds[n_act]=text.toInt();
@@ -23171,10 +23762,32 @@ TimeConstraint* Rules::readMaxTermsBetweenActivities(QXmlStreamReader& xmlReader
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTerms, 0, this->nTerms-1);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readMinGapsBetweenActivities(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readMinGapsBetweenActivities(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintMinGapsBetweenActivities"));
 	ConstraintMinGapsBetweenActivities* cn=new ConstraintMinGapsBetweenActivities();
 	cn->n_activities=0;
@@ -23204,6 +23817,12 @@ TimeConstraint* Rules::readMinGapsBetweenActivities(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[n_act])+"\n";
@@ -23230,10 +23849,32 @@ TimeConstraint* Rules::readMinGapsBetweenActivities(QXmlStreamReader& xmlReader,
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readMaxGapsBetweenActivities(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readMaxGapsBetweenActivities(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintMaxGapsBetweenActivities"));
 	ConstraintMaxGapsBetweenActivities* cn=new ConstraintMaxGapsBetweenActivities();
 	cn->n_activities=0;
@@ -23263,6 +23904,12 @@ TimeConstraint* Rules::readMaxGapsBetweenActivities(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[n_act])+"\n";
@@ -23289,10 +23936,32 @@ TimeConstraint* Rules::readMaxGapsBetweenActivities(QXmlStreamReader& xmlReader,
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesNotOverlapping(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesNotOverlapping(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesNotOverlapping"));
 	ConstraintActivitiesNotOverlapping* cn=new ConstraintActivitiesNotOverlapping();
 	cn->n_activities=0;
@@ -23341,6 +24010,12 @@ TimeConstraint* Rules::readActivitiesNotOverlapping(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			//cn->activitiesIds[n_act]=text.toInt();
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
@@ -23363,10 +24038,31 @@ TimeConstraint* Rules::readActivitiesNotOverlapping(QXmlStreamReader& xmlReader,
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityTagsNotOverlapping(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityTagsNotOverlapping(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityTagsNotOverlapping"));
 	ConstraintActivityTagsNotOverlapping* cn=new ConstraintActivityTagsNotOverlapping();
 	int nActivityTags=-1;
@@ -23449,10 +24145,13 @@ TimeConstraint* Rules::readActivityTagsNotOverlapping(QXmlStreamReader& xmlReade
 		return nullptr;
 	}
 	assert(nActivityTags==cn->activityTagsNames.count());
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesSameStartingTime(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesSameStartingTime(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesSameStartingTime"));
 	ConstraintActivitiesSameStartingTime* cn=new ConstraintActivitiesSameStartingTime();
 	cn->n_activities=0;
@@ -23501,6 +24200,12 @@ TimeConstraint* Rules::readActivitiesSameStartingTime(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			//cn->activitiesIds[n_act]=text.toInt();
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
@@ -23523,10 +24228,31 @@ TimeConstraint* Rules::readActivitiesSameStartingTime(QXmlStreamReader& xmlReade
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesSameStartingHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesSameStartingHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesSameStartingHour"));
 	ConstraintActivitiesSameStartingHour* cn=new ConstraintActivitiesSameStartingHour();
 	cn->n_activities=0;
@@ -23575,6 +24301,12 @@ TimeConstraint* Rules::readActivitiesSameStartingHour(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			//cn->activitiesIds[n_act]=text.toInt();
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
@@ -23597,10 +24329,31 @@ TimeConstraint* Rules::readActivitiesSameStartingHour(QXmlStreamReader& xmlReade
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesSameStartingDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesSameStartingDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesSameStartingDay"));
 	ConstraintActivitiesSameStartingDay* cn=new ConstraintActivitiesSameStartingDay();
 	cn->n_activities=0;
@@ -23630,6 +24383,12 @@ TimeConstraint* Rules::readActivitiesSameStartingDay(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			//cn->activitiesIds[n_act]=text.toInt();
 			cn->activitiesIds.append(text.toInt());
 			assert(n_act==cn->activitiesIds.count()-1);
@@ -23652,10 +24411,31 @@ TimeConstraint* Rules::readActivitiesSameStartingDay(QXmlStreamReader& xmlReader
 		return nullptr;
 	}
 	assert(n_act==cn->n_activities);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursDaily"));
 	ConstraintTeachersMaxHoursDaily* cn=new ConstraintTeachersMaxHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -23708,10 +24488,14 @@ TimeConstraint* Rules::readTeachersMaxHoursDaily(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursDaily"));
 	ConstraintTeacherMaxHoursDaily* cn=new ConstraintTeacherMaxHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -23757,11 +24541,23 @@ TimeConstraint* Rules::readTeacherMaxHoursDaily(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -23774,10 +24570,20 @@ TimeConstraint* Rules::readTeacherMaxHoursDaily(QXmlStreamReader& xmlReader, Fak
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxActivityTagChangesPerDay"));
 	ConstraintTeacherMaxActivityTagChangesPerDay* cn=new ConstraintTeacherMaxActivityTagChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -23804,6 +24610,12 @@ TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerDay(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -23816,10 +24628,20 @@ TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerDay(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxActivityTagChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxActivityTagChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxActivityTagChangesPerDay"));
 	ConstraintTeachersMaxActivityTagChangesPerDay* cn=new ConstraintTeachersMaxActivityTagChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -23853,10 +24675,14 @@ TimeConstraint* Rules::readTeachersMaxActivityTagChangesPerDay(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxActivityTagChangesPerWeek"));
 	ConstraintTeacherMaxActivityTagChangesPerWeek* cn=new ConstraintTeacherMaxActivityTagChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -23883,6 +24709,12 @@ TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerWeek(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -23895,10 +24727,20 @@ TimeConstraint* Rules::readTeacherMaxActivityTagChangesPerWeek(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxActivityTagChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxActivityTagChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxActivityTagChangesPerWeek"));
 	ConstraintTeachersMaxActivityTagChangesPerWeek* cn=new ConstraintTeachersMaxActivityTagChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -23932,10 +24774,14 @@ TimeConstraint* Rules::readTeachersMaxActivityTagChangesPerWeek(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagChangesPerDay"));
 	ConstraintStudentsSetMaxActivityTagChangesPerDay* cn=new ConstraintStudentsSetMaxActivityTagChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -23962,6 +24808,12 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerDay(QXmlStreamRead
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -23974,10 +24826,20 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerDay(QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxActivityTagChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxActivityTagChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxActivityTagChangesPerDay"));
 	ConstraintStudentsMaxActivityTagChangesPerDay* cn=new ConstraintStudentsMaxActivityTagChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -24011,10 +24873,14 @@ TimeConstraint* Rules::readStudentsMaxActivityTagChangesPerDay(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagChangesPerWeek"));
 	ConstraintStudentsSetMaxActivityTagChangesPerWeek* cn=new ConstraintStudentsSetMaxActivityTagChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -24041,6 +24907,12 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerWeek(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -24053,10 +24925,20 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagChangesPerWeek(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxActivityTagChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxActivityTagChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxActivityTagChangesPerWeek"));
 	ConstraintStudentsMaxActivityTagChangesPerWeek* cn=new ConstraintStudentsMaxActivityTagChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -24090,10 +24972,14 @@ TimeConstraint* Rules::readStudentsMaxActivityTagChangesPerWeek(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxChanges, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursContinuously"));
 	ConstraintTeachersMaxHoursContinuously* cn=new ConstraintTeachersMaxHoursContinuously();
 	while(xmlReader.readNextStartElement()){
@@ -24146,10 +25032,14 @@ TimeConstraint* Rules::readTeachersMaxHoursContinuously(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursContinuously"));
 	ConstraintTeacherMaxHoursContinuously* cn=new ConstraintTeacherMaxHoursContinuously();
 	while(xmlReader.readNextStartElement()){
@@ -24195,11 +25085,23 @@ TimeConstraint* Rules::readTeacherMaxHoursContinuously(QXmlStreamReader& xmlRead
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -24212,10 +25114,20 @@ TimeConstraint* Rules::readTeacherMaxHoursContinuously(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherActivityTagMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherActivityTagMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursContinuously"));
 	ConstraintTeacherActivityTagMaxHoursContinuously* cn=new ConstraintTeacherActivityTagMaxHoursContinuously();
 	while(xmlReader.readNextStartElement()){
@@ -24242,21 +25154,45 @@ TimeConstraint* Rules::readTeacherActivityTagMaxHoursContinuously(QXmlStreamRead
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -24269,10 +25205,26 @@ TimeConstraint* Rules::readTeacherActivityTagMaxHoursContinuously(QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersActivityTagMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersActivityTagMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursContinuously"));
 	ConstraintTeachersActivityTagMaxHoursContinuously* cn=new ConstraintTeachersActivityTagMaxHoursContinuously();
 	while(xmlReader.readNextStartElement()){
@@ -24299,11 +25251,23 @@ TimeConstraint* Rules::readTeachersActivityTagMaxHoursContinuously(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -24316,10 +25280,20 @@ TimeConstraint* Rules::readTeachersActivityTagMaxHoursContinuously(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursDaily"));
 	ConstraintTeacherActivityTagMaxHoursDaily* cn=new ConstraintTeacherActivityTagMaxHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -24346,21 +25320,45 @@ TimeConstraint* Rules::readTeacherActivityTagMaxHoursDaily(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -24373,10 +25371,26 @@ TimeConstraint* Rules::readTeacherActivityTagMaxHoursDaily(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursDaily"));
 	ConstraintTeachersActivityTagMaxHoursDaily* cn=new ConstraintTeachersActivityTagMaxHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -24403,11 +25417,23 @@ TimeConstraint* Rules::readTeachersActivityTagMaxHoursDaily(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -24420,10 +25446,20 @@ TimeConstraint* Rules::readTeachersActivityTagMaxHoursDaily(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherActivityTagMinHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherActivityTagMinHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherActivityTagMinHoursDaily"));
 	ConstraintTeacherActivityTagMinHoursDaily* cn=new ConstraintTeacherActivityTagMinHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -24450,21 +25486,45 @@ TimeConstraint* Rules::readTeacherActivityTagMinHoursDaily(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -24489,10 +25549,27 @@ TimeConstraint* Rules::readTeacherActivityTagMinHoursDaily(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+	verifyIntValue(parent, xmlReader, cn->minDaysWithTag, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersActivityTagMinHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersActivityTagMinHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersActivityTagMinHoursDaily"));
 	ConstraintTeachersActivityTagMinHoursDaily* cn=new ConstraintTeachersActivityTagMinHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -24519,11 +25596,23 @@ TimeConstraint* Rules::readTeachersActivityTagMinHoursDaily(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -24548,6 +25637,17 @@ TimeConstraint* Rules::readTeachersActivityTagMinHoursDaily(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+	verifyIntValue(parent, xmlReader, cn->minDaysWithTag, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -24624,6 +25724,10 @@ TimeConstraint* Rules::readTeachersMinHoursDaily(QWidget* parent, QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -24674,11 +25778,23 @@ TimeConstraint* Rules::readTeacherMinHoursDaily(QWidget* parent, QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -24710,10 +25826,20 @@ TimeConstraint* Rules::readTeacherMinHoursDaily(QWidget* parent, QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursDaily"));
 	ConstraintStudentsMaxHoursDaily* cn=new ConstraintStudentsMaxHoursDaily();
 	cn->maxHoursDaily=-1;
@@ -24780,10 +25906,14 @@ TimeConstraint* Rules::readStudentsMaxHoursDaily(QXmlStreamReader& xmlReader, Fa
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDaily"));
 	ConstraintStudentsSetMaxHoursDaily* cn=new ConstraintStudentsSetMaxHoursDaily();
 	cn->maxHoursDaily=-1;
@@ -24836,6 +25966,12 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDaily(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -24848,6 +25984,7 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDaily(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -24855,10 +25992,20 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDaily(QXmlStreamReader& xmlReader,
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursContinuously"));
 	ConstraintStudentsMaxHoursContinuously* cn=new ConstraintStudentsMaxHoursContinuously();
 	cn->maxHoursContinuously=-1;
@@ -24925,10 +26072,14 @@ TimeConstraint* Rules::readStudentsMaxHoursContinuously(QXmlStreamReader& xmlRea
 		return nullptr;
 	}
 	assert(cn->maxHoursContinuously>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuously"));
 	ConstraintStudentsSetMaxHoursContinuously* cn=new ConstraintStudentsSetMaxHoursContinuously();
 	cn->maxHoursContinuously=-1;
@@ -24981,6 +26132,12 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuously(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -24993,6 +26150,7 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuously(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursContinuously<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Continuously"));
 		delete cn;
@@ -25000,10 +26158,20 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuously(QXmlStreamReader& xml
 		return nullptr;
 	}
 	assert(cn->maxHoursContinuously>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxHoursContinuouslyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxHoursContinuouslyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursContinuouslyRealDays"));
 	ConstraintStudentsMaxHoursContinuouslyRealDays* cn=new ConstraintStudentsMaxHoursContinuouslyRealDays();
 	cn->maxHoursContinuously=-1;
@@ -25070,10 +26238,14 @@ TimeConstraint* Rules::readStudentsMaxHoursContinuouslyRealDays(QXmlStreamReader
 		return nullptr;
 	}
 	assert(cn->maxHoursContinuously>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxHoursContinuouslyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxHoursContinuouslyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuouslyRealDays"));
 	ConstraintStudentsSetMaxHoursContinuouslyRealDays* cn=new ConstraintStudentsSetMaxHoursContinuouslyRealDays();
 	cn->maxHoursContinuously=-1;
@@ -25126,6 +26298,12 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuouslyRealDays(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -25138,6 +26316,7 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuouslyRealDays(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursContinuously<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Continuously"));
 		delete cn;
@@ -25145,10 +26324,20 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuouslyRealDays(QXmlStreamRea
 		return nullptr;
 	}
 	assert(cn->maxHoursContinuously>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursContinuously"));
 	ConstraintStudentsSetActivityTagMaxHoursContinuously* cn=new ConstraintStudentsSetActivityTagMaxHoursContinuously();
 	cn->maxHoursContinuously=-1;
@@ -25182,11 +26371,23 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursContinuously(QXmlStream
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -25199,6 +26400,7 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursContinuously(QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursContinuously<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Continuously"));
 		delete cn;
@@ -25206,10 +26408,26 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursContinuously(QXmlStream
 		return nullptr;
 	}
 	assert(cn->maxHoursContinuously>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsActivityTagMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsActivityTagMaxHoursContinuously(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursContinuously"));
 	ConstraintStudentsActivityTagMaxHoursContinuously* cn=new ConstraintStudentsActivityTagMaxHoursContinuously();
 	cn->maxHoursContinuously=-1;
@@ -25243,6 +26461,12 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursContinuously(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -25255,6 +26479,7 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursContinuously(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursContinuously<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Continuously"));
 		delete cn;
@@ -25262,10 +26487,20 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursContinuously(QXmlStreamRea
 		return nullptr;
 	}
 	assert(cn->maxHoursContinuously>=0);
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursContinuously, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursDaily"));
 	ConstraintStudentsSetActivityTagMaxHoursDaily* cn=new ConstraintStudentsSetActivityTagMaxHoursDaily();
 	cn->maxHoursDaily=-1;
@@ -25299,11 +26534,23 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDaily(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -25316,6 +26563,7 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDaily(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -25323,10 +26571,26 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDaily(QXmlStreamReader&
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursDaily"));
 	ConstraintStudentsActivityTagMaxHoursDaily* cn=new ConstraintStudentsActivityTagMaxHoursDaily();
 	cn->maxHoursDaily=-1;
@@ -25360,6 +26624,12 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursDaily(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -25372,6 +26642,7 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursDaily(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -25379,10 +26650,20 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursDaily(QXmlStreamReader& xm
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetActivityTagMinHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetActivityTagMinHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMinHoursDaily"));
 	ConstraintStudentsSetActivityTagMinHoursDaily* cn=new ConstraintStudentsSetActivityTagMinHoursDaily();
 	cn->minHoursDaily=-1;
@@ -25416,11 +26697,23 @@ TimeConstraint* Rules::readStudentsSetActivityTagMinHoursDaily(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -25445,6 +26738,7 @@ TimeConstraint* Rules::readStudentsSetActivityTagMinHoursDaily(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Minimum_Hours_Daily"));
 		delete cn;
@@ -25452,10 +26746,27 @@ TimeConstraint* Rules::readStudentsSetActivityTagMinHoursDaily(QXmlStreamReader&
 		return nullptr;
 	}
 	assert(cn->minHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+	verifyIntValue(parent, xmlReader, cn->minDaysWithTag, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsActivityTagMinHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsActivityTagMinHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsActivityTagMinHoursDaily"));
 	ConstraintStudentsActivityTagMinHoursDaily* cn=new ConstraintStudentsActivityTagMinHoursDaily();
 	cn->minHoursDaily=-1;
@@ -25489,6 +26800,12 @@ TimeConstraint* Rules::readStudentsActivityTagMinHoursDaily(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -25513,6 +26830,7 @@ TimeConstraint* Rules::readStudentsActivityTagMinHoursDaily(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Minimum_Hours_Daily"));
 		delete cn;
@@ -25520,6 +26838,17 @@ TimeConstraint* Rules::readStudentsActivityTagMinHoursDaily(QXmlStreamReader& xm
 		return nullptr;
 	}
 	assert(cn->minHoursDaily>=0);
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+	verifyIntValue(parent, xmlReader, cn->minDaysWithTag, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
@@ -25610,6 +26939,10 @@ TimeConstraint* Rules::readStudentsMinHoursDaily(QWidget* parent, QXmlStreamRead
 		return nullptr;
 	}
 	assert(cn->minHoursDaily>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -25667,6 +27000,12 @@ TimeConstraint* Rules::readStudentsSetMinHoursDaily(QWidget* parent, QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -25698,6 +27037,7 @@ TimeConstraint* Rules::readStudentsSetMinHoursDaily(QWidget* parent, QXmlStreamR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Minimum_Hours_Daily"));
 		delete cn;
@@ -25705,10 +27045,20 @@ TimeConstraint* Rules::readStudentsSetMinHoursDaily(QWidget* parent, QXmlStreamR
 		return nullptr;
 	}
 	assert(cn->minHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTags"));
 	ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTags* cn=new ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTags();
 	cn->minGaps=-1;
@@ -25742,16 +27092,34 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(QX
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -25764,6 +27132,7 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(QX
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -25771,10 +27140,32 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTags(QX
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTags(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTags(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTags"));
 	ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTags* cn=new ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTags();
 	cn->minGaps=-1;
@@ -25808,11 +27199,23 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTags(QXmlS
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -25825,6 +27228,7 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTags(QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -25832,10 +27236,26 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTags(QXmlS
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTags(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTags(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTags"));
 	ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTags* cn=new ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTags();
 	cn->minGaps=-1;
@@ -25869,16 +27289,34 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTags(QXmlSt
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -25891,6 +27329,7 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTags(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -25898,10 +27337,32 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTags(QXmlSt
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTags(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTags(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTags"));
 	ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTags* cn=new ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTags();
 	cn->minGaps=-1;
@@ -25935,11 +27396,23 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTags(QXmlS
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -25952,6 +27425,7 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTags(QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -25959,10 +27433,26 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTags(QXmlS
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTag(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTag(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenActivityTag"));
 	ConstraintStudentsSetMinGapsBetweenActivityTag* cn=new ConstraintStudentsSetMinGapsBetweenActivityTag();
 	cn->minGaps=-1;
@@ -25996,11 +27486,23 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTag(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26013,6 +27515,7 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTag(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26020,10 +27523,26 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTag(QXmlStreamReader
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTag(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTag(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenActivityTag"));
 	ConstraintStudentsMinGapsBetweenActivityTag* cn=new ConstraintStudentsMinGapsBetweenActivityTag();
 	cn->minGaps=-1;
@@ -26057,6 +27576,12 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTag(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26069,6 +27594,7 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTag(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26076,10 +27602,20 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTag(QXmlStreamReader& x
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTag(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTag(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenActivityTag"));
 	ConstraintTeacherMinGapsBetweenActivityTag* cn=new ConstraintTeacherMinGapsBetweenActivityTag();
 	cn->minGaps=-1;
@@ -26113,11 +27649,23 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTag(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26130,6 +27678,7 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTag(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26137,10 +27686,26 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTag(QXmlStreamReader& xm
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTag(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTag(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenActivityTag"));
 	ConstraintTeachersMinGapsBetweenActivityTag* cn=new ConstraintTeachersMinGapsBetweenActivityTag();
 	cn->minGaps=-1;
@@ -26174,6 +27739,12 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTag(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26186,6 +27757,7 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTag(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26193,10 +27765,20 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTag(QXmlStreamReader& x
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay"));
 	ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay* cn=new ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay();
 	cn->minGaps=-1;
@@ -26230,16 +27812,34 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPer
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26252,6 +27852,7 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPer
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26259,10 +27860,32 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPer
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay"));
 	ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay* cn=new ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay();
 	cn->minGaps=-1;
@@ -26296,11 +27919,23 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRea
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26313,6 +27948,7 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26320,10 +27956,26 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRea
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay"));
 	ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay* cn=new ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay();
 	cn->minGaps=-1;
@@ -26357,16 +28009,34 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerReal
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26379,6 +28049,7 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerReal
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26386,10 +28057,32 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsPerReal
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay"));
 	ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay* cn=new ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay();
 	cn->minGaps=-1;
@@ -26423,11 +28116,23 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRea
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26440,6 +28145,7 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26447,10 +28153,26 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRea
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenActivityTagPerRealDay"));
 	ConstraintStudentsSetMinGapsBetweenActivityTagPerRealDay* cn=new ConstraintStudentsSetMinGapsBetweenActivityTagPerRealDay();
 	cn->minGaps=-1;
@@ -26484,11 +28206,23 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagPerRealDay(QXmlSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26501,6 +28235,7 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagPerRealDay(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26508,10 +28243,26 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagPerRealDay(QXmlSt
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenActivityTagPerRealDay"));
 	ConstraintStudentsMinGapsBetweenActivityTagPerRealDay* cn=new ConstraintStudentsMinGapsBetweenActivityTagPerRealDay();
 	cn->minGaps=-1;
@@ -26545,6 +28296,12 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagPerRealDay(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26557,6 +28314,7 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagPerRealDay(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26564,10 +28322,20 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagPerRealDay(QXmlStrea
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenActivityTagPerRealDay"));
 	ConstraintTeacherMinGapsBetweenActivityTagPerRealDay* cn=new ConstraintTeacherMinGapsBetweenActivityTagPerRealDay();
 	cn->minGaps=-1;
@@ -26601,11 +28369,23 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagPerRealDay(QXmlStream
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26618,6 +28398,7 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagPerRealDay(QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26625,10 +28406,26 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagPerRealDay(QXmlStream
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenActivityTagPerRealDay"));
 	ConstraintTeachersMinGapsBetweenActivityTagPerRealDay* cn=new ConstraintTeachersMinGapsBetweenActivityTagPerRealDay();
 	cn->minGaps=-1;
@@ -26662,6 +28459,12 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagPerRealDay(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26674,6 +28477,7 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagPerRealDay(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26681,10 +28485,20 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagPerRealDay(QXmlStrea
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon"));
 	ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon* cn=new ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -26718,16 +28532,34 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBet
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26740,6 +28572,7 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBet
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26747,10 +28580,32 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBet
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon"));
 	ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon* cn=new ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -26784,11 +28639,23 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetwee
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26801,6 +28668,7 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetwee
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26808,10 +28676,26 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenOrderedPairOfActivityTagsBetwee
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon"));
 	ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon* cn=new ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -26845,16 +28729,34 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetween
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26867,6 +28769,7 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetween
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26874,10 +28777,32 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenOrderedPairOfActivityTagsBetween
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon"));
 	ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon* cn=new ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -26911,11 +28836,23 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetwee
 		}
 		else if(xmlReader.name()==QString("First_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityTag=text;
 			xmlReadingLog+="    Read first activity tag name="+cn->firstActivityTag+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityTag=text;
 			xmlReadingLog+="    Read second activity tag name="+cn->secondActivityTag+"\n";
 		}
@@ -26928,6 +28865,7 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetwee
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26935,10 +28873,26 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenOrderedPairOfActivityTagsBetwee
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->firstActivityTag)){
+		xmlReader.raiseError(tr("First activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->secondActivityTag)){
+		xmlReader.raiseError(tr("Second activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon"));
 	ConstraintStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon* cn=new ConstraintStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -26972,11 +28926,23 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagBetweenMorningAnd
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -26989,6 +28955,7 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagBetweenMorningAnd
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -26996,10 +28963,26 @@ TimeConstraint* Rules::readStudentsSetMinGapsBetweenActivityTagBetweenMorningAnd
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon"));
 	ConstraintStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon* cn=new ConstraintStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -27033,6 +29016,12 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagBetweenMorningAndAft
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -27045,6 +29034,7 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagBetweenMorningAndAft
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -27052,10 +29042,20 @@ TimeConstraint* Rules::readStudentsMinGapsBetweenActivityTagBetweenMorningAndAft
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon"));
 	ConstraintTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon* cn=new ConstraintTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -27089,11 +29089,23 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfte
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -27106,6 +29118,7 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfte
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -27113,10 +29126,26 @@ TimeConstraint* Rules::readTeacherMinGapsBetweenActivityTagBetweenMorningAndAfte
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon"));
 	ConstraintTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon* cn=new ConstraintTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon();
 	cn->minGaps=-1;
@@ -27150,6 +29179,12 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagBetweenMorningAndAft
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTag=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTag+"\n";
 		}
@@ -27162,6 +29197,7 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagBetweenMorningAndAft
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minGaps<0){
 		xmlReader.raiseError(tr("%1 not found").arg("MinGaps"));
 		delete cn;
@@ -27169,6 +29205,16 @@ TimeConstraint* Rules::readTeachersMinGapsBetweenActivityTagBetweenMorningAndAft
 		return nullptr;
 	}
 	assert(cn->minGaps>=0);
+
+	if(!correctActivityTag(cn->activityTag)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGaps, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -27238,6 +29284,12 @@ bool& reportUnspecifiedPermanentlyLockedTime, bool& reportUnspecifiedDayOrHourPr
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -27351,6 +29403,14 @@ bool& reportUnspecifiedPermanentlyLockedTime, bool& reportUnspecifiedDayOrHourPr
 		delete cn;
 		return cgood;
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
 	
 	return cn;
 }
@@ -27420,6 +29480,12 @@ bool& reportUnspecifiedPermanentlyLockedTime, bool& reportUnspecifiedDayOrHourPr
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -27533,11 +29599,19 @@ bool& reportUnspecifiedPermanentlyLockedTime, bool& reportUnspecifiedDayOrHourPr
 		delete cn;
 		return cgood;
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
 	
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityPreferredDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityPreferredDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityPreferredDay"));
 	ConstraintActivityPreferredDay* cn=new ConstraintActivityPreferredDay();
 	cn->day = -1;
@@ -27601,6 +29675,12 @@ TimeConstraint* Rules::readActivityPreferredDay(QXmlStreamReader& xmlReader, Fak
 		}*/
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 
@@ -27699,11 +29779,19 @@ TimeConstraint* Rules::readActivityPreferredDay(QXmlStreamReader& xmlReader, Fak
 		delete cn;
 		return cgood;
 	}*/
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
 	
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityEndsStudentsDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityEndsStudentsDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityEndsStudentsDay"));
 	ConstraintActivityEndsStudentsDay* cn=new ConstraintActivityEndsStudentsDay();
 	while(xmlReader.readNextStartElement()){
@@ -27725,6 +29813,12 @@ TimeConstraint* Rules::readActivityEndsStudentsDay(QXmlStreamReader& xmlReader, 
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -27737,10 +29831,19 @@ TimeConstraint* Rules::readActivityEndsStudentsDay(QXmlStreamReader& xmlReader, 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesEndStudentsDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesEndStudentsDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesEndStudentsDay"));
 	ConstraintActivitiesEndStudentsDay* cn=new ConstraintActivitiesEndStudentsDay();
 	cn->teacherName="";
@@ -27768,46 +29871,100 @@ TimeConstraint* Rules::readActivitiesEndStudentsDay(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -27820,10 +29977,13 @@ TimeConstraint* Rules::readActivitiesEndStudentsDay(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityEndsTeachersDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityEndsTeachersDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityEndsTeachersDay"));
 	ConstraintActivityEndsTeachersDay* cn=new ConstraintActivityEndsTeachersDay();
 	while(xmlReader.readNextStartElement()){
@@ -27845,6 +30005,12 @@ TimeConstraint* Rules::readActivityEndsTeachersDay(QXmlStreamReader& xmlReader, 
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -27857,10 +30023,19 @@ TimeConstraint* Rules::readActivityEndsTeachersDay(QXmlStreamReader& xmlReader, 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesEndTeachersDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesEndTeachersDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesEndTeachersDay"));
 	ConstraintActivitiesEndTeachersDay* cn=new ConstraintActivitiesEndTeachersDay();
 	cn->teacherName="";
@@ -27888,46 +30063,100 @@ TimeConstraint* Rules::readActivitiesEndTeachersDay(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -27940,10 +30169,13 @@ TimeConstraint* Rules::readActivitiesEndTeachersDay(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityBeginsStudentsDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityBeginsStudentsDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityBeginsStudentsDay"));
 	ConstraintActivityBeginsStudentsDay* cn=new ConstraintActivityBeginsStudentsDay();
 	while(xmlReader.readNextStartElement()){
@@ -27965,6 +30197,12 @@ TimeConstraint* Rules::readActivityBeginsStudentsDay(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -27977,10 +30215,19 @@ TimeConstraint* Rules::readActivityBeginsStudentsDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesBeginStudentsDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesBeginStudentsDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesBeginStudentsDay"));
 	ConstraintActivitiesBeginStudentsDay* cn=new ConstraintActivitiesBeginStudentsDay();
 	cn->teacherName="";
@@ -28008,46 +30255,100 @@ TimeConstraint* Rules::readActivitiesBeginStudentsDay(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -28060,10 +30361,13 @@ TimeConstraint* Rules::readActivitiesBeginStudentsDay(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityBeginsTeachersDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityBeginsTeachersDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityBeginsTeachersDay"));
 	ConstraintActivityBeginsTeachersDay* cn=new ConstraintActivityBeginsTeachersDay();
 	while(xmlReader.readNextStartElement()){
@@ -28085,6 +30389,12 @@ TimeConstraint* Rules::readActivityBeginsTeachersDay(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -28097,10 +30407,19 @@ TimeConstraint* Rules::readActivityBeginsTeachersDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesBeginTeachersDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesBeginTeachersDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesBeginTeachersDay"));
 	ConstraintActivitiesBeginTeachersDay* cn=new ConstraintActivitiesBeginTeachersDay();
 	cn->teacherName="";
@@ -28128,46 +30447,100 @@ TimeConstraint* Rules::readActivitiesBeginTeachersDay(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -28180,10 +30553,13 @@ TimeConstraint* Rules::readActivitiesBeginTeachersDay(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityBeginsOrEndsStudentsDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityBeginsOrEndsStudentsDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityBeginsOrEndsStudentsDay"));
 	ConstraintActivityBeginsOrEndsStudentsDay* cn=new ConstraintActivityBeginsOrEndsStudentsDay();
 	while(xmlReader.readNextStartElement()){
@@ -28205,6 +30581,12 @@ TimeConstraint* Rules::readActivityBeginsOrEndsStudentsDay(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -28217,10 +30599,19 @@ TimeConstraint* Rules::readActivityBeginsOrEndsStudentsDay(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesBeginOrEndStudentsDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesBeginOrEndStudentsDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesBeginOrEndStudentsDay"));
 	ConstraintActivitiesBeginOrEndStudentsDay* cn=new ConstraintActivitiesBeginOrEndStudentsDay();
 	cn->teacherName="";
@@ -28248,46 +30639,100 @@ TimeConstraint* Rules::readActivitiesBeginOrEndStudentsDay(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -28300,10 +30745,13 @@ TimeConstraint* Rules::readActivitiesBeginOrEndStudentsDay(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityBeginsOrEndsTeachersDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityBeginsOrEndsTeachersDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityBeginsOrEndsTeachersDay"));
 	ConstraintActivityBeginsOrEndsTeachersDay* cn=new ConstraintActivityBeginsOrEndsTeachersDay();
 	while(xmlReader.readNextStartElement()){
@@ -28325,6 +30773,12 @@ TimeConstraint* Rules::readActivityBeginsOrEndsTeachersDay(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -28337,10 +30791,19 @@ TimeConstraint* Rules::readActivityBeginsOrEndsTeachersDay(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesBeginOrEndTeachersDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesBeginOrEndTeachersDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesBeginOrEndTeachersDay"));
 	ConstraintActivitiesBeginOrEndTeachersDay* cn=new ConstraintActivitiesBeginOrEndTeachersDay();
 	cn->teacherName="";
@@ -28368,46 +30831,100 @@ TimeConstraint* Rules::readActivitiesBeginOrEndTeachersDay(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -28420,10 +30937,13 @@ TimeConstraint* Rules::readActivitiesBeginOrEndTeachersDay(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::read2ActivitiesConsecutive(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::read2ActivitiesConsecutive(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("Constraint2ActivitiesConsecutive"));
 	ConstraintTwoActivitiesConsecutive* cn=new ConstraintTwoActivitiesConsecutive();
 	while(xmlReader.readNextStartElement()){
@@ -28464,11 +30984,23 @@ TimeConstraint* Rules::read2ActivitiesConsecutive(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -28481,10 +31013,34 @@ TimeConstraint* Rules::read2ActivitiesConsecutive(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::read2ActivitiesGrouped(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::read2ActivitiesGrouped(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("Constraint2ActivitiesGrouped"));
 	ConstraintTwoActivitiesGrouped* cn=new ConstraintTwoActivitiesGrouped();
 	while(xmlReader.readNextStartElement()){
@@ -28525,11 +31081,23 @@ TimeConstraint* Rules::read2ActivitiesGrouped(QXmlStreamReader& xmlReader, FakeS
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -28542,10 +31110,34 @@ TimeConstraint* Rules::read2ActivitiesGrouped(QXmlStreamReader& xmlReader, FakeS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::read3ActivitiesGrouped(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::read3ActivitiesGrouped(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("Constraint3ActivitiesGrouped"));
 	ConstraintThreeActivitiesGrouped* cn=new ConstraintThreeActivitiesGrouped();
 	while(xmlReader.readNextStartElement()){
@@ -28567,16 +31159,34 @@ TimeConstraint* Rules::read3ActivitiesGrouped(QXmlStreamReader& xmlReader, FakeS
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Third_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->thirdActivityId=text.toInt();
 			xmlReadingLog+="    Read third activity id="+CustomFETString::number(cn->thirdActivityId)+"\n";
 		}
@@ -28589,10 +31199,41 @@ TimeConstraint* Rules::read3ActivitiesGrouped(QXmlStreamReader& xmlReader, FakeS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->thirdActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->thirdActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	tl.append(cn->thirdActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::read2ActivitiesOrdered(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::read2ActivitiesOrdered(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("Constraint2ActivitiesOrdered"));
 	ConstraintTwoActivitiesOrdered* cn=new ConstraintTwoActivitiesOrdered();
 	while(xmlReader.readNextStartElement()){
@@ -28633,11 +31274,23 @@ TimeConstraint* Rules::read2ActivitiesOrdered(QXmlStreamReader& xmlReader, FakeS
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -28650,10 +31303,34 @@ TimeConstraint* Rules::read2ActivitiesOrdered(QXmlStreamReader& xmlReader, FakeS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTwoActivitiesConsecutive(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTwoActivitiesConsecutive(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTwoActivitiesConsecutive"));
 	ConstraintTwoActivitiesConsecutive* cn=new ConstraintTwoActivitiesConsecutive();
 	while(xmlReader.readNextStartElement()){
@@ -28694,11 +31371,23 @@ TimeConstraint* Rules::readTwoActivitiesConsecutive(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -28711,10 +31400,34 @@ TimeConstraint* Rules::readTwoActivitiesConsecutive(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTwoActivitiesGrouped(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTwoActivitiesGrouped(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTwoActivitiesGrouped"));
 	ConstraintTwoActivitiesGrouped* cn=new ConstraintTwoActivitiesGrouped();
 	while(xmlReader.readNextStartElement()){
@@ -28755,11 +31468,23 @@ TimeConstraint* Rules::readTwoActivitiesGrouped(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -28772,10 +31497,34 @@ TimeConstraint* Rules::readTwoActivitiesGrouped(QXmlStreamReader& xmlReader, Fak
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readThreeActivitiesGrouped(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readThreeActivitiesGrouped(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintThreeActivitiesGrouped"));
 	ConstraintThreeActivitiesGrouped* cn=new ConstraintThreeActivitiesGrouped();
 	while(xmlReader.readNextStartElement()){
@@ -28797,16 +31546,34 @@ TimeConstraint* Rules::readThreeActivitiesGrouped(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Third_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->thirdActivityId=text.toInt();
 			xmlReadingLog+="    Read third activity id="+CustomFETString::number(cn->thirdActivityId)+"\n";
 		}
@@ -28819,10 +31586,41 @@ TimeConstraint* Rules::readThreeActivitiesGrouped(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->thirdActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->thirdActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	tl.append(cn->thirdActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTwoActivitiesOrdered(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTwoActivitiesOrdered(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTwoActivitiesOrdered"));
 	ConstraintTwoActivitiesOrdered* cn=new ConstraintTwoActivitiesOrdered();
 	while(xmlReader.readNextStartElement()){
@@ -28863,11 +31661,23 @@ TimeConstraint* Rules::readTwoActivitiesOrdered(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -28880,10 +31690,34 @@ TimeConstraint* Rules::readTwoActivitiesOrdered(QXmlStreamReader& xmlReader, Fak
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTwoSetsOfActivitiesOrdered"));
 	ConstraintTwoSetsOfActivitiesOrdered* cn=new ConstraintTwoSetsOfActivitiesOrdered();
 	int rnfa=-1, rnsa=-1; //read number of first/second activities
@@ -28916,6 +31750,12 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QXmlStreamReader& xmlReade
 				}
 				else if(xmlReader.name()==QString("Activity_Id")){
 					QString text=xmlReader.readElementText();
+					if(!correctActivityId(text)){
+						xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+						delete cn;
+						cn=nullptr;
+						return nullptr;
+					}
 					cn->firstActivitiesIdsList.append(text.toInt());
 					xmlReadingLog+="     Read activity id="+CustomFETString::number(cn->firstActivitiesIdsList.last())+"\n";
 				}
@@ -28941,6 +31781,19 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QXmlStreamReader& xmlReade
 				cn=nullptr;
 				return nullptr;
 			}
+
+			if(cn->firstActivitiesIdsList.isEmpty()){
+				xmlReader.raiseError(tr("Empty list of activity id-s in the first set of activities of the constraint"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			if(!uniqueActivityIds(cn->firstActivitiesIdsList)){
+				xmlReader.raiseError(tr("Incorrect list of activity id-s in the first set of activities of the constraint - it contains duplicates"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 		}
 		else if(xmlReader.name()==QString("Second_Activities_Ids_Set")){
 			xmlReadingLog+="    Reading second activities ids set\n";
@@ -28954,6 +31807,12 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QXmlStreamReader& xmlReade
 				}
 				else if(xmlReader.name()==QString("Activity_Id")){
 					QString text=xmlReader.readElementText();
+					if(!correctActivityId(text)){
+						xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+						delete cn;
+						cn=nullptr;
+						return nullptr;
+					}
 					cn->secondActivitiesIdsList.append(text.toInt());
 					xmlReadingLog+="     Read activity id="+CustomFETString::number(cn->secondActivitiesIdsList.last())+"\n";
 				}
@@ -28979,6 +31838,19 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QXmlStreamReader& xmlReade
 				cn=nullptr;
 				return nullptr;
 			}
+
+			if(cn->secondActivitiesIdsList.isEmpty()){
+				xmlReader.raiseError(tr("Empty list of activity id-s in the second set of activities of the constraint"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			if(!uniqueActivityIds(cn->secondActivitiesIdsList)){
+				xmlReader.raiseError(tr("Incorrect list of activity id-s in the second set of activities of the constraint - it contains duplicates"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -28989,10 +31861,13 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesOrdered(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTwoActivitiesOrderedIfSameDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTwoActivitiesOrderedIfSameDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTwoActivitiesOrderedIfSameDay"));
 	ConstraintTwoActivitiesOrderedIfSameDay* cn=new ConstraintTwoActivitiesOrderedIfSameDay();
 	while(xmlReader.readNextStartElement()){
@@ -29033,11 +31908,23 @@ TimeConstraint* Rules::readTwoActivitiesOrderedIfSameDay(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("First_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->firstActivityId=text.toInt();
 			xmlReadingLog+="    Read first activity id="+CustomFETString::number(cn->firstActivityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Second_Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->secondActivityId=text.toInt();
 			xmlReadingLog+="    Read second activity id="+CustomFETString::number(cn->secondActivityId)+"\n";
 		}
@@ -29050,10 +31937,34 @@ TimeConstraint* Rules::readTwoActivitiesOrderedIfSameDay(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityIdInt(cn->firstActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->firstActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityIdInt(cn->secondActivityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->secondActivityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	QList<int> tl;
+	tl.append(cn->firstActivityId);
+	tl.append(cn->secondActivityId);
+	if(!uniqueActivityIds(tl)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityPreferredTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityPreferredTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityPreferredTimes"));
 
 	ConstraintActivityPreferredStartingTimes* cn=new ConstraintActivityPreferredStartingTimes();
@@ -29101,6 +32012,12 @@ TimeConstraint* Rules::readActivityPreferredTimes(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -29197,10 +32114,19 @@ TimeConstraint* Rules::readActivityPreferredTimes(QXmlStreamReader& xmlReader, F
 		return nullptr;
 	}
 	assert(i==cn->nPreferredStartingTimes_L);
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityPreferredTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityPreferredTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityPreferredTimeSlots"));
 	ConstraintActivityPreferredTimeSlots* cn=new ConstraintActivityPreferredTimeSlots();
 	cn->p_nPreferredTimeSlots_L=0;
@@ -29247,6 +32173,12 @@ TimeConstraint* Rules::readActivityPreferredTimeSlots(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->p_activityId)+"\n";
 		}
@@ -29344,10 +32276,19 @@ TimeConstraint* Rules::readActivityPreferredTimeSlots(QXmlStreamReader& xmlReade
 		return nullptr;
 	}
 	assert(i==cn->p_nPreferredTimeSlots_L);
+
+	if(!correctActivityIdInt(cn->p_activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->p_activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivityPreferredStartingTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivityPreferredStartingTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityPreferredStartingTimes"));
 	ConstraintActivityPreferredStartingTimes* cn=new ConstraintActivityPreferredStartingTimes();
 	cn->nPreferredStartingTimes_L=0;
@@ -29394,6 +32335,12 @@ TimeConstraint* Rules::readActivityPreferredStartingTimes(QXmlStreamReader& xmlR
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
@@ -29491,10 +32438,19 @@ TimeConstraint* Rules::readActivityPreferredStartingTimes(QXmlStreamReader& xmlR
 		return nullptr;
 	}
 	assert(i==cn->nPreferredStartingTimes_L);
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readBreak(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readBreak(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBreak"));
 
 	QList<int> days;
@@ -29611,6 +32567,8 @@ TimeConstraint* Rules::readBreak(QXmlStreamReader& xmlReader, FakeString& xmlRea
 	}
 	assert(d>=0 && h1>=0 && h2>=0);
 
+	verifyDoubleValue(parent, xmlReader, weightPercentage, 0.0, 100.0);
+
 	ConstraintBreakTimes* cn = nullptr;
 	
 	bool found=false;
@@ -29652,7 +32610,7 @@ TimeConstraint* Rules::readBreak(QXmlStreamReader& xmlReader, FakeString& xmlRea
 		return nullptr;
 }
 
-TimeConstraint* Rules::readBreakTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readBreakTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBreakTimes"));
 	ConstraintBreakTimes* cn=new ConstraintBreakTimes();
 	int nNotAvailableSlots=-1;
@@ -29767,10 +32725,13 @@ TimeConstraint* Rules::readBreakTimes(QXmlStreamReader& xmlReader, FakeString& x
 		return nullptr;
 	}
 	assert(i==nNotAvailableSlots);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersNoGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersNoGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersNoGaps"));
 	ConstraintTeachersMaxGapsPerWeek* cn=new ConstraintTeachersMaxGapsPerWeek();
 	cn->maxGaps=0;
@@ -29820,10 +32781,13 @@ TimeConstraint* Rules::readTeachersNoGaps(QXmlStreamReader& xmlReader, FakeStrin
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxGapsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxGapsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxGapsPerWeek"));
 	ConstraintTeachersMaxGapsPerWeek* cn=new ConstraintTeachersMaxGapsPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -29876,10 +32840,14 @@ TimeConstraint* Rules::readTeachersMaxGapsPerWeek(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxGapsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxGapsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxGapsPerWeek"));
 	ConstraintTeacherMaxGapsPerWeek* cn=new ConstraintTeacherMaxGapsPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -29892,11 +32860,23 @@ TimeConstraint* Rules::readTeacherMaxGapsPerWeek(QXmlStreamReader& xmlReader, Fa
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -29942,10 +32922,20 @@ TimeConstraint* Rules::readTeacherMaxGapsPerWeek(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxGapsPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxGapsPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxGapsPerDay"));
 	ConstraintTeachersMaxGapsPerDay* cn=new ConstraintTeachersMaxGapsPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -29998,10 +32988,14 @@ TimeConstraint* Rules::readTeachersMaxGapsPerDay(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxGapsPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxGapsPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxGapsPerDay"));
 	ConstraintTeacherMaxGapsPerDay* cn=new ConstraintTeacherMaxGapsPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -30014,11 +33008,23 @@ TimeConstraint* Rules::readTeacherMaxGapsPerDay(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -30064,10 +33070,20 @@ TimeConstraint* Rules::readTeacherMaxGapsPerDay(QXmlStreamReader& xmlReader, Fak
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxGapsPerMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxGapsPerMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxGapsPerMorningAndAfternoon"));
 	ConstraintTeachersMaxGapsPerMorningAndAfternoon* cn=new ConstraintTeachersMaxGapsPerMorningAndAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -30120,10 +33136,14 @@ TimeConstraint* Rules::readTeachersMaxGapsPerMorningAndAfternoon(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxGapsPerMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxGapsPerMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxGapsPerMorningAndAfternoon"));
 	ConstraintTeacherMaxGapsPerMorningAndAfternoon* cn=new ConstraintTeacherMaxGapsPerMorningAndAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -30136,11 +33156,23 @@ TimeConstraint* Rules::readTeacherMaxGapsPerMorningAndAfternoon(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -30186,10 +33218,20 @@ TimeConstraint* Rules::readTeacherMaxGapsPerMorningAndAfternoon(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsNoGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsNoGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsNoGaps"));
 
 	ConstraintStudentsMaxGapsPerWeek* cn=new ConstraintStudentsMaxGapsPerWeek();
@@ -30243,10 +33285,13 @@ TimeConstraint* Rules::readStudentsNoGaps(QXmlStreamReader& xmlReader, FakeStrin
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetNoGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetNoGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetNoGaps"));
 
 	ConstraintStudentsSetMaxGapsPerWeek* cn=new ConstraintStudentsSetMaxGapsPerWeek();
@@ -30293,6 +33338,12 @@ TimeConstraint* Rules::readStudentsSetNoGaps(QXmlStreamReader& xmlReader, FakeSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -30305,10 +33356,19 @@ TimeConstraint* Rules::readStudentsSetNoGaps(QXmlStreamReader& xmlReader, FakeSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxGapsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxGapsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxGapsPerWeek"));
 	ConstraintStudentsMaxGapsPerWeek* cn=new ConstraintStudentsMaxGapsPerWeek();
 
@@ -30364,10 +33424,14 @@ TimeConstraint* Rules::readStudentsMaxGapsPerWeek(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxGapsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxGapsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerWeek"));
 	ConstraintStudentsSetMaxGapsPerWeek* cn=new ConstraintStudentsSetMaxGapsPerWeek();
 	
@@ -30416,6 +33480,12 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerWeek(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -30428,10 +33498,20 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerWeek(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxGapsPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxGapsPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxGapsPerDay"));
 	ConstraintStudentsMaxGapsPerDay* cn=new ConstraintStudentsMaxGapsPerDay();
 
@@ -30487,10 +33567,14 @@ TimeConstraint* Rules::readStudentsMaxGapsPerDay(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxGapsPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxGapsPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerDay"));
 	ConstraintStudentsSetMaxGapsPerDay* cn=new ConstraintStudentsSetMaxGapsPerDay();
 	
@@ -30539,6 +33623,12 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerDay(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -30551,11 +33641,21 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerDay(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
 //2025-05-15
-TimeConstraint* Rules::readStudentsSetMaxSingleGapsInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSingleGapsInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleGapsInSelectedTimeSlots"));
 	ConstraintStudentsSetMaxSingleGapsInSelectedTimeSlots* cn=new ConstraintStudentsSetMaxSingleGapsInSelectedTimeSlots();
 	
@@ -30587,6 +33687,12 @@ TimeConstraint* Rules::readStudentsSetMaxSingleGapsInSelectedTimeSlots(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -30675,17 +33781,27 @@ TimeConstraint* Rules::readStudentsSetMaxSingleGapsInSelectedTimeSlots(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
-	
+
 	if(!(i==tsc)){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Selected_Time_Slots").arg("Selected_Time_Slot"));
 		delete cn;
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+	
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSingleGapsInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSingleGapsInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleGapsInSelectedTimeSlots"));
 	ConstraintStudentsMaxSingleGapsInSelectedTimeSlots* cn=new ConstraintStudentsMaxSingleGapsInSelectedTimeSlots();
 	
@@ -30807,11 +33923,15 @@ TimeConstraint* Rules::readStudentsMaxSingleGapsInSelectedTimeSlots(QXmlStreamRe
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
 //2025-05-17
-TimeConstraint* Rules::readTeacherMaxSingleGapsInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxSingleGapsInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxSingleGapsInSelectedTimeSlots"));
 	ConstraintTeacherMaxSingleGapsInSelectedTimeSlots* cn=new ConstraintTeacherMaxSingleGapsInSelectedTimeSlots();
 	
@@ -30843,6 +33963,12 @@ TimeConstraint* Rules::readTeacherMaxSingleGapsInSelectedTimeSlots(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacher=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacher+"\n";
 		}
@@ -30938,10 +34064,20 @@ TimeConstraint* Rules::readTeacherMaxSingleGapsInSelectedTimeSlots(QXmlStreamRea
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctTeacher(cn->teacher)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxSingleGapsInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxSingleGapsInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxSingleGapsInSelectedTimeSlots"));
 	ConstraintTeachersMaxSingleGapsInSelectedTimeSlots* cn=new ConstraintTeachersMaxSingleGapsInSelectedTimeSlots();
 	
@@ -31063,11 +34199,15 @@ TimeConstraint* Rules::readTeachersMaxSingleGapsInSelectedTimeSlots(QXmlStreamRe
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
 //2026-09-27
-TimeConstraint* Rules::readStudentsSetMaxSingleEarlyMorningGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSingleEarlyMorningGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyMorningGaps"));
 	ConstraintStudentsSetMaxSingleEarlyMorningGaps* cn=new ConstraintStudentsSetMaxSingleEarlyMorningGaps();
 	
@@ -31095,6 +34235,12 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyMorningGaps(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -31107,10 +34253,20 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyMorningGaps(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSingleEarlyMorningGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSingleEarlyMorningGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyMorningGaps"));
 	ConstraintStudentsMaxSingleEarlyMorningGaps* cn=new ConstraintStudentsMaxSingleEarlyMorningGaps();
 	
@@ -31145,11 +34301,15 @@ TimeConstraint* Rules::readStudentsMaxSingleEarlyMorningGaps(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
 //2026-10-10
-TimeConstraint* Rules::readStudentsSetMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSingleEarlyGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyGaps"));
 	ConstraintStudentsSetMaxSingleEarlyGaps* cn=new ConstraintStudentsSetMaxSingleEarlyGaps();
 	
@@ -31177,6 +34337,12 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyGaps(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -31189,10 +34355,20 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyGaps(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSingleEarlyGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyGaps"));
 	ConstraintStudentsMaxSingleEarlyGaps* cn=new ConstraintStudentsMaxSingleEarlyGaps();
 	
@@ -31227,10 +34403,14 @@ TimeConstraint* Rules::readStudentsMaxSingleEarlyGaps(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxSingleEarlyGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxSingleEarlyGaps"));
 	ConstraintTeacherMaxSingleEarlyGaps* cn=new ConstraintTeacherMaxSingleEarlyGaps();
 	
@@ -31258,6 +34438,12 @@ TimeConstraint* Rules::readTeacherMaxSingleEarlyGaps(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -31270,10 +34456,20 @@ TimeConstraint* Rules::readTeacherMaxSingleEarlyGaps(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxSingleEarlyGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxSingleEarlyGaps"));
 	ConstraintTeachersMaxSingleEarlyGaps* cn=new ConstraintTeachersMaxSingleEarlyGaps();
 	
@@ -31308,10 +34504,14 @@ TimeConstraint* Rules::readTeachersMaxSingleEarlyGaps(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxSingleEarlyAfternoonGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSingleEarlyAfternoonGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyAfternoonGaps"));
 	ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* cn=new ConstraintStudentsSetMaxSingleEarlyAfternoonGaps();
 	
@@ -31339,6 +34539,12 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyAfternoonGaps(QXmlStreamRead
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -31351,10 +34557,20 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyAfternoonGaps(QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSingleEarlyAfternoonGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSingleEarlyAfternoonGaps(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyAfternoonGaps"));
 	ConstraintStudentsMaxSingleEarlyAfternoonGaps* cn=new ConstraintStudentsMaxSingleEarlyAfternoonGaps();
 	
@@ -31389,10 +34605,14 @@ TimeConstraint* Rules::readStudentsMaxSingleEarlyAfternoonGaps(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon"));
 	ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* cn=new ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon();
 	
@@ -31420,6 +34640,12 @@ TimeConstraint* Rules::readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(QX
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -31432,10 +34658,20 @@ TimeConstraint* Rules::readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(QX
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSingleGapsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSingleGapsBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon"));
 	ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* cn=new ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon();
 	
@@ -31470,10 +34706,14 @@ TimeConstraint* Rules::readStudentsMaxSingleGapsBetweenMorningAndAfternoon(QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSingleGaps, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsEarly(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsEarly(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsEarly"));
 	ConstraintStudentsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsEarlyMaxBeginningsAtSecondHour();
 	
@@ -31524,10 +34764,13 @@ TimeConstraint* Rules::readStudentsEarly(QXmlStreamReader& xmlReader, FakeString
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintStudentsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -31594,10 +34837,14 @@ TimeConstraint* Rules::readStudentsEarlyMaxBeginningsAtSecondHour(QXmlStreamRead
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetEarly(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetEarly(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetEarly"));
 	ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour();
 	
@@ -31641,6 +34888,12 @@ TimeConstraint* Rules::readStudentsSetEarly(QXmlStreamReader& xmlReader, FakeStr
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -31653,10 +34906,19 @@ TimeConstraint* Rules::readStudentsSetEarly(QXmlStreamReader& xmlReader, FakeStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour"));
 	ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -31709,6 +34971,12 @@ TimeConstraint* Rules::readStudentsSetEarlyMaxBeginningsAtSecondHour(QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -31721,6 +34989,7 @@ TimeConstraint* Rules::readStudentsSetEarlyMaxBeginningsAtSecondHour(QXmlStreamR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(cn->maxBeginningsAtSecondHour>=0)){
 		xmlReader.raiseError(tr("%1 not found").arg("Max_Beginnings_At_Second_Hour"));
 		delete cn;
@@ -31728,10 +34997,20 @@ TimeConstraint* Rules::readStudentsSetEarlyMaxBeginningsAtSecondHour(QXmlStreamR
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesPreferredTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesPreferredTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesPreferredTimes"));
 
 	ConstraintActivitiesPreferredStartingTimes* cn=new ConstraintActivitiesPreferredStartingTimes();
@@ -31785,46 +35064,100 @@ TimeConstraint* Rules::readActivitiesPreferredTimes(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -31928,10 +35261,13 @@ TimeConstraint* Rules::readActivitiesPreferredTimes(QXmlStreamReader& xmlReader,
 		return nullptr;
 	}
 	assert(i==cn->nPreferredStartingTimes_L);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesPreferredTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesPreferredTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesPreferredTimeSlots"));
 	ConstraintActivitiesPreferredTimeSlots* cn=new ConstraintActivitiesPreferredTimeSlots();
 	cn->duration=-1;
@@ -31984,46 +35320,100 @@ TimeConstraint* Rules::readActivitiesPreferredTimeSlots(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->p_teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->p_teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->p_studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->p_studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->p_subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->p_subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->p_activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->p_activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->p_activityTagName+"\n";
 		}
@@ -32137,10 +35527,13 @@ TimeConstraint* Rules::readActivitiesPreferredTimeSlots(QXmlStreamReader& xmlRea
 		return nullptr;
 	}
 	assert(i==cn->p_nPreferredTimeSlots_L);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesPreferredStartingTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesPreferredStartingTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesPreferredStartingTimes"));
 	ConstraintActivitiesPreferredStartingTimes* cn=new ConstraintActivitiesPreferredStartingTimes();
 	cn->duration=-1;
@@ -32193,46 +35586,100 @@ TimeConstraint* Rules::readActivitiesPreferredStartingTimes(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -32346,11 +35793,14 @@ TimeConstraint* Rules::readActivitiesPreferredStartingTimes(QXmlStreamReader& xm
 		return nullptr;
 	}
 	assert(i==cn->nPreferredStartingTimes_L);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
 ////////////////
-TimeConstraint* Rules::readSubactivitiesPreferredTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readSubactivitiesPreferredTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubactivitiesPreferredTimeSlots"));
 	ConstraintSubactivitiesPreferredTimeSlots* cn=new ConstraintSubactivitiesPreferredTimeSlots();
 	cn->duration=-1;
@@ -32409,46 +35859,100 @@ TimeConstraint* Rules::readSubactivitiesPreferredTimeSlots(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->p_teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->p_teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->p_studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->p_studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->p_subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->p_subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->p_activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->p_activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->p_activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->p_activityTagName+"\n";
 		}
@@ -32562,10 +36066,13 @@ TimeConstraint* Rules::readSubactivitiesPreferredTimeSlots(QXmlStreamReader& xml
 		return nullptr;
 	}
 	assert(i==cn->p_nPreferredTimeSlots_L);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readSubactivitiesPreferredStartingTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readSubactivitiesPreferredStartingTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubactivitiesPreferredStartingTimes"));
 	ConstraintSubactivitiesPreferredStartingTimes* cn=new ConstraintSubactivitiesPreferredStartingTimes();
 	cn->duration=-1;
@@ -32624,46 +36131,100 @@ TimeConstraint* Rules::readSubactivitiesPreferredStartingTimes(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text, true)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text, true)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text, true)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject name="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text, true)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -32777,11 +36338,14 @@ TimeConstraint* Rules::readSubactivitiesPreferredStartingTimes(QXmlStreamReader&
 		return nullptr;
 	}
 	assert(i==cn->nPreferredStartingTimes_L);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
 //2025-04-02
-TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTwoSetsOfActivitiesSameSections"));
 	ConstraintTwoSetsOfActivitiesSameSections* cn=new ConstraintTwoSetsOfActivitiesSameSections();
 
@@ -32820,6 +36384,12 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QXmlStreamReader& xml
 				}
 				else if(xmlReader.name()==QString("Activity_Id")){
 					QString text=xmlReader.readElementText();
+					if(!correctActivityId(text)){
+						xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+						delete cn;
+						cn=nullptr;
+						return nullptr;
+					}
 					cn->activitiesAIds.append(text.toInt());
 					xmlReadingLog+="     Read activity id="+CustomFETString::number(cn->activitiesAIds.last())+"\n";
 				}
@@ -32845,6 +36415,19 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QXmlStreamReader& xml
 				cn=nullptr;
 				return nullptr;
 			}
+			
+			if(cn->activitiesAIds.isEmpty()){
+				xmlReader.raiseError(tr("Empty list of activity id-s in the first set of activities of the constraint"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			if(!uniqueActivityIds(cn->activitiesAIds)){
+				xmlReader.raiseError(tr("Incorrect list of activity id-s in the first set of activities of the constraint - it contains duplicates"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 		}
 		else if(xmlReader.name()==QString("Second_Activities_Ids_Set")){
 			xmlReadingLog+="    Reading second activities ids set\n";
@@ -32858,6 +36441,12 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QXmlStreamReader& xml
 				}
 				else if(xmlReader.name()==QString("Activity_Id")){
 					QString text=xmlReader.readElementText();
+					if(!correctActivityId(text)){
+						xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+						delete cn;
+						cn=nullptr;
+						return nullptr;
+					}
 					cn->activitiesBIds.append(text.toInt());
 					xmlReadingLog+="     Read activity id="+CustomFETString::number(cn->activitiesBIds.last())+"\n";
 				}
@@ -32879,6 +36468,19 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QXmlStreamReader& xml
 			else if(rnsa!=cn->activitiesBIds.count()){
 				xmlReader.raiseError(tr("The value in field %1 is not equal to the number of %2 fields which were read",
 				 "For instance, (%1, %2) might be ('Number_of_Activities', 'Activity_Id'), respectively.").arg("Number_of_Activities").arg("Activity_Id"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+
+			if(cn->activitiesBIds.isEmpty()){
+				xmlReader.raiseError(tr("Empty list of activity id-s in the second set of activities of the constraint"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			if(!uniqueActivityIds(cn->activitiesBIds)){
+				xmlReader.raiseError(tr("Incorrect list of activity id-s in the second set of activities of the constraint - it contains duplicates"));
 				delete cn;
 				cn=nullptr;
 				return nullptr;
@@ -32980,11 +36582,14 @@ TimeConstraint* Rules::readTwoSetsOfActivitiesSameSections(QXmlStreamReader& xml
 	assert(rnfa==cn->activitiesAIds.count());
 	assert(rnsa==cn->activitiesBIds.count());
 	assert(i==tsc);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
 //2011-09-25
-TimeConstraint* Rules::readActivitiesOccupyMaxTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesOccupyMaxTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOccupyMaxTimeSlotsFromSelection"));
 	ConstraintActivitiesOccupyMaxTimeSlotsFromSelection* cn=new ConstraintActivitiesOccupyMaxTimeSlotsFromSelection();
 	
@@ -33017,6 +36622,12 @@ TimeConstraint* Rules::readActivitiesOccupyMaxTimeSlotsFromSelection(QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -33127,12 +36738,28 @@ TimeConstraint* Rules::readActivitiesOccupyMaxTimeSlotsFromSelection(QXmlStreamR
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedTimeSlots, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
 ///////
 //2026-06-28
-TimeConstraint* Rules::readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMaxActivityTagsFromSetInSelectedTimeSlots"));
 	ConstraintActivitiesMaxActivityTagsFromSetInSelectedTimeSlots* cn=new ConstraintActivitiesMaxActivityTagsFromSetInSelectedTimeSlots();
 
@@ -33170,6 +36797,12 @@ TimeConstraint* Rules::readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(Q
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -33198,6 +36831,12 @@ TimeConstraint* Rules::readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(Q
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint teachers max activity tags per day from set").arg(text));
 				delete cn;
@@ -33320,13 +36959,29 @@ TimeConstraint* Rules::readActivitiesMaxActivityTagsFromSetInSelectedTimeSlots(Q
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivityTags, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
 ////////////////
 
 //2025-10-18
-TimeConstraint* Rules::readActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots"));
 	ConstraintActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots* cn=new ConstraintActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots();
 	
@@ -33359,6 +37014,12 @@ TimeConstraint* Rules::readActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -33469,12 +37130,28 @@ TimeConstraint* Rules::readActivitiesMaxTotalNumberOfStudentsInSelectedTimeSlots
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxNumberOfStudents, 0, MAX_TOTAL_SUBGROUPS);
+
 	return cn;
 }
 ////////////////
 
 //2025-08-09
-TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots();
 	
@@ -33510,6 +37187,12 @@ TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots(QXml
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -33702,11 +37385,25 @@ TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveSetsOfTimeSlots(QXml
 
 	assert(i2==tsc2);
 
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
 //2025-08-09
-TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintActivitiesPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintActivitiesPairOfMutuallyExclusiveTimeSlots();
 	
@@ -33742,6 +37439,12 @@ TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveTimeSlots(QXmlStream
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -33884,6 +37587,20 @@ TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveTimeSlots(QXmlStream
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
 	
 	return cn;
 }
@@ -33891,7 +37608,7 @@ TimeConstraint* Rules::readActivitiesPairOfMutuallyExclusiveTimeSlots(QXmlStream
 
 //2025-09-22
 //old deprecated name
-TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDontOverlap(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDontOverlap(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOverlapCompletelyOrDontOverlap"));
 	ConstraintActivitiesOverlapCompletelyOrDoNotOverlap* cn=new ConstraintActivitiesOverlapCompletelyOrDoNotOverlap();
 	
@@ -33922,6 +37639,12 @@ TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDontOverlap(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -33944,12 +37667,32 @@ TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDontOverlap(QXmlStreamRe
 
 	assert(ac==cn->activitiesIds.count());
 
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 ////////////////
 
 //2025-09-26
-TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDoNotOverlap(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDoNotOverlap(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOverlapCompletelyOrDoNotOverlap"));
 	ConstraintActivitiesOverlapCompletelyOrDoNotOverlap* cn=new ConstraintActivitiesOverlapCompletelyOrDoNotOverlap();
 	
@@ -33980,6 +37723,12 @@ TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDoNotOverlap(QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34001,6 +37750,26 @@ TimeConstraint* Rules::readActivitiesOverlapCompletelyOrDoNotOverlap(QXmlStreamR
 	}
 
 	assert(ac==cn->activitiesIds.count());
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
 
 	return cn;
 }
@@ -34040,6 +37809,12 @@ TimeConstraint* Rules::readMaxDaysBetweenEachPairOfConsecutiveActivities(QWidget
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34078,13 +37853,37 @@ TimeConstraint* Rules::readMaxDaysBetweenEachPairOfConsecutiveActivities(QWidget
 
 	assert(ac==cn->activitiesIds.count());
 
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	if(this->mode!=MORNINGS_AFTERNOONS)
+		verifyIntValue(parent, xmlReader, cn->maxDays, 1, this->nDaysPerWeek-1);
+	else
+		verifyIntValue(parent, xmlReader, cn->maxDays, 1, this->nDaysPerWeek/2-1);
+
 	return cn;
 }
 
 ////////////////
 
 //2019-11-16
-TimeConstraint* Rules::readActivitiesOccupyMinTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesOccupyMinTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOccupyMinTimeSlotsFromSelection"));
 	ConstraintActivitiesOccupyMinTimeSlotsFromSelection* cn=new ConstraintActivitiesOccupyMinTimeSlotsFromSelection();
 	
@@ -34117,6 +37916,12 @@ TimeConstraint* Rules::readActivitiesOccupyMinTimeSlotsFromSelection(QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34227,12 +38032,28 @@ TimeConstraint* Rules::readActivitiesOccupyMinTimeSlotsFromSelection(QXmlStreamR
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minOccupiedTimeSlots, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 ////////////////
 
 //2011-09-30
-TimeConstraint* Rules::readActivitiesMaxSimultaneousInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMaxSimultaneousInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMaxSimultaneousInSelectedTimeSlots"));
 	ConstraintActivitiesMaxSimultaneousInSelectedTimeSlots* cn=new ConstraintActivitiesMaxSimultaneousInSelectedTimeSlots();
 	
@@ -34265,6 +38086,12 @@ TimeConstraint* Rules::readActivitiesMaxSimultaneousInSelectedTimeSlots(QXmlStre
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34375,12 +38202,28 @@ TimeConstraint* Rules::readActivitiesMaxSimultaneousInSelectedTimeSlots(QXmlStre
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSimultaneous, 0, MAX_ACTIVITIES);
+
 	return cn;
 }
 ////////////////
 
 //2019-11-16
-TimeConstraint* Rules::readActivitiesMinSimultaneousInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMinSimultaneousInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMinSimultaneousInSelectedTimeSlots"));
 	ConstraintActivitiesMinSimultaneousInSelectedTimeSlots* cn=new ConstraintActivitiesMinSimultaneousInSelectedTimeSlots();
 	
@@ -34415,6 +38258,12 @@ TimeConstraint* Rules::readActivitiesMinSimultaneousInSelectedTimeSlots(QXmlStre
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34532,12 +38381,28 @@ TimeConstraint* Rules::readActivitiesMinSimultaneousInSelectedTimeSlots(QXmlStre
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minSimultaneous, 0, MAX_ACTIVITIES);
+
 	return cn;
 }
 ////////////////
 
 //2020-05-02
-TimeConstraint* Rules::readMaxTotalActivitiesFromSetInSelectedTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readMaxTotalActivitiesFromSetInSelectedTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintMaxTotalActivitiesFromSetInSelectedTimeSlots"));
 	ConstraintMaxTotalActivitiesFromSetInSelectedTimeSlots* cn=new ConstraintMaxTotalActivitiesFromSetInSelectedTimeSlots();
 
@@ -34570,6 +38435,12 @@ TimeConstraint* Rules::readMaxTotalActivitiesFromSetInSelectedTimeSlots(QXmlStre
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34680,12 +38551,28 @@ TimeConstraint* Rules::readMaxTotalActivitiesFromSetInSelectedTimeSlots(QXmlStre
 
 	assert(ac==cn->activitiesIds.count());
 	assert(i==tsc);
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivities, 0, MAX_ACTIVITIES);
+
 	return cn;
 }
 ////////////////
 
 //2020-01-14
-TimeConstraint* Rules::readActivitiesMaxInATerm(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMaxInATerm(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMaxInATerm"));
 	ConstraintActivitiesMaxInATerm* cn=new ConstraintActivitiesMaxInATerm();
 
@@ -34716,6 +38603,12 @@ TimeConstraint* Rules::readActivitiesMaxInATerm(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34742,11 +38635,27 @@ TimeConstraint* Rules::readActivitiesMaxInATerm(QXmlStreamReader& xmlReader, Fak
 	}
 
 	assert(ac==cn->activitiesIds.count());
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivitiesInATerm, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
 //2022-05-20
-TimeConstraint* Rules::readActivitiesMinInATerm(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesMinInATerm(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesMinInATerm"));
 	ConstraintActivitiesMinInATerm* cn=new ConstraintActivitiesMinInATerm();
 
@@ -34777,6 +38686,12 @@ TimeConstraint* Rules::readActivitiesMinInATerm(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34810,11 +38725,27 @@ TimeConstraint* Rules::readActivitiesMinInATerm(QXmlStreamReader& xmlReader, Fak
 	}
 
 	assert(ac==cn->activitiesIds.count());
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minActivitiesInATerm, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
 //2020-01-14
-TimeConstraint* Rules::readActivitiesOccupyMaxTerms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesOccupyMaxTerms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOccupyMaxTerms"));
 	ConstraintActivitiesOccupyMaxTerms* cn=new ConstraintActivitiesOccupyMaxTerms();
 
@@ -34845,6 +38776,12 @@ TimeConstraint* Rules::readActivitiesOccupyMaxTerms(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -34871,11 +38808,27 @@ TimeConstraint* Rules::readActivitiesOccupyMaxTerms(QXmlStreamReader& xmlReader,
 	}
 
 	assert(ac==cn->activitiesIds.count());
+
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedTerms, 1, this->nTerms);
+
 	return cn;
 }
 
 /////2017-02-07
-TimeConstraint* Rules::readTeacherMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxSpanPerDay"));
 	ConstraintTeacherMaxSpanPerDay* cn=new ConstraintTeacherMaxSpanPerDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -34904,11 +38857,23 @@ TimeConstraint* Rules::readTeacherMaxSpanPerDay(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -34926,10 +38891,20 @@ TimeConstraint* Rules::readTeacherMaxSpanPerDay(QXmlStreamReader& xmlReader, Fak
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxSpanPerDay"));
 	ConstraintTeachersMaxSpanPerDay* cn=new ConstraintTeachersMaxSpanPerDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -34970,10 +38945,14 @@ TimeConstraint* Rules::readTeachersMaxSpanPerDay(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSpanPerDay"));
 	ConstraintStudentsSetMaxSpanPerDay* cn=new ConstraintStudentsSetMaxSpanPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -34995,6 +38974,12 @@ TimeConstraint* Rules::readStudentsSetMaxSpanPerDay(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -35012,10 +38997,20 @@ TimeConstraint* Rules::readStudentsSetMaxSpanPerDay(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSpanPerDay"));
 	ConstraintStudentsMaxSpanPerDay* cn=new ConstraintStudentsMaxSpanPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -35049,10 +39044,14 @@ TimeConstraint* Rules::readStudentsMaxSpanPerDay(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinRestingHours(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinRestingHours(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinRestingHours"));
 	ConstraintTeacherMinRestingHours* cn=new ConstraintTeacherMinRestingHours();
 	cn->circular=true;
@@ -35081,11 +39080,23 @@ TimeConstraint* Rules::readTeacherMinRestingHours(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -35103,10 +39114,20 @@ TimeConstraint* Rules::readTeacherMinRestingHours(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinRestingHours(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinRestingHours(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinRestingHours"));
 	ConstraintTeachersMinRestingHours* cn=new ConstraintTeachersMinRestingHours();
 	cn->circular=true;
@@ -35147,10 +39168,14 @@ TimeConstraint* Rules::readTeachersMinRestingHours(QXmlStreamReader& xmlReader, 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinRestingHours(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinRestingHours(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinRestingHours"));
 	ConstraintStudentsSetMinRestingHours* cn=new ConstraintStudentsSetMinRestingHours();
 	cn->circular=true;
@@ -35179,6 +39204,12 @@ TimeConstraint* Rules::readStudentsSetMinRestingHours(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -35196,10 +39227,20 @@ TimeConstraint* Rules::readStudentsSetMinRestingHours(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinRestingHours(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinRestingHours(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinRestingHours"));
 	ConstraintStudentsMinRestingHours* cn=new ConstraintStudentsMinRestingHours();
 	cn->circular=true;
@@ -35240,11 +39281,15 @@ TimeConstraint* Rules::readStudentsMinRestingHours(QXmlStreamReader& xmlReader, 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
 //mornings-afternoons
-TimeConstraint* Rules::readOldMATeacherMaxDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeacherMaxDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxDaysPerWeek"));
 
 	ConstraintTeacherMaxRealDaysPerWeek* cn=new ConstraintTeacherMaxRealDaysPerWeek();
@@ -35286,11 +39331,23 @@ TimeConstraint* Rules::readOldMATeacherMaxDaysPerWeek(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -35319,10 +39376,20 @@ TimeConstraint* Rules::readOldMATeacherMaxDaysPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxRealDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxRealDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRealDaysPerWeek"));
 
 	ConstraintTeacherMaxRealDaysPerWeek* cn=new ConstraintTeacherMaxRealDaysPerWeek();
@@ -35364,11 +39431,23 @@ TimeConstraint* Rules::readTeacherMaxRealDaysPerWeek(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -35397,10 +39476,20 @@ TimeConstraint* Rules::readTeacherMaxRealDaysPerWeek(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeachersMaxDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeachersMaxDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxDaysPerWeek"));
 
 	ConstraintTeachersMaxRealDaysPerWeek* cn=new ConstraintTeachersMaxRealDaysPerWeek();
@@ -35445,10 +39534,14 @@ TimeConstraint* Rules::readOldMATeachersMaxDaysPerWeek(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxRealDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxRealDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRealDaysPerWeek"));
 
 	ConstraintTeachersMaxRealDaysPerWeek* cn=new ConstraintTeachersMaxRealDaysPerWeek();
@@ -35493,10 +39586,14 @@ TimeConstraint* Rules::readTeachersMaxRealDaysPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxAfternoonsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxAfternoonsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxAfternoonsPerWeek"));
 
 	ConstraintTeacherMaxAfternoonsPerWeek* cn=new ConstraintTeacherMaxAfternoonsPerWeek();
@@ -35538,11 +39635,23 @@ TimeConstraint* Rules::readTeacherMaxAfternoonsPerWeek(QXmlStreamReader& xmlRead
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -35571,10 +39680,20 @@ TimeConstraint* Rules::readTeacherMaxAfternoonsPerWeek(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxAfternoonsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxAfternoonsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxAfternoonsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxAfternoonsPerWeek"));
 
 	ConstraintTeachersMaxAfternoonsPerWeek* cn=new ConstraintTeachersMaxAfternoonsPerWeek();
@@ -35619,10 +39738,14 @@ TimeConstraint* Rules::readTeachersMaxAfternoonsPerWeek(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxAfternoonsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxTwoActivityTagsPerDayFromN1N2N3"));
 
 	ConstraintTeacherMaxActivityTagsPerDayFromSet* cn=new ConstraintTeacherMaxActivityTagsPerDayFromSet();
@@ -35669,11 +39792,23 @@ TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -35686,10 +39821,19 @@ TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStreamR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxTwoActivityTagsPerDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxTwoActivityTagsPerDayFromN1N2N3"));
 
 	ConstraintTeachersMaxActivityTagsPerDayFromSet* cn=new ConstraintTeachersMaxActivityTagsPerDayFromSet();
@@ -35743,10 +39887,13 @@ TimeConstraint* Rules::readTeachersMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3"));
 
 	ConstraintStudentsSetMaxActivityTagsPerDayFromSet* cn=new ConstraintStudentsSetMaxActivityTagsPerDayFromSet();
@@ -35793,6 +39940,12 @@ TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStr
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -35805,10 +39958,19 @@ TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxTwoActivityTagsPerDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxTwoActivityTagsPerDayFromN1N2N3"));
 
 	ConstraintStudentsMaxActivityTagsPerDayFromSet* cn=new ConstraintStudentsMaxActivityTagsPerDayFromSet();
@@ -35862,10 +40024,13 @@ TimeConstraint* Rules::readStudentsMaxTwoActivityTagsPerDayFromN1N2N3(QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3"));
 
 	ConstraintTeacherMaxActivityTagsPerRealDayFromSet* cn=new ConstraintTeacherMaxActivityTagsPerRealDayFromSet();
@@ -35893,11 +40058,23 @@ TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlStr
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -35910,10 +40087,19 @@ TimeConstraint* Rules::readTeacherMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3"));
 
 	ConstraintTeachersMaxActivityTagsPerRealDayFromSet* cn=new ConstraintTeachersMaxActivityTagsPerRealDayFromSet();
@@ -35948,10 +40134,13 @@ TimeConstraint* Rules::readTeachersMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3"));
 
 	ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet* cn=new ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet();
@@ -35979,6 +40168,12 @@ TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3(QXm
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -35991,10 +40186,19 @@ TimeConstraint* Rules::readStudentsSetMaxTwoActivityTagsPerRealDayFromN1N2N3(QXm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3"));
 
 	ConstraintStudentsMaxActivityTagsPerRealDayFromSet* cn=new ConstraintStudentsMaxActivityTagsPerRealDayFromSet();
@@ -36029,10 +40233,13 @@ TimeConstraint* Rules::readStudentsMaxTwoActivityTagsPerRealDayFromN1N2N3(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxActivityTagsPerDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxActivityTagsPerDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxActivityTagsPerDayFromSet"));
 
 	ConstraintTeacherMaxActivityTagsPerDayFromSet* cn=new ConstraintTeacherMaxActivityTagsPerDayFromSet();
@@ -36060,6 +40267,12 @@ TimeConstraint* Rules::readTeacherMaxActivityTagsPerDayFromSet(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -36094,6 +40307,12 @@ TimeConstraint* Rules::readTeacherMaxActivityTagsPerDayFromSet(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint teacher max activity tags per day from set").arg(text));
 				delete cn;
@@ -36124,10 +40343,19 @@ TimeConstraint* Rules::readTeacherMaxActivityTagsPerDayFromSet(QXmlStreamReader&
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxActivityTagsPerDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxActivityTagsPerDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxActivityTagsPerDayFromSet"));
 
 	ConstraintTeachersMaxActivityTagsPerDayFromSet* cn=new ConstraintTeachersMaxActivityTagsPerDayFromSet();
@@ -36184,6 +40412,12 @@ TimeConstraint* Rules::readTeachersMaxActivityTagsPerDayFromSet(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint teachers max activity tags per day from set").arg(text));
 				delete cn;
@@ -36214,10 +40448,13 @@ TimeConstraint* Rules::readTeachersMaxActivityTagsPerDayFromSet(QXmlStreamReader
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagsPerDayFromSet"));
 
 	ConstraintStudentsSetMaxActivityTagsPerDayFromSet* cn=new ConstraintStudentsSetMaxActivityTagsPerDayFromSet();
@@ -36245,6 +40482,12 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerDayFromSet(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -36279,6 +40522,12 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerDayFromSet(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint students set max activity tags per day from set").arg(text));
 				delete cn;
@@ -36309,10 +40558,19 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerDayFromSet(QXmlStreamRea
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxActivityTagsPerDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxActivityTagsPerDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxActivityTagsPerDayFromSet"));
 
 	ConstraintStudentsMaxActivityTagsPerDayFromSet* cn=new ConstraintStudentsMaxActivityTagsPerDayFromSet();
@@ -36369,6 +40627,12 @@ TimeConstraint* Rules::readStudentsMaxActivityTagsPerDayFromSet(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint students max activity tags per day from set").arg(text));
 				delete cn;
@@ -36399,10 +40663,13 @@ TimeConstraint* Rules::readStudentsMaxActivityTagsPerDayFromSet(QXmlStreamReader
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxActivityTagsPerRealDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxActivityTagsPerRealDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxActivityTagsPerRealDayFromSet"));
 
 	ConstraintTeacherMaxActivityTagsPerRealDayFromSet* cn=new ConstraintTeacherMaxActivityTagsPerRealDayFromSet();
@@ -36430,6 +40697,12 @@ TimeConstraint* Rules::readTeacherMaxActivityTagsPerRealDayFromSet(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -36464,6 +40737,12 @@ TimeConstraint* Rules::readTeacherMaxActivityTagsPerRealDayFromSet(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint teacher max activity tags per real day from set").arg(text));
 				delete cn;
@@ -36494,10 +40773,19 @@ TimeConstraint* Rules::readTeacherMaxActivityTagsPerRealDayFromSet(QXmlStreamRea
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxActivityTagsPerRealDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxActivityTagsPerRealDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxActivityTagsPerRealDayFromSet"));
 
 	ConstraintTeachersMaxActivityTagsPerRealDayFromSet* cn=new ConstraintTeachersMaxActivityTagsPerRealDayFromSet();
@@ -36554,6 +40842,12 @@ TimeConstraint* Rules::readTeachersMaxActivityTagsPerRealDayFromSet(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint teachers max activity tags per real day from set").arg(text));
 				delete cn;
@@ -36584,10 +40878,13 @@ TimeConstraint* Rules::readTeachersMaxActivityTagsPerRealDayFromSet(QXmlStreamRe
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerRealDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerRealDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet"));
 
 	ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet* cn=new ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet();
@@ -36615,6 +40912,12 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerRealDayFromSet(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -36649,6 +40952,12 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerRealDayFromSet(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint students set max activity tags per real day from set").arg(text));
 				delete cn;
@@ -36679,10 +40988,19 @@ TimeConstraint* Rules::readStudentsSetMaxActivityTagsPerRealDayFromSet(QXmlStrea
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxActivityTagsPerRealDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxActivityTagsPerRealDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxActivityTagsPerRealDayFromSet"));
 
 	ConstraintStudentsMaxActivityTagsPerRealDayFromSet* cn=new ConstraintStudentsMaxActivityTagsPerRealDayFromSet();
@@ -36739,6 +41057,12 @@ TimeConstraint* Rules::readStudentsMaxActivityTagsPerRealDayFromSet(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint students max activity tags per real day from set").arg(text));
 				delete cn;
@@ -36769,10 +41093,13 @@ TimeConstraint* Rules::readStudentsMaxActivityTagsPerRealDayFromSet(QXmlStreamRe
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxMorningsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxMorningsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxMorningsPerWeek"));
 
 	ConstraintTeacherMaxMorningsPerWeek* cn=new ConstraintTeacherMaxMorningsPerWeek();
@@ -36814,11 +41141,23 @@ TimeConstraint* Rules::readTeacherMaxMorningsPerWeek(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -36847,10 +41186,20 @@ TimeConstraint* Rules::readTeacherMaxMorningsPerWeek(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxMorningsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxMorningsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxMorningsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxMorningsPerWeek"));
 
 	ConstraintTeachersMaxMorningsPerWeek* cn=new ConstraintTeachersMaxMorningsPerWeek();
@@ -36895,10 +41244,14 @@ TimeConstraint* Rules::readTeachersMaxMorningsPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxMorningsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxTwoConsecutiveMornings(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxTwoConsecutiveMornings(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxTwoConsecutiveMornings"));
 
 	ConstraintTeachersMaxTwoConsecutiveMornings* cn=new ConstraintTeachersMaxTwoConsecutiveMornings();
@@ -36928,10 +41281,13 @@ TimeConstraint* Rules::readTeachersMaxTwoConsecutiveMornings(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxTwoConsecutiveMornings(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxTwoConsecutiveMornings(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxTwoConsecutiveMornings"));
 
 	ConstraintTeacherMaxTwoConsecutiveMornings* cn=new ConstraintTeacherMaxTwoConsecutiveMornings();
@@ -36944,11 +41300,23 @@ TimeConstraint* Rules::readTeacherMaxTwoConsecutiveMornings(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -36971,10 +41339,19 @@ TimeConstraint* Rules::readTeacherMaxTwoConsecutiveMornings(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxTwoConsecutiveAfternoons(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxTwoConsecutiveAfternoons(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxTwoConsecutiveAfternoons"));
 
 	ConstraintTeachersMaxTwoConsecutiveAfternoons* cn=new ConstraintTeachersMaxTwoConsecutiveAfternoons();
@@ -37004,10 +41381,13 @@ TimeConstraint* Rules::readTeachersMaxTwoConsecutiveAfternoons(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxTwoConsecutiveAfternoons(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxTwoConsecutiveAfternoons(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxTwoConsecutiveAfternoons"));
 
 	ConstraintTeacherMaxTwoConsecutiveAfternoons* cn=new ConstraintTeacherMaxTwoConsecutiveAfternoons();
@@ -37020,11 +41400,23 @@ TimeConstraint* Rules::readTeacherMaxTwoConsecutiveAfternoons(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -37047,10 +41439,19 @@ TimeConstraint* Rules::readTeacherMaxTwoConsecutiveAfternoons(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+	
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeacherMinDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeacherMinDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinDaysPerWeek"));
 
 	ConstraintTeacherMinRealDaysPerWeek* cn=new ConstraintTeacherMinRealDaysPerWeek();
@@ -37073,18 +41474,30 @@ TimeConstraint* Rules::readOldMATeacherMinDaysPerWeek(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Minimum_Days_Per_Week")){
 			QString text=xmlReader.readElementText();
 			cn->minDaysPerWeek=text.toInt();
-			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek){
+			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek/2){
 				xmlReader.raiseError(tr("%1 is incorrect").arg("Minimum_Days_Per_Week"));
 				/*RulesReconcilableMessage::information(parent, tr("FET information"),
 					tr("Constraint TeacherMinDaysPerWeek min days corrupt for teacher %1, min days %2 <= 0 or >nDaysPerWeek, ignoring constraint")
@@ -37094,7 +41507,7 @@ TimeConstraint* Rules::readOldMATeacherMinDaysPerWeek(QXmlStreamReader& xmlReade
 				cn=nullptr;
 				return nullptr;
 			}
-			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek);
+			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek/2);
 			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minDaysPerWeek)+"\n";
 		}
 		else{
@@ -37106,10 +41519,20 @@ TimeConstraint* Rules::readOldMATeacherMinDaysPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinRealDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinRealDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinRealDaysPerWeek"));
 
 	ConstraintTeacherMinRealDaysPerWeek* cn=new ConstraintTeacherMinRealDaysPerWeek();
@@ -37132,18 +41555,30 @@ TimeConstraint* Rules::readTeacherMinRealDaysPerWeek(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Minimum_Days_Per_Week")){
 			QString text=xmlReader.readElementText();
 			cn->minDaysPerWeek=text.toInt();
-			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek){
+			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek/2){
 				xmlReader.raiseError(tr("%1 is incorrect").arg("Minimum_Days_Per_Week"));
 				/*RulesReconcilableMessage::information(parent, tr("FET information"),
 					tr("Constraint TeacherMinDaysPerWeek min days corrupt for teacher %1, min days %2 <= 0 or >nDaysPerWeek, ignoring constraint")
@@ -37153,7 +41588,7 @@ TimeConstraint* Rules::readTeacherMinRealDaysPerWeek(QXmlStreamReader& xmlReader
 				cn=nullptr;
 				return nullptr;
 			}
-			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek);
+			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek/2);
 			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minDaysPerWeek)+"\n";
 		}
 		else{
@@ -37165,10 +41600,20 @@ TimeConstraint* Rules::readTeacherMinRealDaysPerWeek(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeachersMinDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeachersMinDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinDaysPerWeek"));
 
 	ConstraintTeachersMinRealDaysPerWeek* cn=new ConstraintTeachersMinRealDaysPerWeek();
@@ -37192,7 +41637,7 @@ TimeConstraint* Rules::readOldMATeachersMinDaysPerWeek(QXmlStreamReader& xmlRead
 		else if(xmlReader.name()==QString("Minimum_Days_Per_Week")){
 			QString text=xmlReader.readElementText();
 			cn->minDaysPerWeek=text.toInt();
-			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek){
+			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek/2){
 				xmlReader.raiseError(tr("%1 is incorrect").arg("Minimum_Days_Per_Week"));
 				/*RulesReconcilableMessage::information(parent, tr("FET information"),
 					tr("Constraint TeachersMinDaysPerWeek min days corrupt, min days %1 <= 0 or >nDaysPerWeek, ignoring constraint")
@@ -37201,7 +41646,7 @@ TimeConstraint* Rules::readOldMATeachersMinDaysPerWeek(QXmlStreamReader& xmlRead
 				cn=nullptr;
 				return nullptr;
 			}
-			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek);
+			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek/2);
 			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minDaysPerWeek)+"\n";
 		}
 		else{
@@ -37213,10 +41658,14 @@ TimeConstraint* Rules::readOldMATeachersMinDaysPerWeek(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinRealDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinRealDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinRealDaysPerWeek"));
 
 	ConstraintTeachersMinRealDaysPerWeek* cn=new ConstraintTeachersMinRealDaysPerWeek();
@@ -37240,7 +41689,7 @@ TimeConstraint* Rules::readTeachersMinRealDaysPerWeek(QXmlStreamReader& xmlReade
 		else if(xmlReader.name()==QString("Minimum_Days_Per_Week")){
 			QString text=xmlReader.readElementText();
 			cn->minDaysPerWeek=text.toInt();
-			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek){
+			if(cn->minDaysPerWeek<=0 || cn->minDaysPerWeek>this->nDaysPerWeek/2){
 				xmlReader.raiseError(tr("%1 is incorrect").arg("Minimum_Days_Per_Week"));
 				/*RulesReconcilableMessage::information(parent, tr("FET information"),
 					tr("Constraint TeachersMinDaysPerWeek min days corrupt, min days %1 <= 0 or >nDaysPerWeek, ignoring constraint")
@@ -37249,7 +41698,7 @@ TimeConstraint* Rules::readTeachersMinRealDaysPerWeek(QXmlStreamReader& xmlReade
 				cn=nullptr;
 				return nullptr;
 			}
-			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek);
+			assert(cn->minDaysPerWeek>0 && cn->minDaysPerWeek <= this->nDaysPerWeek/2);
 			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minDaysPerWeek)+"\n";
 		}
 		else{
@@ -37261,10 +41710,14 @@ TimeConstraint* Rules::readTeachersMinRealDaysPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinMorningsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinMorningsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinMorningsPerWeek"));
 
 	ConstraintTeacherMinMorningsPerWeek* cn=new ConstraintTeacherMinMorningsPerWeek();
@@ -37287,11 +41740,23 @@ TimeConstraint* Rules::readTeacherMinMorningsPerWeek(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -37309,7 +41774,7 @@ TimeConstraint* Rules::readTeacherMinMorningsPerWeek(QXmlStreamReader& xmlReader
 				return nullptr;
 			}
 			assert(cn->minMorningsPerWeek>=0 && cn->minMorningsPerWeek <= this->nDaysPerWeek/2);
-			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minMorningsPerWeek)+"\n";
+			xmlReadingLog+="    Min. mornings per week="+CustomFETString::number(cn->minMorningsPerWeek)+"\n";
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -37320,10 +41785,20 @@ TimeConstraint* Rules::readTeacherMinMorningsPerWeek(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minMorningsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinMorningsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinMorningsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinMorningsPerWeek"));
 
 	ConstraintTeachersMinMorningsPerWeek* cn=new ConstraintTeachersMinMorningsPerWeek();
@@ -37357,7 +41832,7 @@ TimeConstraint* Rules::readTeachersMinMorningsPerWeek(QXmlStreamReader& xmlReade
 				return nullptr;
 			}
 			assert(cn->minMorningsPerWeek>=0 && cn->minMorningsPerWeek <= this->nDaysPerWeek/2);
-			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minMorningsPerWeek)+"\n";
+			xmlReadingLog+="    Min. mornings per week="+CustomFETString::number(cn->minMorningsPerWeek)+"\n";
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -37368,10 +41843,14 @@ TimeConstraint* Rules::readTeachersMinMorningsPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minMorningsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMinAfternoonsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinAfternoonsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinAfternoonsPerWeek"));
 
 	ConstraintTeacherMinAfternoonsPerWeek* cn=new ConstraintTeacherMinAfternoonsPerWeek();
@@ -37394,11 +41873,23 @@ TimeConstraint* Rules::readTeacherMinAfternoonsPerWeek(QXmlStreamReader& xmlRead
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -37416,7 +41907,7 @@ TimeConstraint* Rules::readTeacherMinAfternoonsPerWeek(QXmlStreamReader& xmlRead
 				return nullptr;
 			}
 			assert(cn->minAfternoonsPerWeek>=0 && cn->minAfternoonsPerWeek <= this->nDaysPerWeek/2);
-			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minAfternoonsPerWeek)+"\n";
+			xmlReadingLog+="    Min. afternoons per week="+CustomFETString::number(cn->minAfternoonsPerWeek)+"\n";
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -37427,10 +41918,20 @@ TimeConstraint* Rules::readTeacherMinAfternoonsPerWeek(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minAfternoonsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinAfternoonsPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinAfternoonsPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinAfternoonsPerWeek"));
 
 	ConstraintTeachersMinAfternoonsPerWeek* cn=new ConstraintTeachersMinAfternoonsPerWeek();
@@ -37464,7 +41965,7 @@ TimeConstraint* Rules::readTeachersMinAfternoonsPerWeek(QXmlStreamReader& xmlRea
 				return nullptr;
 			}
 			assert(cn->minAfternoonsPerWeek>=0 && cn->minAfternoonsPerWeek <= this->nDaysPerWeek/2);
-			xmlReadingLog+="    Min. days per week="+CustomFETString::number(cn->minAfternoonsPerWeek)+"\n";
+			xmlReadingLog+="    Min. afternoons per week="+CustomFETString::number(cn->minAfternoonsPerWeek)+"\n";
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -37475,6 +41976,10 @@ TimeConstraint* Rules::readTeachersMinAfternoonsPerWeek(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minAfternoonsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -37524,11 +42029,23 @@ TimeConstraint* Rules::readTeacherMorningIntervalMaxDaysPerWeek(QWidget* parent,
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -37602,6 +42119,16 @@ TimeConstraint* Rules::readTeacherMorningIntervalMaxDaysPerWeek(QWidget* parent,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -37722,6 +42249,10 @@ TimeConstraint* Rules::readTeachersMorningIntervalMaxDaysPerWeek(QWidget* parent
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -37771,11 +42302,23 @@ TimeConstraint* Rules::readTeacherAfternoonIntervalMaxDaysPerWeek(QWidget* paren
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -37849,6 +42392,16 @@ TimeConstraint* Rules::readTeacherAfternoonIntervalMaxDaysPerWeek(QWidget* paren
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -37969,10 +42522,14 @@ TimeConstraint* Rules::readTeachersAfternoonIntervalMaxDaysPerWeek(QWidget* pare
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsSetMaxDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsSetMaxDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxDaysPerWeek"));
 	ConstraintStudentsSetMaxRealDaysPerWeek* cn=new ConstraintStudentsSetMaxRealDaysPerWeek();
 	cn->maxDaysPerWeek=this->nDaysPerWeek;
@@ -37995,6 +42552,12 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxDaysPerWeek(QXmlStreamReader& xmlR
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38019,10 +42582,21 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxDaysPerWeek(QXmlStreamReader& xmlR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxRealDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxRealDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRealDaysPerWeek"));
 	ConstraintStudentsSetMaxRealDaysPerWeek* cn=new ConstraintStudentsSetMaxRealDaysPerWeek();
 	cn->maxDaysPerWeek=this->nDaysPerWeek;
@@ -38045,6 +42619,12 @@ TimeConstraint* Rules::readStudentsSetMaxRealDaysPerWeek(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38069,10 +42649,20 @@ TimeConstraint* Rules::readStudentsSetMaxRealDaysPerWeek(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsMaxDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsMaxDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxDaysPerWeek"));
 	ConstraintStudentsMaxRealDaysPerWeek* cn=new ConstraintStudentsMaxRealDaysPerWeek();
 	cn->maxDaysPerWeek=this->nDaysPerWeek;
@@ -38113,10 +42703,14 @@ TimeConstraint* Rules::readOldMAStudentsMaxDaysPerWeek(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxRealDaysPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxRealDaysPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRealDaysPerWeek"));
 	ConstraintStudentsMaxRealDaysPerWeek* cn=new ConstraintStudentsMaxRealDaysPerWeek();
 	cn->maxDaysPerWeek=this->nDaysPerWeek;
@@ -38157,6 +42751,10 @@ TimeConstraint* Rules::readStudentsMaxRealDaysPerWeek(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38184,6 +42782,12 @@ TimeConstraint* Rules::readStudentsSetMaxAfternoonsPerWeek(QWidget* parent, QXml
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38207,6 +42811,16 @@ TimeConstraint* Rules::readStudentsSetMaxAfternoonsPerWeek(QWidget* parent, QXml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxAfternoonsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38250,6 +42864,10 @@ TimeConstraint* Rules::readStudentsMaxAfternoonsPerWeek(QWidget* parent, QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxAfternoonsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38276,6 +42894,12 @@ TimeConstraint* Rules::readStudentsSetMaxMorningsPerWeek(QWidget* parent, QXmlSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38299,6 +42923,16 @@ TimeConstraint* Rules::readStudentsSetMaxMorningsPerWeek(QWidget* parent, QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxMorningsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38342,6 +42976,10 @@ TimeConstraint* Rules::readStudentsMaxMorningsPerWeek(QWidget* parent, QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxMorningsPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38369,6 +43007,12 @@ TimeConstraint* Rules::readStudentsSetMinAfternoonsPerWeek(QWidget* parent, QXml
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38392,6 +43036,16 @@ TimeConstraint* Rules::readStudentsSetMinAfternoonsPerWeek(QWidget* parent, QXml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minAfternoonsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38435,6 +43089,10 @@ TimeConstraint* Rules::readStudentsMinAfternoonsPerWeek(QWidget* parent, QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minAfternoonsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38461,6 +43119,12 @@ TimeConstraint* Rules::readStudentsSetMinMorningsPerWeek(QWidget* parent, QXmlSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38484,6 +43148,16 @@ TimeConstraint* Rules::readStudentsSetMinMorningsPerWeek(QWidget* parent, QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minMorningsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38527,6 +43201,10 @@ TimeConstraint* Rules::readStudentsMinMorningsPerWeek(QWidget* parent, QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minMorningsPerWeek, 1, this->nDaysPerWeek/2);
+
 	return cn;
 }
 //
@@ -38577,6 +43255,12 @@ TimeConstraint* Rules::readStudentsSetMorningIntervalMaxDaysPerWeek(QWidget* par
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38650,6 +43334,16 @@ TimeConstraint* Rules::readStudentsSetMorningIntervalMaxDaysPerWeek(QWidget* par
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38769,6 +43463,10 @@ TimeConstraint* Rules::readStudentsMorningIntervalMaxDaysPerWeek(QWidget* parent
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -38817,6 +43515,12 @@ TimeConstraint* Rules::readStudentsSetAfternoonIntervalMaxDaysPerWeek(QWidget* p
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -38890,6 +43594,16 @@ TimeConstraint* Rules::readStudentsSetAfternoonIntervalMaxDaysPerWeek(QWidget* p
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
@@ -39009,10 +43723,14 @@ TimeConstraint* Rules::readStudentsAfternoonIntervalMaxDaysPerWeek(QWidget* pare
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDaysPerWeek, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeachersMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeachersMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursDaily"));
 	ConstraintTeachersMaxHoursDailyRealDays* cn=new ConstraintTeachersMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39065,10 +43783,14 @@ TimeConstraint* Rules::readOldMATeachersMaxHoursDaily(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursDailyRealDays"));
 	ConstraintTeachersMaxHoursDailyRealDays* cn=new ConstraintTeachersMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39121,10 +43843,14 @@ TimeConstraint* Rules::readTeachersMaxHoursDailyRealDays(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeacherMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeacherMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursDaily"));
 	ConstraintTeacherMaxHoursDailyRealDays* cn=new ConstraintTeacherMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39170,11 +43896,23 @@ TimeConstraint* Rules::readOldMATeacherMaxHoursDaily(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -39187,10 +43925,20 @@ TimeConstraint* Rules::readOldMATeacherMaxHoursDaily(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursDailyRealDays"));
 	ConstraintTeacherMaxHoursDailyRealDays* cn=new ConstraintTeacherMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39236,11 +43984,23 @@ TimeConstraint* Rules::readTeacherMaxHoursDailyRealDays(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -39253,10 +44013,20 @@ TimeConstraint* Rules::readTeacherMaxHoursDailyRealDays(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeachersMaxHoursDailyHalfDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeachersMaxHoursDailyHalfDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursDailyHalfDays"));
 	ConstraintTeachersMaxHoursDaily* cn=new ConstraintTeachersMaxHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -39309,10 +44079,14 @@ TimeConstraint* Rules::readOldMATeachersMaxHoursDailyHalfDays(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeacherMaxHoursDailyHalfDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeacherMaxHoursDailyHalfDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursDailyHalfDays"));
 	ConstraintTeacherMaxHoursDaily* cn=new ConstraintTeacherMaxHoursDaily();
 	while(xmlReader.readNextStartElement()){
@@ -39358,11 +44132,23 @@ TimeConstraint* Rules::readOldMATeacherMaxHoursDailyHalfDays(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -39375,10 +44161,20 @@ TimeConstraint* Rules::readOldMATeacherMaxHoursDailyHalfDays(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeacherActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeacherActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursDaily"));
 	ConstraintTeacherActivityTagMaxHoursDailyRealDays* cn=new ConstraintTeacherActivityTagMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39405,21 +44201,45 @@ TimeConstraint* Rules::readOldMATeacherActivityTagMaxHoursDaily(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -39432,10 +44252,26 @@ TimeConstraint* Rules::readOldMATeacherActivityTagMaxHoursDaily(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherActivityTagMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherActivityTagMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherActivityTagMaxHoursDailyRealDays"));
 	ConstraintTeacherActivityTagMaxHoursDailyRealDays* cn=new ConstraintTeacherActivityTagMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39462,21 +44298,45 @@ TimeConstraint* Rules::readTeacherActivityTagMaxHoursDailyRealDays(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -39489,10 +44349,26 @@ TimeConstraint* Rules::readTeacherActivityTagMaxHoursDailyRealDays(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeachersActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeachersActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursDaily"));
 	ConstraintTeachersActivityTagMaxHoursDailyRealDays* cn=new ConstraintTeachersActivityTagMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39519,11 +44395,23 @@ TimeConstraint* Rules::readOldMATeachersActivityTagMaxHoursDaily(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -39536,10 +44424,20 @@ TimeConstraint* Rules::readOldMATeachersActivityTagMaxHoursDaily(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersActivityTagMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersActivityTagMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersActivityTagMaxHoursDailyRealDays"));
 	ConstraintTeachersActivityTagMaxHoursDailyRealDays* cn=new ConstraintTeachersActivityTagMaxHoursDailyRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -39566,11 +44464,23 @@ TimeConstraint* Rules::readTeachersActivityTagMaxHoursDailyRealDays(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Activity_Tag_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -39583,11 +44493,21 @@ TimeConstraint* Rules::readTeachersActivityTagMaxHoursDailyRealDays(QXmlStreamRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
 //2020-06-28
-TimeConstraint* Rules::readTeacherMaxHoursPerAllAfternoons(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxHoursPerAllAfternoons(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursPerAllAfternoons"));
 	ConstraintTeacherMaxHoursPerAllAfternoons* cn=new ConstraintTeacherMaxHoursPerAllAfternoons();
 	while(xmlReader.readNextStartElement()){
@@ -39614,11 +44534,23 @@ TimeConstraint* Rules::readTeacherMaxHoursPerAllAfternoons(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -39631,10 +44563,20 @@ TimeConstraint* Rules::readTeacherMaxHoursPerAllAfternoons(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursPerAllAfternoons, 0, this->nDaysPerWeek*this->nHoursPerDay/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxHoursPerAllAfternoons(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxHoursPerAllAfternoons(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursPerAllAfternoons"));
 	ConstraintTeachersMaxHoursPerAllAfternoons* cn=new ConstraintTeachersMaxHoursPerAllAfternoons();
 	while(xmlReader.readNextStartElement()){
@@ -39668,11 +44610,15 @@ TimeConstraint* Rules::readTeachersMaxHoursPerAllAfternoons(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursPerAllAfternoons, 0, this->nDaysPerWeek*this->nHoursPerDay/2);
+
 	return cn;
 }
 
 //2020-06-28
-TimeConstraint* Rules::readStudentsSetMaxHoursPerAllAfternoons(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxHoursPerAllAfternoons(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursPerAllAfternoons"));
 	ConstraintStudentsSetMaxHoursPerAllAfternoons* cn=new ConstraintStudentsSetMaxHoursPerAllAfternoons();
 	while(xmlReader.readNextStartElement()){
@@ -39699,6 +44645,12 @@ TimeConstraint* Rules::readStudentsSetMaxHoursPerAllAfternoons(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -39711,10 +44663,20 @@ TimeConstraint* Rules::readStudentsSetMaxHoursPerAllAfternoons(QXmlStreamReader&
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursPerAllAfternoons, 0, this->nDaysPerWeek*this->nHoursPerDay/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxHoursPerAllAfternoons(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxHoursPerAllAfternoons(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursPerAllAfternoons"));
 	ConstraintStudentsMaxHoursPerAllAfternoons* cn=new ConstraintStudentsMaxHoursPerAllAfternoons();
 	while(xmlReader.readNextStartElement()){
@@ -39748,6 +44710,10 @@ TimeConstraint* Rules::readStudentsMaxHoursPerAllAfternoons(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursPerAllAfternoons, 0, this->nDaysPerWeek*this->nHoursPerDay/2);
+
 	return cn;
 }
 //
@@ -39845,6 +44811,10 @@ TimeConstraint* Rules::readTeachersMinHoursPerMorning(QWidget* parent, QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerMorning, 2, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -39895,11 +44865,23 @@ TimeConstraint* Rules::readTeacherMinHoursPerMorning(QWidget* parent, QXmlStream
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -39951,6 +44933,16 @@ TimeConstraint* Rules::readTeacherMinHoursPerMorning(QWidget* parent, QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerMorning, 2, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -40008,6 +45000,10 @@ TimeConstraint* Rules::readTeachersMinHoursPerAfternoon(QWidget* parent, QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerAfternoon, 2, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -40039,11 +45035,23 @@ TimeConstraint* Rules::readTeacherMinHoursPerAfternoon(QWidget* parent, QXmlStre
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -40075,6 +45083,16 @@ TimeConstraint* Rules::readTeacherMinHoursPerAfternoon(QWidget* parent, QXmlStre
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerAfternoon, 2, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -40151,6 +45169,10 @@ TimeConstraint* Rules::readTeachersMinHoursDailyRealDays(QWidget* parent, QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 2, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -40201,11 +45223,23 @@ TimeConstraint* Rules::readTeacherMinHoursDailyRealDays(QWidget* parent, QXmlStr
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -40237,10 +45271,20 @@ TimeConstraint* Rules::readTeacherMinHoursDailyRealDays(QWidget* parent, QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursDaily, 2, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursDaily"));
 	ConstraintStudentsMaxHoursDailyRealDays* cn=new ConstraintStudentsMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40307,10 +45351,14 @@ TimeConstraint* Rules::readOldMAStudentsMaxHoursDaily(QXmlStreamReader& xmlReade
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursDailyRealDays"));
 	ConstraintStudentsMaxHoursDailyRealDays* cn=new ConstraintStudentsMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40377,10 +45425,14 @@ TimeConstraint* Rules::readStudentsMaxHoursDailyRealDays(QXmlStreamReader& xmlRe
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsSetMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsSetMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDaily"));
 	ConstraintStudentsSetMaxHoursDailyRealDays* cn=new ConstraintStudentsSetMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40433,6 +45485,12 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxHoursDaily(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -40445,6 +45503,7 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxHoursDaily(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -40452,10 +45511,20 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxHoursDaily(QXmlStreamReader& xmlRe
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDailyRealDays"));
 	ConstraintStudentsSetMaxHoursDailyRealDays* cn=new ConstraintStudentsSetMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40508,6 +45577,12 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDailyRealDays(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -40520,6 +45595,7 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDailyRealDays(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -40527,10 +45603,20 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDailyRealDays(QXmlStreamReader& xm
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsSetActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsSetActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursDaily"));
 	ConstraintStudentsSetActivityTagMaxHoursDailyRealDays* cn=new ConstraintStudentsSetActivityTagMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40564,11 +45650,23 @@ TimeConstraint* Rules::readOldMAStudentsSetActivityTagMaxHoursDaily(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -40581,6 +45679,7 @@ TimeConstraint* Rules::readOldMAStudentsSetActivityTagMaxHoursDaily(QXmlStreamRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -40588,10 +45687,26 @@ TimeConstraint* Rules::readOldMAStudentsSetActivityTagMaxHoursDaily(QXmlStreamRe
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursDailyRealDays"));
 	ConstraintStudentsSetActivityTagMaxHoursDailyRealDays* cn=new ConstraintStudentsSetActivityTagMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40625,11 +45740,23 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDailyRealDays(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -40642,6 +45769,20 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDailyRealDays(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -40649,10 +45790,14 @@ TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursDailyRealDays(QXmlStrea
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsActivityTagMaxHoursDaily(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsActivityTagMaxHoursDaily(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursDaily"));
 	ConstraintStudentsActivityTagMaxHoursDailyRealDays* cn=new ConstraintStudentsActivityTagMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40686,6 +45831,12 @@ TimeConstraint* Rules::readOldMAStudentsActivityTagMaxHoursDaily(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -40698,6 +45849,7 @@ TimeConstraint* Rules::readOldMAStudentsActivityTagMaxHoursDaily(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -40705,10 +45857,20 @@ TimeConstraint* Rules::readOldMAStudentsActivityTagMaxHoursDaily(QXmlStreamReade
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsActivityTagMaxHoursDailyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsActivityTagMaxHoursDailyRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsActivityTagMaxHoursDailyRealDays"));
 	ConstraintStudentsActivityTagMaxHoursDailyRealDays* cn=new ConstraintStudentsActivityTagMaxHoursDailyRealDays();
 	cn->maxHoursDaily=-1;
@@ -40742,6 +45904,12 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursDailyRealDays(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag name="+cn->activityTagName+"\n";
 		}
@@ -40754,6 +45922,7 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursDailyRealDays(QXmlStreamRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->maxHoursDaily<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Daily"));
 		delete cn;
@@ -40761,6 +45930,16 @@ TimeConstraint* Rules::readStudentsActivityTagMaxHoursDailyRealDays(QXmlStreamRe
 		return nullptr;
 	}
 	assert(cn->maxHoursDaily>=0);
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -40851,6 +46030,10 @@ TimeConstraint* Rules::readStudentsMinHoursPerMorning(QWidget* parent, QXmlStrea
 		return nullptr;
 	}
 	assert(cn->minHoursPerMorning>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerMorning, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -40908,6 +46091,12 @@ TimeConstraint* Rules::readStudentsSetMinHoursPerMorning(QWidget* parent, QXmlSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -40939,6 +46128,7 @@ TimeConstraint* Rules::readStudentsSetMinHoursPerMorning(QWidget* parent, QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->minHoursPerMorning<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Minimum_Hours_Per_Morning"));
 		delete cn;
@@ -40946,6 +46136,16 @@ TimeConstraint* Rules::readStudentsSetMinHoursPerMorning(QWidget* parent, QXmlSt
 		return nullptr;
 	}
 	assert(cn->minHoursPerMorning>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerMorning, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -41017,6 +46217,10 @@ TimeConstraint* Rules::readStudentsMinHoursPerAfternoon(QWidget* parent, QXmlStr
 		return nullptr;
 	}
 	assert(cn->minHoursPerAfternoon>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerAfternoon, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
@@ -41055,6 +46259,12 @@ TimeConstraint* Rules::readStudentsSetMinHoursPerAfternoon(QWidget* parent, QXml
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -41086,6 +46296,14 @@ TimeConstraint* Rules::readStudentsSetMinHoursPerAfternoon(QWidget* parent, QXml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
 	if(cn->minHoursPerAfternoon<0){
 		xmlReader.raiseError(tr("%1 not found").arg("Minimum_Hours_Per_Afternoon"));
 		delete cn;
@@ -41093,10 +46311,14 @@ TimeConstraint* Rules::readStudentsSetMinHoursPerAfternoon(QWidget* parent, QXml
 		return nullptr;
 	}
 	assert(cn->minHoursPerAfternoon>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minHoursPerAfternoon, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxGapsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxGapsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxGapsPerRealDay"));
 	ConstraintTeachersMaxGapsPerRealDay* cn=new ConstraintTeachersMaxGapsPerRealDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -41156,10 +46378,14 @@ TimeConstraint* Rules::readTeachersMaxGapsPerRealDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxGapsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxGapsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxGapsPerRealDay"));
 	ConstraintTeacherMaxGapsPerRealDay* cn=new ConstraintTeacherMaxGapsPerRealDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -41173,11 +46399,23 @@ TimeConstraint* Rules::readTeacherMaxGapsPerRealDay(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -41229,10 +46467,20 @@ TimeConstraint* Rules::readTeacherMaxGapsPerRealDay(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxZeroGapsPerAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxZeroGapsPerAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxZeroGapsPerAfternoon"));
 	ConstraintTeacherMaxZeroGapsPerAfternoon* cn=new ConstraintTeacherMaxZeroGapsPerAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -41245,11 +46493,23 @@ TimeConstraint* Rules::readTeacherMaxZeroGapsPerAfternoon(QXmlStreamReader& xmlR
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -41290,10 +46550,19 @@ TimeConstraint* Rules::readTeacherMaxZeroGapsPerAfternoon(QXmlStreamReader& xmlR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxZeroGapsPerAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxZeroGapsPerAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxZeroGapsPerAfternoon"));
 	ConstraintTeachersMaxZeroGapsPerAfternoon* cn=new ConstraintTeachersMaxZeroGapsPerAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -41341,10 +46610,13 @@ TimeConstraint* Rules::readTeachersMaxZeroGapsPerAfternoon(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxGapsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxGapsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxGapsPerRealDay"));
 	ConstraintStudentsMaxGapsPerRealDay* cn=new ConstraintStudentsMaxGapsPerRealDay();
 
@@ -41400,10 +46672,14 @@ TimeConstraint* Rules::readStudentsMaxGapsPerRealDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxGapsPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxGapsPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerRealDay"));
 	ConstraintStudentsSetMaxGapsPerRealDay* cn=new ConstraintStudentsSetMaxGapsPerRealDay();
 
@@ -41452,6 +46728,12 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerRealDay(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -41464,11 +46746,21 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerRealDay(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
 //2020-07-24
-TimeConstraint* Rules::readStudentsAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsAfternoonsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41535,10 +46827,14 @@ TimeConstraint* Rules::readStudentsAfternoonsEarlyMaxBeginningsAtSecondHour(QXml
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41591,6 +46887,12 @@ TimeConstraint* Rules::readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(Q
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -41603,6 +46905,7 @@ TimeConstraint* Rules::readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(Q
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(cn->maxBeginningsAtSecondHour>=0)){
 		xmlReader.raiseError(tr("%1 not found").arg("Max_Beginnings_At_Second_Hour"));
 		delete cn;
@@ -41610,11 +46913,21 @@ TimeConstraint* Rules::readStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour(Q
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 /////////////
 
-TimeConstraint* Rules::readTeachersAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersAfternoonsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41681,10 +46994,14 @@ TimeConstraint* Rules::readTeachersAfternoonsEarlyMaxBeginningsAtSecondHour(QXml
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherAfternoonsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintTeacherAfternoonsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintTeacherAfternoonsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41737,8 +47054,14 @@ TimeConstraint* Rules::readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlS
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
-			xmlReadingLog+="    Read students name="+cn->teacherName+"\n";
+			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -41749,6 +47072,7 @@ TimeConstraint* Rules::readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(cn->maxBeginningsAtSecondHour>=0)){
 		xmlReader.raiseError(tr("%1 not found").arg("Max_Beginnings_At_Second_Hour"));
 		delete cn;
@@ -41756,11 +47080,21 @@ TimeConstraint* Rules::readTeacherAfternoonsEarlyMaxBeginningsAtSecondHour(QXmlS
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
 //2021-08-12
-TimeConstraint* Rules::readStudentsMorningsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMorningsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMorningsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintStudentsMorningsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsMorningsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41827,10 +47161,14 @@ TimeConstraint* Rules::readStudentsMorningsEarlyMaxBeginningsAtSecondHour(QXmlSt
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMorningsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintStudentsSetMorningsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintStudentsSetMorningsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41883,6 +47221,12 @@ TimeConstraint* Rules::readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(QXm
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -41895,6 +47239,7 @@ TimeConstraint* Rules::readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(QXm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(cn->maxBeginningsAtSecondHour>=0)){
 		xmlReader.raiseError(tr("%1 not found").arg("Max_Beginnings_At_Second_Hour"));
 		delete cn;
@@ -41902,11 +47247,21 @@ TimeConstraint* Rules::readStudentsSetMorningsEarlyMaxBeginningsAtSecondHour(QXm
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 /////////////
 
-TimeConstraint* Rules::readTeachersMorningsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMorningsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -41973,10 +47328,14 @@ TimeConstraint* Rules::readTeachersMorningsEarlyMaxBeginningsAtSecondHour(QXmlSt
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMorningsEarlyMaxBeginningsAtSecondHour(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMorningsEarlyMaxBeginningsAtSecondHour(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMorningsEarlyMaxBeginningsAtSecondHour"));
 	ConstraintTeacherMorningsEarlyMaxBeginningsAtSecondHour* cn=new ConstraintTeacherMorningsEarlyMaxBeginningsAtSecondHour();
 	cn->maxBeginningsAtSecondHour=-1;
@@ -42029,8 +47388,14 @@ TimeConstraint* Rules::readTeacherMorningsEarlyMaxBeginningsAtSecondHour(QXmlStr
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
-			xmlReadingLog+="    Read students name="+cn->teacherName+"\n";
+			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
@@ -42041,6 +47406,7 @@ TimeConstraint* Rules::readTeacherMorningsEarlyMaxBeginningsAtSecondHour(QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(cn->maxBeginningsAtSecondHour>=0)){
 		xmlReader.raiseError(tr("%1 not found").arg("Max_Beginnings_At_Second_Hour"));
 		delete cn;
@@ -42048,10 +47414,20 @@ TimeConstraint* Rules::readTeacherMorningsEarlyMaxBeginningsAtSecondHour(QXmlStr
 		return nullptr;
 	}
 	assert(cn->maxBeginningsAtSecondHour>=0);
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBeginningsAtSecondHour, 0, this->nDaysPerWeek/2);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeacherMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeacherMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxSpanPerDay"));
 	ConstraintTeacherMaxSpanPerRealDay* cn=new ConstraintTeacherMaxSpanPerRealDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -42080,11 +47456,23 @@ TimeConstraint* Rules::readOldMATeacherMaxSpanPerDay(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -42102,10 +47490,20 @@ TimeConstraint* Rules::readOldMATeacherMaxSpanPerDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxSpanPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxSpanPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxSpanPerRealDay"));
 	ConstraintTeacherMaxSpanPerRealDay* cn=new ConstraintTeacherMaxSpanPerRealDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -42134,11 +47532,23 @@ TimeConstraint* Rules::readTeacherMaxSpanPerRealDay(QXmlStreamReader& xmlReader,
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -42156,10 +47566,20 @@ TimeConstraint* Rules::readTeacherMaxSpanPerRealDay(QXmlStreamReader& xmlReader,
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMATeachersMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMATeachersMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxSpanPerDay"));
 	ConstraintTeachersMaxSpanPerRealDay* cn=new ConstraintTeachersMaxSpanPerRealDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -42200,10 +47620,14 @@ TimeConstraint* Rules::readOldMATeachersMaxSpanPerDay(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxSpanPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxSpanPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxSpanPerRealDay"));
 	ConstraintTeachersMaxSpanPerRealDay* cn=new ConstraintTeachersMaxSpanPerRealDay();
 	cn->allowOneDayExceptionPlusOne=false;
@@ -42244,10 +47668,14 @@ TimeConstraint* Rules::readTeachersMaxSpanPerRealDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsSetMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsSetMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSpanPerDay"));
 	ConstraintStudentsSetMaxSpanPerRealDay* cn=new ConstraintStudentsSetMaxSpanPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -42269,6 +47697,12 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxSpanPerDay(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -42286,10 +47720,20 @@ TimeConstraint* Rules::readOldMAStudentsSetMaxSpanPerDay(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxSpanPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxSpanPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSpanPerRealDay"));
 	ConstraintStudentsSetMaxSpanPerRealDay* cn=new ConstraintStudentsSetMaxSpanPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -42311,6 +47755,12 @@ TimeConstraint* Rules::readStudentsSetMaxSpanPerRealDay(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -42328,10 +47778,20 @@ TimeConstraint* Rules::readStudentsSetMaxSpanPerRealDay(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readOldMAStudentsMaxSpanPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readOldMAStudentsMaxSpanPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSpanPerDay"));
 	ConstraintStudentsMaxSpanPerRealDay* cn=new ConstraintStudentsMaxSpanPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -42365,10 +47825,14 @@ TimeConstraint* Rules::readOldMAStudentsMaxSpanPerDay(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxSpanPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxSpanPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSpanPerRealDay"));
 	ConstraintStudentsMaxSpanPerRealDay* cn=new ConstraintStudentsMaxSpanPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -42402,12 +47866,16 @@ TimeConstraint* Rules::readStudentsMaxSpanPerRealDay(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxSpanPerDay, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 /////////////
 
 /////////////
-TimeConstraint* Rules::readTeacherMinRestingHoursBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMinRestingHoursBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinRestingHoursBetweenMorningAndAfternoon"));
 	ConstraintTeacherMinRestingHoursBetweenMorningAndAfternoon* cn=new ConstraintTeacherMinRestingHoursBetweenMorningAndAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -42429,11 +47897,23 @@ TimeConstraint* Rules::readTeacherMinRestingHoursBetweenMorningAndAfternoon(QXml
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -42451,10 +47931,20 @@ TimeConstraint* Rules::readTeacherMinRestingHoursBetweenMorningAndAfternoon(QXml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMinRestingHoursBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMinRestingHoursBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon"));
 	ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon* cn=new ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -42488,10 +47978,14 @@ TimeConstraint* Rules::readTeachersMinRestingHoursBetweenMorningAndAfternoon(QXm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMinRestingHoursBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMinRestingHoursBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinRestingHoursBetweenMorningAndAfternoon"));
 	ConstraintStudentsSetMinRestingHoursBetweenMorningAndAfternoon* cn=new ConstraintStudentsSetMinRestingHoursBetweenMorningAndAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -42513,6 +48007,12 @@ TimeConstraint* Rules::readStudentsSetMinRestingHoursBetweenMorningAndAfternoon(
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -42530,10 +48030,20 @@ TimeConstraint* Rules::readStudentsSetMinRestingHoursBetweenMorningAndAfternoon(
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMinRestingHoursBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMinRestingHoursBetweenMorningAndAfternoon(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon"));
 	ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon* cn=new ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon();
 	while(xmlReader.readNextStartElement()){
@@ -42567,12 +48077,16 @@ TimeConstraint* Rules::readStudentsMinRestingHoursBetweenMorningAndAfternoon(QXm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minRestingHours, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 ///////////////
 
 //2020-07-29
-TimeConstraint* Rules::readTeachersMaxGapsPerWeekForRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxGapsPerWeekForRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxGapsPerWeekForRealDays"));
 	ConstraintTeachersMaxGapsPerWeekForRealDays* cn=new ConstraintTeachersMaxGapsPerWeekForRealDays();
 	while(xmlReader.readNextStartElement()){
@@ -42606,21 +48120,37 @@ TimeConstraint* Rules::readTeachersMaxGapsPerWeekForRealDays(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxGapsPerWeekForRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxGapsPerWeekForRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxGapsPerWeekForRealDays"));
 	ConstraintTeacherMaxGapsPerWeekForRealDays* cn=new ConstraintTeacherMaxGapsPerWeekForRealDays();
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
 		if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -42653,10 +48183,20 @@ TimeConstraint* Rules::readTeacherMaxGapsPerWeekForRealDays(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxGapsPerWeekForRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxGapsPerWeekForRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxGapsPerWeekForRealDays"));
 	ConstraintStudentsMaxGapsPerWeekForRealDays* cn=new ConstraintStudentsMaxGapsPerWeekForRealDays();
 
@@ -42692,10 +48232,14 @@ TimeConstraint* Rules::readStudentsMaxGapsPerWeekForRealDays(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxGapsPerWeekForRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxGapsPerWeekForRealDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxGapsPerWeekForRealDays"));
 	ConstraintStudentsSetMaxGapsPerWeekForRealDays* cn=new ConstraintStudentsSetMaxGapsPerWeekForRealDays();
 
@@ -42724,6 +48268,12 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerWeekForRealDays(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -42736,10 +48286,20 @@ TimeConstraint* Rules::readStudentsSetMaxGapsPerWeekForRealDays(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxGaps, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherNoTwoConsecutiveDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherNoTwoConsecutiveDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherNoTwoConsecutiveDays"));
 	
 	ConstraintTeacherNoTwoConsecutiveDays* cn=new ConstraintTeacherNoTwoConsecutiveDays();
@@ -42762,6 +48322,12 @@ TimeConstraint* Rules::readTeacherNoTwoConsecutiveDays(QXmlStreamReader& xmlRead
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -42774,10 +48340,19 @@ TimeConstraint* Rules::readTeacherNoTwoConsecutiveDays(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersNoTwoConsecutiveDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersNoTwoConsecutiveDays(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersNoTwoConsecutiveDays"));
 	
 	ConstraintTeachersNoTwoConsecutiveDays* cn=new ConstraintTeachersNoTwoConsecutiveDays();
@@ -42807,6 +48382,9 @@ TimeConstraint* Rules::readTeachersNoTwoConsecutiveDays(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
@@ -42835,11 +48413,23 @@ TimeConstraint* Rules::readTeacherMaxThreeConsecutiveDays(QWidget* parent, QXmlS
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -42872,12 +48462,22 @@ TimeConstraint* Rules::readTeacherMaxThreeConsecutiveDays(QWidget* parent, QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!foundAllowAMAMException){
 		xmlReader.raiseError(tr("%1 not found").arg("Allow_Afternoon_Morning_Afternoon_Morning_Exception"));
 		delete cn;
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
@@ -42939,6 +48539,9 @@ TimeConstraint* Rules::readTeachersMaxThreeConsecutiveDays(QWidget* parent, QXml
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
@@ -42968,6 +48571,12 @@ TimeConstraint* Rules::readStudentsSetMaxThreeConsecutiveDays(QWidget* parent, Q
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -43000,12 +48609,22 @@ TimeConstraint* Rules::readStudentsSetMaxThreeConsecutiveDays(QWidget* parent, Q
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!foundAllowAMAMException){
 		xmlReader.raiseError(tr("%1 not found").arg("Allow_Afternoon_Morning_Afternoon_Morning_Exception"));
 		delete cn;
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
@@ -43067,10 +48686,13 @@ TimeConstraint* Rules::readStudentsMaxThreeConsecutiveDays(QWidget* parent, QXml
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetMaxHoursDailyInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetMaxHoursDailyInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursDailyInInterval"));
 	ConstraintStudentsSetMaxHoursDailyInInterval* cn=new ConstraintStudentsSetMaxHoursDailyInInterval();
 	cn->maxHoursDaily=this->nHoursPerDay;
@@ -43096,6 +48718,12 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDailyInInterval(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -43147,10 +48775,20 @@ TimeConstraint* Rules::readStudentsSetMaxHoursDailyInInterval(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsMaxHoursDailyInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsMaxHoursDailyInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursDailyInInterval"));
 	ConstraintStudentsMaxHoursDailyInInterval* cn=new ConstraintStudentsMaxHoursDailyInInterval();
 	cn->maxHoursDaily=this->nHoursPerDay;
@@ -43222,10 +48860,14 @@ TimeConstraint* Rules::readStudentsMaxHoursDailyInInterval(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxHoursDailyInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxHoursDailyInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursDailyInInterval"));
 	ConstraintTeacherMaxHoursDailyInInterval* cn=new ConstraintTeacherMaxHoursDailyInInterval();
 	cn->maxHoursDaily=this->nHoursPerDay;
@@ -43251,11 +48893,23 @@ TimeConstraint* Rules::readTeacherMaxHoursDailyInInterval(QXmlStreamReader& xmlR
 		}
 		else if(xmlReader.name()==QString("Teacher_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -43307,10 +48961,20 @@ TimeConstraint* Rules::readTeacherMaxHoursDailyInInterval(QXmlStreamReader& xmlR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxHoursDailyInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxHoursDailyInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursDailyInInterval"));
 	ConstraintTeachersMaxHoursDailyInInterval* cn=new ConstraintTeachersMaxHoursDailyInInterval();
 	cn->maxHoursDaily=this->nHoursPerDay;
@@ -43382,10 +49046,14 @@ TimeConstraint* Rules::readTeachersMaxHoursDailyInInterval(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursDaily, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintTeacherPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintTeacherPairOfMutuallyExclusiveTimeSlots();
 	cn->day1=-1;
@@ -43411,6 +49079,12 @@ TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveTimeSlots(QXmlStreamRea
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -43519,6 +49193,7 @@ TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveTimeSlots(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->day1<0){
 		xmlReader.raiseError(tr("%1 not found").arg("First_Time_Slot / Day"));
 		delete cn;
@@ -43543,10 +49218,19 @@ TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveTimeSlots(QXmlStreamRea
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintTeachersPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintTeachersPairOfMutuallyExclusiveTimeSlots();
 	cn->day1=-1;
@@ -43699,10 +49383,13 @@ TimeConstraint* Rules::readTeachersPairOfMutuallyExclusiveTimeSlots(QXmlStreamRe
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintStudentsSetPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintStudentsSetPairOfMutuallyExclusiveTimeSlots();
 	cn->day1=-1;
@@ -43728,6 +49415,12 @@ TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveTimeSlots(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -43836,6 +49529,7 @@ TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveTimeSlots(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->day1<0){
 		xmlReader.raiseError(tr("%1 not found").arg("First_Time_Slot / Day"));
 		delete cn;
@@ -43860,10 +49554,19 @@ TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveTimeSlots(QXmlStrea
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintStudentsPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintStudentsPairOfMutuallyExclusiveTimeSlots();
 	cn->day1=-1;
@@ -44016,10 +49719,13 @@ TimeConstraint* Rules::readStudentsPairOfMutuallyExclusiveTimeSlots(QXmlStreamRe
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintTeacherPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintTeacherPairOfMutuallyExclusiveSetsOfTimeSlots();
 
@@ -44047,6 +49753,12 @@ TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStr
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -44230,10 +49942,18 @@ TimeConstraint* Rules::readTeacherPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStr
 
 	assert(i2==tsc2);
 
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintTeachersPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintTeachersPairOfMutuallyExclusiveSetsOfTimeSlots();
 
@@ -44439,10 +50159,12 @@ TimeConstraint* Rules::readTeachersPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlSt
 
 	assert(i2==tsc2);
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots();
 
@@ -44470,6 +50192,12 @@ TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots(QXm
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students name="+cn->students+"\n";
 		}
@@ -44653,10 +50381,18 @@ TimeConstraint* Rules::readStudentsSetPairOfMutuallyExclusiveSetsOfTimeSlots(QXm
 
 	assert(i2==tsc2);
 
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintStudentsPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintStudentsPairOfMutuallyExclusiveSetsOfTimeSlots();
 
@@ -44862,10 +50598,12 @@ TimeConstraint* Rules::readStudentsPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlSt
 
 	assert(i2==tsc2);
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherOccupiesMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherOccupiesMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintTeacherOccupiesMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintTeacherOccupiesMaxSetsOfTimeSlotsFromSelection();
 
@@ -44892,6 +50630,12 @@ TimeConstraint* Rules::readTeacherOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlSt
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -45027,10 +50771,19 @@ TimeConstraint* Rules::readTeacherOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlSt
 		return nullptr;
 	}
 
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersOccupyMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersOccupyMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintTeachersOccupyMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintTeachersOccupyMaxSetsOfTimeSlotsFromSelection();
 
@@ -45187,10 +50940,13 @@ TimeConstraint* Rules::readTeachersOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStr
 		return nullptr;
 	}
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection();
 
@@ -45217,6 +50973,12 @@ TimeConstraint* Rules::readStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection(QX
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->students=text;
 			xmlReadingLog+="    Read students set name="+cn->students+"\n";
 		}
@@ -45352,10 +51114,19 @@ TimeConstraint* Rules::readStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection(QX
 		return nullptr;
 	}
 
+	if(!correctStudentsSet(cn->students)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readStudentsOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readStudentsOccupyMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsOccupyMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintStudentsOccupyMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintStudentsOccupyMaxSetsOfTimeSlotsFromSelection();
 
@@ -45512,10 +51283,13 @@ TimeConstraint* Rules::readStudentsOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStr
 		return nullptr;
 	}
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readActivitiesOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readActivitiesOccupyMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOccupyMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintActivitiesOccupyMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintActivitiesOccupyMaxSetsOfTimeSlotsFromSelection();
 
@@ -45549,6 +51323,12 @@ TimeConstraint* Rules::readActivitiesOccupyMaxSetsOfTimeSlotsFromSelection(QXmlS
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -45693,10 +51473,31 @@ TimeConstraint* Rules::readActivitiesOccupyMaxSetsOfTimeSlotsFromSelection(QXmlS
 		return nullptr;
 	}
 
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeacherMaxHoursPerTerm(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeacherMaxHoursPerTerm(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxHoursPerTerm"));
 	
 	ConstraintTeacherMaxHoursPerTerm* cn=new ConstraintTeacherMaxHoursPerTerm();
@@ -45719,6 +51520,12 @@ TimeConstraint* Rules::readTeacherMaxHoursPerTerm(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -45747,10 +51554,20 @@ TimeConstraint* Rules::readTeacherMaxHoursPerTerm(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursPerTerm, 1, this->nDaysPerTerm*this->nHoursPerDay);
+
 	return cn;
 }
 
-TimeConstraint* Rules::readTeachersMaxHoursPerTerm(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+TimeConstraint* Rules::readTeachersMaxHoursPerTerm(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxHoursPerTerm"));
 	
 	ConstraintTeachersMaxHoursPerTerm* cn=new ConstraintTeachersMaxHoursPerTerm();
@@ -45796,13 +51613,17 @@ TimeConstraint* Rules::readTeachersMaxHoursPerTerm(QXmlStreamReader& xmlReader, 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxHoursPerTerm, 1, this->nDaysPerTerm*this->nHoursPerDay);
+
 	return cn;
 }
 
 ///////////////
 
 ///space constraints reading routines
-SpaceConstraint* Rules::readBasicCompulsorySpace(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBasicCompulsorySpace(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBasicCompulsorySpace"));
 	ConstraintBasicCompulsorySpace* cn=new ConstraintBasicCompulsorySpace();
 	while(xmlReader.readNextStartElement()){
@@ -45865,10 +51686,13 @@ SpaceConstraint* Rules::readBasicCompulsorySpace(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomNotAvailable(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomNotAvailable(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomNotAvailable"));
 
 	QList<int> days;
@@ -45958,11 +51782,19 @@ SpaceConstraint* Rules::readRoomNotAvailable(QXmlStreamReader& xmlReader, FakeSt
 		}
 		else if(xmlReader.name()==QString("Room_Name")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				return nullptr;
+			}
 			room=text;
 			xmlReadingLog+="    Read room name="+room+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				return nullptr;
+			}
 			room=text;
 			xmlReadingLog+="    Read room name="+room+"\n";
 		}
@@ -45990,6 +51822,12 @@ SpaceConstraint* Rules::readRoomNotAvailable(QXmlStreamReader& xmlReader, FakeSt
 	}
 	assert(weightPercentage>=0);
 	assert(d>=0 && h1>=0 && h2>=0);
+
+	if(!correctRoom(room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, weightPercentage, 0.0, 100.0);
 
 	ConstraintRoomNotAvailableTimes* cn = nullptr;
 	
@@ -46032,7 +51870,7 @@ SpaceConstraint* Rules::readRoomNotAvailable(QXmlStreamReader& xmlReader, FakeSt
 		return nullptr;
 }
 
-SpaceConstraint* Rules::readRoomNotAvailableTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomNotAvailableTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomNotAvailableTimes"));
 	ConstraintRoomNotAvailableTimes* cn=new ConstraintRoomNotAvailableTimes();
 	int nNotAvailableSlots=-1;
@@ -46135,6 +51973,12 @@ SpaceConstraint* Rules::readRoomNotAvailableTimes(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -46147,6 +51991,7 @@ SpaceConstraint* Rules::readRoomNotAvailableTimes(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	assert(i==cn->days.count() && i==cn->hours.count());
 	if(!(i==nNotAvailableSlots)){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Not_Available_Times").arg("Not_Available_Time"));
@@ -46155,10 +52000,19 @@ SpaceConstraint* Rules::readRoomNotAvailableTimes(QXmlStreamReader& xmlReader, F
 		return nullptr;
 	}
 	assert(i==nNotAvailableSlots);
+
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherRoomNotAvailableTimes(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherRoomNotAvailableTimes(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherRoomNotAvailableTimes"));
 	ConstraintTeacherRoomNotAvailableTimes* cn=new ConstraintTeacherRoomNotAvailableTimes();
 	int nNotAvailableSlots=-1;
@@ -46261,11 +52115,23 @@ SpaceConstraint* Rules::readTeacherRoomNotAvailableTimes(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -46278,6 +52144,7 @@ SpaceConstraint* Rules::readTeacherRoomNotAvailableTimes(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+	
 	assert(i==cn->days.count() && i==cn->hours.count());
 	if(!(i==nNotAvailableSlots)){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Not_Available_Times").arg("Not_Available_Time"));
@@ -46286,10 +52153,25 @@ SpaceConstraint* Rules::readTeacherRoomNotAvailableTimes(QXmlStreamReader& xmlRe
 		return nullptr;
 	}
 	assert(i==nNotAvailableSlots);
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomMaxTeachersRepetitions(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomMaxTeachersRepetitions(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomMaxTeachersRepetitions"));
 	ConstraintRoomMaxActivitiesPerTeacher* cn=new ConstraintRoomMaxActivitiesPerTeacher();
 	cn->keepSameRoomInABuilding=false;
@@ -46326,6 +52208,12 @@ SpaceConstraint* Rules::readRoomMaxTeachersRepetitions(QXmlStreamReader& xmlRead
 
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -46338,10 +52226,20 @@ SpaceConstraint* Rules::readRoomMaxTeachersRepetitions(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivitiesPerTeacher, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsMaxTeachersRepetitions(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsMaxTeachersRepetitions(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsMaxTeachersRepetitions"));
 	ConstraintRoomsMaxActivitiesPerTeacher* cn=new ConstraintRoomsMaxActivitiesPerTeacher();
 	cn->keepSameRoomInABuilding=false;
@@ -46385,10 +52283,14 @@ SpaceConstraint* Rules::readRoomsMaxTeachersRepetitions(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivitiesPerTeacher, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomMaxActivitiesPerTeacher(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomMaxActivitiesPerTeacher(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomMaxActivitiesPerTeacher"));
 	ConstraintRoomMaxActivitiesPerTeacher* cn=new ConstraintRoomMaxActivitiesPerTeacher();
 	cn->keepSameRoomInABuilding=false;
@@ -46425,6 +52327,12 @@ SpaceConstraint* Rules::readRoomMaxActivitiesPerTeacher(QXmlStreamReader& xmlRea
 
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -46437,10 +52345,20 @@ SpaceConstraint* Rules::readRoomMaxActivitiesPerTeacher(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivitiesPerTeacher, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsMaxActivitiesPerTeacher(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsMaxActivitiesPerTeacher(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsMaxActivitiesPerTeacher"));
 	ConstraintRoomsMaxActivitiesPerTeacher* cn=new ConstraintRoomsMaxActivitiesPerTeacher();
 	cn->keepSameRoomInABuilding=false;
@@ -46484,11 +52402,15 @@ SpaceConstraint* Rules::readRoomsMaxActivitiesPerTeacher(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivitiesPerTeacher, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
 //2026-10-10
-SpaceConstraint* Rules::readTeacherMaxActivitiesInRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxActivitiesInRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxActivitiesInRoom"));
 	ConstraintTeacherMaxActivitiesInRoom* cn=new ConstraintTeacherMaxActivitiesInRoom();
 	cn->keepSameRoomInABuilding=false;
@@ -46525,11 +52447,23 @@ SpaceConstraint* Rules::readTeacherMaxActivitiesInRoom(QXmlStreamReader& xmlRead
 
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -46542,10 +52476,26 @@ SpaceConstraint* Rules::readTeacherMaxActivitiesInRoom(QXmlStreamReader& xmlRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxActivitiesInRoom, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readBuildingMinOneActivityInEachNonBreakTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBuildingMinOneActivityInEachNonBreakTimeSlot(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachNonBreakTimeSlot"));
 	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
 	cn->minActivities=1;
@@ -46569,6 +52519,12 @@ SpaceConstraint* Rules::readBuildingMinOneActivityInEachNonBreakTimeSlot(QXmlStr
 
 		else if(xmlReader.name()==QString("Building")){
 			QString text=xmlReader.readElementText();
+			if(!correctBuilding(text)){
+				xmlReader.raiseError(tr("Building %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->building=text;
 			xmlReadingLog+="    Read building name="+cn->building+"\n";
 		}
@@ -46581,10 +52537,19 @@ SpaceConstraint* Rules::readBuildingMinOneActivityInEachNonBreakTimeSlot(QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctBuilding(cn->building)){
+		xmlReader.raiseError(tr("Building name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readBuildingsMinOneActivityInEachNonBreakTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBuildingsMinOneActivityInEachNonBreakTimeSlot(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachNonBreakTimeSlot"));
 	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
 	cn->minActivities=1;
@@ -46615,10 +52580,13 @@ SpaceConstraint* Rules::readBuildingsMinOneActivityInEachNonBreakTimeSlot(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBuildingMinOneActivityInEachAvailableTimeSlot(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachAvailableTimeSlot"));
 	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
 	cn->minActivities=1;
@@ -46642,6 +52610,12 @@ SpaceConstraint* Rules::readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlSt
 
 		else if(xmlReader.name()==QString("Building")){
 			QString text=xmlReader.readElementText();
+			if(!correctBuilding(text)){
+				xmlReader.raiseError(tr("Building %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->building=text;
 			xmlReadingLog+="    Read building name="+cn->building+"\n";
 		}
@@ -46654,10 +52628,19 @@ SpaceConstraint* Rules::readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctBuilding(cn->building)){
+		xmlReader.raiseError(tr("Building name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readBuildingsMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot"));
 	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
 	cn->minActivities=1;
@@ -46688,10 +52671,13 @@ SpaceConstraint* Rules::readBuildingsMinOneActivityInEachAvailableTimeSlot(QXmlS
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readBuildingMinActivitiesInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBuildingMinActivitiesInEachAvailableTimeSlot(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingMinActivitiesInEachAvailableTimeSlot"));
 	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
 	while(xmlReader.readNextStartElement()){
@@ -46714,6 +52700,12 @@ SpaceConstraint* Rules::readBuildingMinActivitiesInEachAvailableTimeSlot(QXmlStr
 
 		else if(xmlReader.name()==QString("Building")){
 			QString text=xmlReader.readElementText();
+			if(!correctBuilding(text)){
+				xmlReader.raiseError(tr("Building %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->building=text;
 			xmlReadingLog+="    Read building name="+cn->building+"\n";
 		}
@@ -46739,10 +52731,20 @@ SpaceConstraint* Rules::readBuildingMinActivitiesInEachAvailableTimeSlot(QXmlStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctBuilding(cn->building)){
+		xmlReader.raiseError(tr("Building name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minActivities, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readBuildingsMinActivitiesInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot"));
 	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
 	while(xmlReader.readNextStartElement()){
@@ -46785,6 +52787,10 @@ SpaceConstraint* Rules::readBuildingsMinActivitiesInEachAvailableTimeSlot(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minActivities, 1, MAX_ACTIVITIES);
+
 	return cn;
 }
 
@@ -46868,21 +52874,45 @@ bool& reportUnspecifiedPermanentlyLockedSpace){
 		}*/
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Real_Rooms")){
 			QString text=xmlReader.readElementText();
 			specifiedNumberOfRealRooms=text.toInt();
+			if(specifiedNumberOfRealRooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Real_Rooms'").arg("Number_of_Real_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			xmlReadingLog+="    Read number of real rooms="+CustomFETString::number(specifiedNumberOfRealRooms)+"\n";
 		}
 		else if(xmlReader.name()==QString("Real_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRealRoom(text)){
+				xmlReader.raiseError(tr("Real room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->preferredRealRoomsNames.append(text);
 			xmlReadingLog+="    Read real room="+text+"\n";
 		}
@@ -46909,7 +52939,7 @@ bool& reportUnspecifiedPermanentlyLockedSpace){
 			}
 		}
 	}*/
-	
+
 	if(cn->preferredRealRoomsNames.count()!=specifiedNumberOfRealRooms){
 		xmlReader.raiseError(tr("The specified number of real rooms is not equal to the read number of real rooms in constraint."));
 		delete cn;
@@ -46938,10 +52968,24 @@ bool& reportUnspecifiedPermanentlyLockedSpace){
 			reportUnspecifiedPermanentlyLockedSpace=false;
 	}
 
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readActivityPreferredRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readActivityPreferredRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityPreferredRooms"));
 	int _n_preferred_rooms=0;
 	ConstraintActivityPreferredRooms* cn=new ConstraintActivityPreferredRooms();
@@ -46997,17 +53041,35 @@ SpaceConstraint* Rules::readActivityPreferredRooms(QXmlStreamReader& xmlReader, 
 		}*/
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityId=text.toInt();
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activityId)+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
 			_n_preferred_rooms=text.toInt();
+			if(_n_preferred_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47027,10 +53089,25 @@ SpaceConstraint* Rules::readActivityPreferredRooms(QXmlStreamReader& xmlReader, 
 		return nullptr;
 	}
 	assert(_n_preferred_rooms==cn->roomsNames.count());
+	if(_n_preferred_rooms<=0){
+		xmlReader.raiseError(tr("The number of preferred rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctActivityIdInt(cn->activityId)){
+		xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(cn->activityId));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readSubjectPreferredRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readSubjectPreferredRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubjectPreferredRoom"));
 	ConstraintSubjectPreferredRoom* cn=new ConstraintSubjectPreferredRoom();
 	while(xmlReader.readNextStartElement()){
@@ -47071,11 +53148,23 @@ SpaceConstraint* Rules::readSubjectPreferredRoom(QXmlStreamReader& xmlReader, Fa
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+cn->roomName+"\n";
 		}
@@ -47088,10 +53177,25 @@ SpaceConstraint* Rules::readSubjectPreferredRoom(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctSubject(cn->subjectName)){
+		xmlReader.raiseError(tr("Subject name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readSubjectPreferredRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readSubjectPreferredRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubjectPreferredRooms"));
 	int _n_preferred_rooms=0;
 	ConstraintSubjectPreferredRooms* cn=new ConstraintSubjectPreferredRooms();
@@ -47133,17 +53237,35 @@ SpaceConstraint* Rules::readSubjectPreferredRooms(QXmlStreamReader& xmlReader, F
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
 			_n_preferred_rooms=text.toInt();
+			if(_n_preferred_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47156,6 +53278,7 @@ SpaceConstraint* Rules::readSubjectPreferredRooms(QXmlStreamReader& xmlReader, F
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(_n_preferred_rooms==cn->roomsNames.count())){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Preferred_Rooms").arg("Preferred_Room"));
 		delete cn;
@@ -47163,10 +53286,25 @@ SpaceConstraint* Rules::readSubjectPreferredRooms(QXmlStreamReader& xmlReader, F
 		return nullptr;
 	}
 	assert(_n_preferred_rooms==cn->roomsNames.count());
+	if(_n_preferred_rooms<=0){
+		xmlReader.raiseError(tr("The number of preferred rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctSubject(cn->subjectName)){
+		xmlReader.raiseError(tr("Subject name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readSubjectSubjectTagPreferredRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readSubjectSubjectTagPreferredRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubjectSubjectTagPreferredRoom"));
 	ConstraintSubjectActivityTagPreferredRoom* cn=new ConstraintSubjectActivityTagPreferredRoom();
 	while(xmlReader.readNextStartElement()){
@@ -47207,16 +53345,34 @@ SpaceConstraint* Rules::readSubjectSubjectTagPreferredRoom(QXmlStreamReader& xml
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+cn->roomName+"\n";
 		}
@@ -47229,10 +53385,31 @@ SpaceConstraint* Rules::readSubjectSubjectTagPreferredRoom(QXmlStreamReader& xml
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctSubject(cn->subjectName)){
+		xmlReader.raiseError(tr("Subject name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readSubjectSubjectTagPreferredRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readSubjectSubjectTagPreferredRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubjectSubjectTagPreferredRooms"));
 	int _n_preferred_rooms=0;
 	ConstraintSubjectActivityTagPreferredRooms* cn=new ConstraintSubjectActivityTagPreferredRooms();
@@ -47274,22 +53451,46 @@ SpaceConstraint* Rules::readSubjectSubjectTagPreferredRooms(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Subject_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
 			_n_preferred_rooms=text.toInt();
+			if(_n_preferred_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47302,6 +53503,7 @@ SpaceConstraint* Rules::readSubjectSubjectTagPreferredRooms(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(_n_preferred_rooms==cn->roomsNames.count())){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Preferred_Rooms").arg("Preferred_Room"));
 		delete cn;
@@ -47309,10 +53511,31 @@ SpaceConstraint* Rules::readSubjectSubjectTagPreferredRooms(QXmlStreamReader& xm
 		return nullptr;
 	}
 	assert(_n_preferred_rooms==cn->roomsNames.count());
+	if(_n_preferred_rooms<=0){
+		xmlReader.raiseError(tr("The number of preferred rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctSubject(cn->subjectName)){
+		xmlReader.raiseError(tr("Subject name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readSubjectActivityTagPreferredRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readSubjectActivityTagPreferredRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubjectActivityTagPreferredRoom"));
 	ConstraintSubjectActivityTagPreferredRoom* cn=new ConstraintSubjectActivityTagPreferredRoom();
 	while(xmlReader.readNextStartElement()){
@@ -47353,16 +53576,34 @@ SpaceConstraint* Rules::readSubjectActivityTagPreferredRoom(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+cn->roomName+"\n";
 		}
@@ -47375,10 +53616,31 @@ SpaceConstraint* Rules::readSubjectActivityTagPreferredRoom(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctSubject(cn->subjectName)){
+		xmlReader.raiseError(tr("Subject name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readSubjectActivityTagPreferredRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readSubjectActivityTagPreferredRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintSubjectActivityTagPreferredRooms"));
 	int _n_preferred_rooms=0;
 	ConstraintSubjectActivityTagPreferredRooms* cn=new ConstraintSubjectActivityTagPreferredRooms();
@@ -47420,22 +53682,46 @@ SpaceConstraint* Rules::readSubjectActivityTagPreferredRooms(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Subject")){
 			QString text=xmlReader.readElementText();
+			if(!correctSubject(text)){
+				xmlReader.raiseError(tr("Subject %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->subjectName=text;
 			xmlReadingLog+="    Read subject="+cn->subjectName+"\n";
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
 			_n_preferred_rooms=text.toInt();
+			if(_n_preferred_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47448,6 +53734,8 @@ SpaceConstraint* Rules::readSubjectActivityTagPreferredRooms(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+
 	if(!(_n_preferred_rooms==cn->roomsNames.count())){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Preferred_Rooms").arg("Preferred_Room"));
 		delete cn;
@@ -47455,10 +53743,31 @@ SpaceConstraint* Rules::readSubjectActivityTagPreferredRooms(QXmlStreamReader& x
 		return nullptr;
 	}
 	assert(_n_preferred_rooms==cn->roomsNames.count());
+	if(_n_preferred_rooms<=0){
+		xmlReader.raiseError(tr("The number of preferred rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctSubject(cn->subjectName)){
+		xmlReader.raiseError(tr("Subject name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readActivityTagPreferredRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readActivityTagPreferredRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	//added 6 apr 2009
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityTagPreferredRoom"));
 	ConstraintActivityTagPreferredRoom* cn=new ConstraintActivityTagPreferredRoom();
@@ -47481,11 +53790,23 @@ SpaceConstraint* Rules::readActivityTagPreferredRoom(QXmlStreamReader& xmlReader
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+cn->roomName+"\n";
 		}
@@ -47498,10 +53819,25 @@ SpaceConstraint* Rules::readActivityTagPreferredRoom(QXmlStreamReader& xmlReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readActivityTagPreferredRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readActivityTagPreferredRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivityTagPreferredRooms"));
 	int _n_preferred_rooms=0;
 	ConstraintActivityTagPreferredRooms* cn=new ConstraintActivityTagPreferredRooms();
@@ -47524,17 +53860,35 @@ SpaceConstraint* Rules::readActivityTagPreferredRooms(QXmlStreamReader& xmlReade
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activityTagName=text;
 			xmlReadingLog+="    Read activity tag="+cn->activityTagName+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
 			_n_preferred_rooms=text.toInt();
+			if(_n_preferred_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47547,6 +53901,7 @@ SpaceConstraint* Rules::readActivityTagPreferredRooms(QXmlStreamReader& xmlReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(!(_n_preferred_rooms==cn->roomsNames.count())){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Preferred_Rooms").arg("Preferred_Room"));
 		delete cn;
@@ -47554,10 +53909,25 @@ SpaceConstraint* Rules::readActivityTagPreferredRooms(QXmlStreamReader& xmlReade
 		return nullptr;
 	}
 	assert(_n_preferred_rooms==cn->roomsNames.count());
+	if(_n_preferred_rooms<=0){
+		xmlReader.raiseError(tr("The number of preferred rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctActivityTag(cn->activityTagName)){
+		xmlReader.raiseError(tr("Activity tag name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetHomeRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetHomeRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetHomeRoom"));
 	ConstraintStudentsSetHomeRoom* cn=new ConstraintStudentsSetHomeRoom();
 	while(xmlReader.readNextStartElement()){
@@ -47579,11 +53949,23 @@ SpaceConstraint* Rules::readStudentsSetHomeRoom(QXmlStreamReader& xmlReader, Fak
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+cn->roomName+"\n";
 		}
@@ -47596,12 +53978,27 @@ SpaceConstraint* Rules::readStudentsSetHomeRoom(QXmlStreamReader& xmlReader, Fak
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetHomeRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetHomeRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetHomeRooms"));
-	int _n_preferred_rooms=0;
+	int _n_home_rooms=0;
 	ConstraintStudentsSetHomeRooms* cn=new ConstraintStudentsSetHomeRooms();
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
@@ -47622,17 +54019,58 @@ SpaceConstraint* Rules::readStudentsSetHomeRooms(QXmlStreamReader& xmlReader, Fa
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students="+cn->studentsName+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
-			_n_preferred_rooms=text.toInt();
-			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
+			_n_home_rooms=text.toInt();
+			if(_n_home_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			xmlReadingLog+="    Read number of home rooms: "+CustomFETString::number(_n_home_rooms)+"\n";
+			//assert(_n_preferred_rooms>=2);
+		}
+		else if(xmlReader.name()==QString("Number_of_Home_Rooms")){
+			QString text=xmlReader.readElementText();
+			_n_home_rooms=text.toInt();
+			if(_n_home_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Home_Rooms'").arg("Number_of_Home_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			xmlReadingLog+="    Read number of home rooms: "+CustomFETString::number(_n_home_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			cn->roomsNames.append(text);
+			xmlReadingLog+="    Read room="+text+"\n";
+		}
+		else if(xmlReader.name()==QString("Home_Room")){
+			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47645,17 +54083,33 @@ SpaceConstraint* Rules::readStudentsSetHomeRooms(QXmlStreamReader& xmlReader, Fa
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
-	if(!(_n_preferred_rooms==cn->roomsNames.count())){
-		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Preferred_Rooms").arg("Preferred_Room"));
+
+	if(!(_n_home_rooms==cn->roomsNames.count())){
+		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Home_Rooms").arg("Home_Room"));
 		delete cn;
 		cn=nullptr;
 		return nullptr;
 	}
-	assert(_n_preferred_rooms==cn->roomsNames.count());
+	assert(_n_home_rooms==cn->roomsNames.count());
+	if(_n_home_rooms<=0){
+		xmlReader.raiseError(tr("The number of home rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherHomeRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherHomeRoom(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherHomeRoom"));
 	ConstraintTeacherHomeRoom* cn=new ConstraintTeacherHomeRoom();
 	while(xmlReader.readNextStartElement()){
@@ -47677,11 +54131,23 @@ SpaceConstraint* Rules::readTeacherHomeRoom(QXmlStreamReader& xmlReader, FakeStr
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomName=text;
 			xmlReadingLog+="    Read room="+cn->roomName+"\n";
 		}
@@ -47694,12 +54160,27 @@ SpaceConstraint* Rules::readTeacherHomeRoom(QXmlStreamReader& xmlReader, FakeStr
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!correctRoom(cn->roomName)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherHomeRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherHomeRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherHomeRooms"));
-	int _n_preferred_rooms=0;
+	int _n_home_rooms=0;
 	ConstraintTeacherHomeRooms* cn=new ConstraintTeacherHomeRooms();
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
@@ -47720,17 +54201,58 @@ SpaceConstraint* Rules::readTeacherHomeRooms(QXmlStreamReader& xmlReader, FakeSt
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher="+cn->teacherName+"\n";
 		}
 		else if(xmlReader.name()==QString("Number_of_Preferred_Rooms")){
 			QString text=xmlReader.readElementText();
-			_n_preferred_rooms=text.toInt();
-			xmlReadingLog+="    Read number of preferred rooms: "+CustomFETString::number(_n_preferred_rooms)+"\n";
+			_n_home_rooms=text.toInt();
+			if(_n_home_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Preferred_Rooms'").arg("Number_of_Preferred_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			xmlReadingLog+="    Read number of home rooms: "+CustomFETString::number(_n_home_rooms)+"\n";
+			//assert(_n_preferred_rooms>=2);
+		}
+		else if(xmlReader.name()==QString("Number_of_Home_Rooms")){
+			QString text=xmlReader.readElementText();
+			_n_home_rooms=text.toInt();
+			if(_n_home_rooms<=0){
+				xmlReader.raiseError(tr("%1 is incorrect (should be greater than or equal to 1)", "%1 might be 'Number_of_Home_Rooms'").arg("Number_of_Home_Rooms"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			xmlReadingLog+="    Read number of home rooms: "+CustomFETString::number(_n_home_rooms)+"\n";
 			//assert(_n_preferred_rooms>=2);
 		}
 		else if(xmlReader.name()==QString("Preferred_Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			cn->roomsNames.append(text);
+			xmlReadingLog+="    Read room="+text+"\n";
+		}
+		else if(xmlReader.name()==QString("Home_Room")){
+			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->roomsNames.append(text);
 			xmlReadingLog+="    Read room="+text+"\n";
 		}
@@ -47743,17 +54265,33 @@ SpaceConstraint* Rules::readTeacherHomeRooms(QXmlStreamReader& xmlReader, FakeSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
-	if(!(_n_preferred_rooms==cn->roomsNames.count())){
-		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Preferred_Rooms").arg("Preferred_Room"));
+
+	if(!(_n_home_rooms==cn->roomsNames.count())){
+		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Home_Rooms").arg("Home_Room"));
 		delete cn;
 		cn=nullptr;
 		return nullptr;
 	}
-	assert(_n_preferred_rooms==cn->roomsNames.count());
+	assert(_n_home_rooms==cn->roomsNames.count());
+	if(_n_home_rooms<=0){
+		xmlReader.raiseError(tr("The number of home rooms should be greater than or equal to 1"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerDay"));
 	ConstraintTeacherMaxBuildingChangesPerDay* cn=new ConstraintTeacherMaxBuildingChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -47775,6 +54313,12 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDay(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -47792,10 +54336,20 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDay(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerDay"));
 	ConstraintTeachersMaxBuildingChangesPerDay* cn=new ConstraintTeachersMaxBuildingChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -47829,10 +54383,14 @@ SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerDay(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerWeek"));
 	ConstraintTeacherMaxBuildingChangesPerWeek* cn=new ConstraintTeacherMaxBuildingChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -47854,6 +54412,12 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerWeek(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -47871,10 +54435,20 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerWeek(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerWeek"));
 	ConstraintTeachersMaxBuildingChangesPerWeek* cn=new ConstraintTeachersMaxBuildingChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -47908,10 +54482,14 @@ SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerWeek(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMinGapsBetweenBuildingChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMinGapsBetweenBuildingChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenBuildingChanges"));
 	ConstraintTeacherMinGapsBetweenBuildingChanges* cn=new ConstraintTeacherMinGapsBetweenBuildingChanges();
 	while(xmlReader.readNextStartElement()){
@@ -47933,6 +54511,12 @@ SpaceConstraint* Rules::readTeacherMinGapsBetweenBuildingChanges(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -47950,10 +54534,20 @@ SpaceConstraint* Rules::readTeacherMinGapsBetweenBuildingChanges(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenBuildingChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMinGapsBetweenBuildingChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMinGapsBetweenBuildingChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenBuildingChanges"));
 	ConstraintTeachersMinGapsBetweenBuildingChanges* cn=new ConstraintTeachersMinGapsBetweenBuildingChanges();
 	while(xmlReader.readNextStartElement()){
@@ -47987,10 +54581,14 @@ SpaceConstraint* Rules::readTeachersMinGapsBetweenBuildingChanges(QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenBuildingChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerDay"));
 	ConstraintStudentsSetMaxBuildingChangesPerDay* cn=new ConstraintStudentsSetMaxBuildingChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -48012,6 +54610,12 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDay(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -48029,10 +54633,20 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDay(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerDay"));
 	ConstraintStudentsMaxBuildingChangesPerDay* cn=new ConstraintStudentsMaxBuildingChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -48066,10 +54680,14 @@ SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerDay(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerWeek"));
 	ConstraintStudentsSetMaxBuildingChangesPerWeek* cn=new ConstraintStudentsSetMaxBuildingChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -48091,6 +54709,12 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerWeek(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -48108,10 +54732,20 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerWeek(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerWeek"));
 	ConstraintStudentsMaxBuildingChangesPerWeek* cn=new ConstraintStudentsMaxBuildingChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -48145,10 +54779,14 @@ SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerWeek(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMinGapsBetweenBuildingChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMinGapsBetweenBuildingChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenBuildingChanges"));
 	ConstraintStudentsSetMinGapsBetweenBuildingChanges* cn=new ConstraintStudentsSetMinGapsBetweenBuildingChanges();
 	while(xmlReader.readNextStartElement()){
@@ -48170,6 +54808,12 @@ SpaceConstraint* Rules::readStudentsSetMinGapsBetweenBuildingChanges(QXmlStreamR
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -48187,10 +54831,20 @@ SpaceConstraint* Rules::readStudentsSetMinGapsBetweenBuildingChanges(QXmlStreamR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenBuildingChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMinGapsBetweenBuildingChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMinGapsBetweenBuildingChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenBuildingChanges"));
 	ConstraintStudentsMinGapsBetweenBuildingChanges* cn=new ConstraintStudentsMinGapsBetweenBuildingChanges();
 	while(xmlReader.readNextStartElement()){
@@ -48224,11 +54878,15 @@ SpaceConstraint* Rules::readStudentsMinGapsBetweenBuildingChanges(QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenBuildingChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
 //2019-11-14
-SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerDay"));
 	ConstraintTeacherMaxRoomChangesPerDay* cn=new ConstraintTeacherMaxRoomChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -48250,6 +54908,12 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDay(QXmlStreamReader& xmlRea
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -48267,10 +54931,20 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDay(QXmlStreamReader& xmlRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerDay"));
 	ConstraintTeachersMaxRoomChangesPerDay* cn=new ConstraintTeachersMaxRoomChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -48304,10 +54978,14 @@ SpaceConstraint* Rules::readTeachersMaxRoomChangesPerDay(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxRoomChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxRoomChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerWeek"));
 	ConstraintTeacherMaxRoomChangesPerWeek* cn=new ConstraintTeacherMaxRoomChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -48329,6 +55007,12 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerWeek(QXmlStreamReader& xmlRe
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -48346,10 +55030,20 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerWeek(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxRoomChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxRoomChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerWeek"));
 	ConstraintTeachersMaxRoomChangesPerWeek* cn=new ConstraintTeachersMaxRoomChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -48383,10 +55077,14 @@ SpaceConstraint* Rules::readTeachersMaxRoomChangesPerWeek(QXmlStreamReader& xmlR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMinGapsBetweenRoomChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMinGapsBetweenRoomChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMinGapsBetweenRoomChanges"));
 	ConstraintTeacherMinGapsBetweenRoomChanges* cn=new ConstraintTeacherMinGapsBetweenRoomChanges();
 	while(xmlReader.readNextStartElement()){
@@ -48408,6 +55106,12 @@ SpaceConstraint* Rules::readTeacherMinGapsBetweenRoomChanges(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -48425,10 +55129,20 @@ SpaceConstraint* Rules::readTeacherMinGapsBetweenRoomChanges(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenRoomChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMinGapsBetweenRoomChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMinGapsBetweenRoomChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMinGapsBetweenRoomChanges"));
 	ConstraintTeachersMinGapsBetweenRoomChanges* cn=new ConstraintTeachersMinGapsBetweenRoomChanges();
 	while(xmlReader.readNextStartElement()){
@@ -48462,10 +55176,14 @@ SpaceConstraint* Rules::readTeachersMinGapsBetweenRoomChanges(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenRoomChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerDay"));
 	ConstraintStudentsSetMaxRoomChangesPerDay* cn=new ConstraintStudentsSetMaxRoomChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -48487,6 +55205,12 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDay(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -48504,10 +55228,20 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDay(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerDay"));
 	ConstraintStudentsMaxRoomChangesPerDay* cn=new ConstraintStudentsMaxRoomChangesPerDay();
 	while(xmlReader.readNextStartElement()){
@@ -48541,10 +55275,14 @@ SpaceConstraint* Rules::readStudentsMaxRoomChangesPerDay(QXmlStreamReader& xmlRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerWeek"));
 	ConstraintStudentsSetMaxRoomChangesPerWeek* cn=new ConstraintStudentsSetMaxRoomChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -48566,6 +55304,12 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerWeek(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -48583,10 +55327,20 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerWeek(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxRoomChangesPerWeek(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxRoomChangesPerWeek(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerWeek"));
 	ConstraintStudentsMaxRoomChangesPerWeek* cn=new ConstraintStudentsMaxRoomChangesPerWeek();
 	while(xmlReader.readNextStartElement()){
@@ -48620,10 +55374,14 @@ SpaceConstraint* Rules::readStudentsMaxRoomChangesPerWeek(QXmlStreamReader& xmlR
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerWeek, 0, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMinGapsBetweenRoomChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMinGapsBetweenRoomChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMinGapsBetweenRoomChanges"));
 	ConstraintStudentsSetMinGapsBetweenRoomChanges* cn=new ConstraintStudentsSetMinGapsBetweenRoomChanges();
 	while(xmlReader.readNextStartElement()){
@@ -48645,6 +55403,12 @@ SpaceConstraint* Rules::readStudentsSetMinGapsBetweenRoomChanges(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -48662,10 +55426,20 @@ SpaceConstraint* Rules::readStudentsSetMinGapsBetweenRoomChanges(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenRoomChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMinGapsBetweenRoomChanges(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMinGapsBetweenRoomChanges(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMinGapsBetweenRoomChanges"));
 	ConstraintStudentsMinGapsBetweenRoomChanges* cn=new ConstraintStudentsMinGapsBetweenRoomChanges();
 	while(xmlReader.readNextStartElement()){
@@ -48699,11 +55473,15 @@ SpaceConstraint* Rules::readStudentsMinGapsBetweenRoomChanges(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->minGapsBetweenRoomChanges, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
 //2012-04-29
-SpaceConstraint* Rules::readActivitiesOccupyMaxDifferentRooms(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readActivitiesOccupyMaxDifferentRooms(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesOccupyMaxDifferentRooms"));
 	ConstraintActivitiesOccupyMaxDifferentRooms* cn=new ConstraintActivitiesOccupyMaxDifferentRooms();
 	
@@ -48734,6 +55512,12 @@ SpaceConstraint* Rules::readActivitiesOccupyMaxDifferentRooms(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -48760,13 +55544,34 @@ SpaceConstraint* Rules::readActivitiesOccupyMaxDifferentRooms(QXmlStreamReader& 
 	}
 	assert(ac==cn->activitiesIds.count());
 	
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxDifferentRooms, 1, MAX_ROOMS);
+
 	return cn;
 }
 
 ////////////////
 
 //2013-09-14
-SpaceConstraint* Rules::readActivitiesSameRoomIfConsecutive(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readActivitiesSameRoomIfConsecutive(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintActivitiesSameRoomIfConsecutive"));
 	ConstraintActivitiesSameRoomIfConsecutive* cn=new ConstraintActivitiesSameRoomIfConsecutive();
 	
@@ -48797,6 +55602,12 @@ SpaceConstraint* Rules::readActivitiesSameRoomIfConsecutive(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Activity_Id")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityId(text)){
+				xmlReader.raiseError(tr("Activity with id %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->activitiesIds.append(text.toInt());
 			xmlReadingLog+="    Read activity id="+CustomFETString::number(cn->activitiesIds[cn->activitiesIds.count()-1])+"\n";
 		}
@@ -48818,11 +55629,31 @@ SpaceConstraint* Rules::readActivitiesSameRoomIfConsecutive(QXmlStreamReader& xm
 	}
 	assert(ac==cn->activitiesIds.count());
 	
+	if(cn->activitiesIds.isEmpty()){
+		xmlReader.raiseError(tr("Empty list of activity id-s in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(cn->activitiesIds.count()==1){
+		xmlReader.raiseError(tr("Only one activity id in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	if(!uniqueActivityIds(cn->activitiesIds)){
+		xmlReader.raiseError(tr("Incorrect list of activity id-s in the constraint - it contains duplicates"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
 //mornings-afternoons
-SpaceConstraint* Rules::readOldMATeacherMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readOldMATeacherMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerDay"));
 	ConstraintTeacherMaxRoomChangesPerRealDay* cn=new ConstraintTeacherMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -48844,6 +55675,12 @@ SpaceConstraint* Rules::readOldMATeacherMaxRoomChangesPerDay(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -48861,10 +55698,20 @@ SpaceConstraint* Rules::readOldMATeacherMaxRoomChangesPerDay(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerRealDay"));
 	ConstraintTeacherMaxRoomChangesPerRealDay* cn=new ConstraintTeacherMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -48886,6 +55733,12 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDay(QXmlStreamReader& xm
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -48903,10 +55756,20 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDay(QXmlStreamReader& xm
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerRealDay"));
 	ConstraintTeacherMaxBuildingChangesPerRealDay* cn=new ConstraintTeacherMaxBuildingChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -48928,6 +55791,12 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDay(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -48945,10 +55814,20 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDay(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readOldMATeachersMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readOldMATeachersMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerDay"));
 	ConstraintTeachersMaxRoomChangesPerRealDay* cn=new ConstraintTeachersMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -48982,10 +55861,14 @@ SpaceConstraint* Rules::readOldMATeachersMaxRoomChangesPerDay(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxRoomChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxRoomChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerRealDay"));
 	ConstraintTeachersMaxRoomChangesPerRealDay* cn=new ConstraintTeachersMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49019,10 +55902,14 @@ SpaceConstraint* Rules::readTeachersMaxRoomChangesPerRealDay(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerRealDay"));
 	ConstraintTeachersMaxBuildingChangesPerRealDay* cn=new ConstraintTeachersMaxBuildingChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49056,10 +55943,14 @@ SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerRealDay(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readOldMAStudentsSetMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readOldMAStudentsSetMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerDay"));
 	ConstraintStudentsSetMaxRoomChangesPerRealDay* cn=new ConstraintStudentsSetMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49081,6 +55972,12 @@ SpaceConstraint* Rules::readOldMAStudentsSetMaxRoomChangesPerDay(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -49098,10 +55995,20 @@ SpaceConstraint* Rules::readOldMAStudentsSetMaxRoomChangesPerDay(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerRealDay"));
 	ConstraintStudentsSetMaxRoomChangesPerRealDay* cn=new ConstraintStudentsSetMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49123,6 +56030,12 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDay(QXmlStreamReader
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -49140,10 +56053,20 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDay(QXmlStreamReader
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerRealDay"));
 	ConstraintStudentsSetMaxBuildingChangesPerRealDay* cn=new ConstraintStudentsSetMaxBuildingChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49165,6 +56088,12 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDay(QXmlStreamRe
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -49182,10 +56111,20 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDay(QXmlStreamRe
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readOldMAStudentsMaxRoomChangesPerDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readOldMAStudentsMaxRoomChangesPerDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerDay"));
 	ConstraintStudentsMaxRoomChangesPerRealDay* cn=new ConstraintStudentsMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49219,10 +56158,14 @@ SpaceConstraint* Rules::readOldMAStudentsMaxRoomChangesPerDay(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxRoomChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxRoomChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerRealDay"));
 	ConstraintStudentsMaxRoomChangesPerRealDay* cn=new ConstraintStudentsMaxRoomChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49256,10 +56199,14 @@ SpaceConstraint* Rules::readStudentsMaxRoomChangesPerRealDay(QXmlStreamReader& x
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerRealDay(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerRealDay(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerRealDay"));
 	ConstraintStudentsMaxBuildingChangesPerRealDay* cn=new ConstraintStudentsMaxBuildingChangesPerRealDay();
 	while(xmlReader.readNextStartElement()){
@@ -49293,10 +56240,14 @@ SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerRealDay(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerDayInInterval"));
 	ConstraintStudentsSetMaxBuildingChangesPerDayInInterval* cn=new ConstraintStudentsSetMaxBuildingChangesPerDayInInterval();
 	cn->maxBuildingChangesPerDay=this->nHoursPerDay;
@@ -49322,6 +56273,12 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDayInInterval(QXmlSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -49373,10 +56330,20 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerDayInInterval(QXmlSt
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerDayInInterval"));
 	ConstraintStudentsMaxBuildingChangesPerDayInInterval* cn=new ConstraintStudentsMaxBuildingChangesPerDayInInterval();
 	cn->maxBuildingChangesPerDay=this->nHoursPerDay;
@@ -49448,10 +56415,14 @@ SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerDayInInterval(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerDayInInterval"));
 	ConstraintTeacherMaxBuildingChangesPerDayInInterval* cn=new ConstraintTeacherMaxBuildingChangesPerDayInInterval();
 	cn->maxBuildingChangesPerDay=this->nHoursPerDay;
@@ -49477,6 +56448,12 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDayInInterval(QXmlStream
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -49528,10 +56505,20 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerDayInInterval(QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerDayInInterval"));
 	ConstraintTeachersMaxBuildingChangesPerDayInInterval* cn=new ConstraintTeachersMaxBuildingChangesPerDayInInterval();
 	cn->maxBuildingChangesPerDay=this->nHoursPerDay;
@@ -49603,10 +56590,14 @@ SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerDayInInterval(QXmlStrea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxBuildingChangesPerRealDayInInterval"));
 	ConstraintStudentsSetMaxBuildingChangesPerRealDayInInterval* cn=new ConstraintStudentsSetMaxBuildingChangesPerRealDayInInterval();
 	cn->maxBuildingChangesPerDay=2*this->nHoursPerDay;
@@ -49635,6 +56626,12 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDayInInterval(QX
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -49736,10 +56733,20 @@ SpaceConstraint* Rules::readStudentsSetMaxBuildingChangesPerRealDayInInterval(QX
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxBuildingChangesPerRealDayInInterval"));
 	ConstraintStudentsMaxBuildingChangesPerRealDayInInterval* cn=new ConstraintStudentsMaxBuildingChangesPerRealDayInInterval();
 	cn->maxBuildingChangesPerDay=2*this->nHoursPerDay;
@@ -49864,10 +56871,14 @@ SpaceConstraint* Rules::readStudentsMaxBuildingChangesPerRealDayInInterval(QXmlS
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxBuildingChangesPerRealDayInInterval"));
 	ConstraintTeacherMaxBuildingChangesPerRealDayInInterval* cn=new ConstraintTeacherMaxBuildingChangesPerRealDayInInterval();
 	cn->maxBuildingChangesPerDay=2*this->nHoursPerDay;
@@ -49896,6 +56907,12 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDayInInterval(QXmlSt
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -49997,10 +57014,20 @@ SpaceConstraint* Rules::readTeacherMaxBuildingChangesPerRealDayInInterval(QXmlSt
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxBuildingChangesPerRealDayInInterval"));
 	ConstraintTeachersMaxBuildingChangesPerRealDayInInterval* cn=new ConstraintTeachersMaxBuildingChangesPerRealDayInInterval();
 	cn->maxBuildingChangesPerDay=2*this->nHoursPerDay;
@@ -50125,10 +57152,14 @@ SpaceConstraint* Rules::readTeachersMaxBuildingChangesPerRealDayInInterval(QXmlS
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxBuildingChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerDayInInterval"));
 	ConstraintStudentsSetMaxRoomChangesPerDayInInterval* cn=new ConstraintStudentsSetMaxRoomChangesPerDayInInterval();
 	cn->maxRoomChangesPerDay=this->nHoursPerDay;
@@ -50154,6 +57185,12 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDayInInterval(QXmlStream
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -50205,10 +57242,20 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerDayInInterval(QXmlStream
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxRoomChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxRoomChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerDayInInterval"));
 	ConstraintStudentsMaxRoomChangesPerDayInInterval* cn=new ConstraintStudentsMaxRoomChangesPerDayInInterval();
 	cn->maxRoomChangesPerDay=this->nHoursPerDay;
@@ -50280,10 +57327,14 @@ SpaceConstraint* Rules::readStudentsMaxRoomChangesPerDayInInterval(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerDayInInterval"));
 	ConstraintTeacherMaxRoomChangesPerDayInInterval* cn=new ConstraintTeacherMaxRoomChangesPerDayInInterval();
 	cn->maxRoomChangesPerDay=this->nHoursPerDay;
@@ -50309,6 +57360,12 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDayInInterval(QXmlStreamRead
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -50360,10 +57417,20 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerDayInInterval(QXmlStreamRead
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxRoomChangesPerDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxRoomChangesPerDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerDayInInterval"));
 	ConstraintTeachersMaxRoomChangesPerDayInInterval* cn=new ConstraintTeachersMaxRoomChangesPerDayInInterval();
 	cn->maxRoomChangesPerDay=this->nHoursPerDay;
@@ -50435,10 +57502,14 @@ SpaceConstraint* Rules::readTeachersMaxRoomChangesPerDayInInterval(QXmlStreamRea
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxRoomChangesPerRealDayInInterval"));
 	ConstraintStudentsSetMaxRoomChangesPerRealDayInInterval* cn=new ConstraintStudentsSetMaxRoomChangesPerRealDayInInterval();
 	cn->maxRoomChangesPerDay=2*this->nHoursPerDay;
@@ -50467,6 +57538,12 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDayInInterval(QXmlSt
 		}
 		else if(xmlReader.name()==QString("Students")){
 			QString text=xmlReader.readElementText();
+			if(!correctStudentsSet(text)){
+				xmlReader.raiseError(tr("Students set %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->studentsName=text;
 			xmlReadingLog+="    Read students name="+cn->studentsName+"\n";
 		}
@@ -50568,10 +57645,20 @@ SpaceConstraint* Rules::readStudentsSetMaxRoomChangesPerRealDayInInterval(QXmlSt
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	if(!correctStudentsSet(cn->studentsName)){
+		xmlReader.raiseError(tr("Students set name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readStudentsMaxRoomChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readStudentsMaxRoomChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxRoomChangesPerRealDayInInterval"));
 	ConstraintStudentsMaxRoomChangesPerRealDayInInterval* cn=new ConstraintStudentsMaxRoomChangesPerRealDayInInterval();
 	cn->maxRoomChangesPerDay=2*this->nHoursPerDay;
@@ -50696,10 +57783,14 @@ SpaceConstraint* Rules::readStudentsMaxRoomChangesPerRealDayInInterval(QXmlStrea
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxRoomChangesPerRealDayInInterval"));
 	ConstraintTeacherMaxRoomChangesPerRealDayInInterval* cn=new ConstraintTeacherMaxRoomChangesPerRealDayInInterval();
 	cn->maxRoomChangesPerDay=2*this->nHoursPerDay;
@@ -50728,6 +57819,12 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDayInInterval(QXmlStream
 		}
 		else if(xmlReader.name()==QString("Teacher")){
 			QString text=xmlReader.readElementText();
+			if(!correctTeacher(text)){
+				xmlReader.raiseError(tr("Teacher %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->teacherName=text;
 			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
 		}
@@ -50829,10 +57926,20 @@ SpaceConstraint* Rules::readTeacherMaxRoomChangesPerRealDayInInterval(QXmlStream
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	if(!correctTeacher(cn->teacherName)){
+		xmlReader.raiseError(tr("Teacher name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readTeachersMaxRoomChangesPerRealDayInInterval(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readTeachersMaxRoomChangesPerRealDayInInterval(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxRoomChangesPerRealDayInInterval"));
 	ConstraintTeachersMaxRoomChangesPerRealDayInInterval* cn=new ConstraintTeachersMaxRoomChangesPerRealDayInInterval();
 	cn->maxRoomChangesPerDay=2*this->nHoursPerDay;
@@ -50957,10 +58064,14 @@ SpaceConstraint* Rules::readTeachersMaxRoomChangesPerRealDayInInterval(QXmlStrea
 	else{
 		cn->intervalEnd += endDay * this->nHoursPerDay;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxRoomChangesPerDay, 0, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomMaxActivityTagsPerDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomMaxActivityTagsPerDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomMaxActivityTagsPerDayFromSet"));
 
 	ConstraintRoomMaxActivityTagsPerDayFromSet* cn=new ConstraintRoomMaxActivityTagsPerDayFromSet();
@@ -51017,6 +58128,12 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerDayFromSet(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint room max activity tags per day from set").arg(text));
 				delete cn;
@@ -51031,6 +58148,12 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerDayFromSet(QXmlStreamReader& x
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -51052,10 +58175,19 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerDayFromSet(QXmlStreamReader& x
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomMaxActivityTagsPerRealDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomMaxActivityTagsPerRealDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomMaxActivityTagsPerRealDayFromSet"));
 
 	ConstraintRoomMaxActivityTagsPerRealDayFromSet* cn=new ConstraintRoomMaxActivityTagsPerRealDayFromSet();
@@ -51112,6 +58244,12 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerRealDayFromSet(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint room max activity tags per real day from set").arg(text));
 				delete cn;
@@ -51126,6 +58264,12 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerRealDayFromSet(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -51147,10 +58291,19 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerRealDayFromSet(QXmlStreamReade
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomMaxActivityTagsPerWeekFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomMaxActivityTagsPerWeekFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomMaxActivityTagsPerWeekFromSet"));
 
 	ConstraintRoomMaxActivityTagsPerWeekFromSet* cn=new ConstraintRoomMaxActivityTagsPerWeekFromSet();
@@ -51207,6 +58360,12 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerWeekFromSet(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint room max activity tags per week from set").arg(text));
 				delete cn;
@@ -51221,6 +58380,12 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerWeekFromSet(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -51233,7 +58398,7 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerWeekFromSet(QXmlStreamReader& 
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
-
+	
 	if(!(nActivityTags==cn->tagsList.count())){
 		xmlReader.raiseError(tr("%1 does not coincide with the number of %2 which were read").arg("Number_of_Activity_Tags").arg("Activity_Tag"));
 		delete cn;
@@ -51242,10 +58407,19 @@ SpaceConstraint* Rules::readRoomMaxActivityTagsPerWeekFromSet(QXmlStreamReader& 
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintRoomPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintRoomPairOfMutuallyExclusiveTimeSlots();
 	cn->day1=-1;
@@ -51271,6 +58445,12 @@ SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveTimeSlots(QXmlStreamReade
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -51379,6 +58559,7 @@ SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveTimeSlots(QXmlStreamReade
 			xmlReaderNumberOfUnrecognizedFields++;
 		}
 	}
+
 	if(cn->day1<0){
 		xmlReader.raiseError(tr("%1 not found").arg("First_Time_Slot / Day"));
 		delete cn;
@@ -51403,10 +58584,19 @@ SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveTimeSlots(QXmlStreamReade
 		cn=nullptr;
 		return nullptr;
 	}
+
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintRoomPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintRoomPairOfMutuallyExclusiveSetsOfTimeSlots();
 
@@ -51434,6 +58624,12 @@ SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStrea
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -51617,10 +58813,18 @@ SpaceConstraint* Rules::readRoomPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStrea
 
 	assert(i2==tsc2);
 
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomOccupiesMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomOccupiesMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintRoomOccupiesMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintRoomOccupiesMaxSetsOfTimeSlotsFromSelection();
 
@@ -51647,6 +58851,12 @@ SpaceConstraint* Rules::readRoomOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlStre
 		}
 		else if(xmlReader.name()==QString("Room")){
 			QString text=xmlReader.readElementText();
+			if(!correctRoom(text)){
+				xmlReader.raiseError(tr("Room %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			cn->room=text;
 			xmlReadingLog+="    Read room name="+cn->room+"\n";
 		}
@@ -51782,10 +58992,19 @@ SpaceConstraint* Rules::readRoomOccupiesMaxSetsOfTimeSlotsFromSelection(QXmlStre
 		return nullptr;
 	}
 
+	if(!correctRoom(cn->room)){
+		xmlReader.raiseError(tr("Room name is missing or is not valid in the constraint"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsMaxActivityTagsPerDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsMaxActivityTagsPerDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsMaxActivityTagsPerDayFromSet"));
 
 	ConstraintRoomsMaxActivityTagsPerDayFromSet* cn=new ConstraintRoomsMaxActivityTagsPerDayFromSet();
@@ -51842,6 +59061,12 @@ SpaceConstraint* Rules::readRoomsMaxActivityTagsPerDayFromSet(QXmlStreamReader& 
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint room max activity tags per day from set").arg(text));
 				delete cn;
@@ -51872,10 +59097,13 @@ SpaceConstraint* Rules::readRoomsMaxActivityTagsPerDayFromSet(QXmlStreamReader& 
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsMaxActivityTagsPerRealDayFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsMaxActivityTagsPerRealDayFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsMaxActivityTagsPerRealDayFromSet"));
 
 	ConstraintRoomsMaxActivityTagsPerRealDayFromSet* cn=new ConstraintRoomsMaxActivityTagsPerRealDayFromSet();
@@ -51932,6 +59160,12 @@ SpaceConstraint* Rules::readRoomsMaxActivityTagsPerRealDayFromSet(QXmlStreamRead
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint room max activity tags per real day from set").arg(text));
 				delete cn;
@@ -51962,10 +59196,13 @@ SpaceConstraint* Rules::readRoomsMaxActivityTagsPerRealDayFromSet(QXmlStreamRead
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, 2*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsMaxActivityTagsPerWeekFromSet(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsMaxActivityTagsPerWeekFromSet(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsMaxActivityTagsPerWeekFromSet"));
 
 	ConstraintRoomsMaxActivityTagsPerWeekFromSet* cn=new ConstraintRoomsMaxActivityTagsPerWeekFromSet();
@@ -52022,6 +59259,12 @@ SpaceConstraint* Rules::readRoomsMaxActivityTagsPerWeekFromSet(QXmlStreamReader&
 		}
 		else if(xmlReader.name()==QString("Activity_Tag")){
 			QString text=xmlReader.readElementText();
+			if(!correctActivityTag(text)){
+				xmlReader.raiseError(tr("Activity tag %1 does not exist").arg(text));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
 			if(readTags.contains(text)){
 				xmlReader.raiseError(tr("Duplicate activity tag %1 found in the constraint room max activity tags per week from set").arg(text));
 				delete cn;
@@ -52052,10 +59295,13 @@ SpaceConstraint* Rules::readRoomsMaxActivityTagsPerWeekFromSet(QXmlStreamReader&
 	}
 	assert(nActivityTags==cn->tagsList.count());
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxTags, 1, this->nDaysPerWeek*this->nHoursPerDay);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsPairOfMutuallyExclusiveTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsPairOfMutuallyExclusiveTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsPairOfMutuallyExclusiveTimeSlots"));
 	ConstraintRoomsPairOfMutuallyExclusiveTimeSlots* cn=new ConstraintRoomsPairOfMutuallyExclusiveTimeSlots();
 	cn->day1=-1;
@@ -52208,10 +59454,13 @@ SpaceConstraint* Rules::readRoomsPairOfMutuallyExclusiveTimeSlots(QXmlStreamRead
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsPairOfMutuallyExclusiveSetsOfTimeSlots"));
 	ConstraintRoomsPairOfMutuallyExclusiveSetsOfTimeSlots* cn=new ConstraintRoomsPairOfMutuallyExclusiveSetsOfTimeSlots();
 
@@ -52417,10 +59666,12 @@ SpaceConstraint* Rules::readRoomsPairOfMutuallyExclusiveSetsOfTimeSlots(QXmlStre
 
 	assert(i2==tsc2);
 
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+
 	return cn;
 }
 
-SpaceConstraint* Rules::readRoomsOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+SpaceConstraint* Rules::readRoomsOccupyMaxSetsOfTimeSlotsFromSelection(QWidget* parent, QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection"));
 	ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection* cn=new ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection();
 
@@ -52576,6 +59827,9 @@ SpaceConstraint* Rules::readRoomsOccupyMaxSetsOfTimeSlotsFromSelection(QXmlStrea
 		cn=nullptr;
 		return nullptr;
 	}
+
+	verifyDoubleValue(parent, xmlReader, cn->weightPercentage, 0.0, 100.0);
+	verifyIntValue(parent, xmlReader, cn->maxOccupiedSets, 1, this->nDaysPerWeek*this->nHoursPerDay);
 
 	return cn;
 }

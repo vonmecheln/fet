@@ -2260,6 +2260,8 @@ SpaceConstraint::SpaceConstraint()
 {
 	type=CONSTRAINT_GENERIC_SPACE;
 	
+	weightPercentage=0.0;
+	
 	active=true;
 	comments=QString("");
 }
@@ -5024,9 +5026,9 @@ QString ConstraintStudentsSetHomeRooms::getXmlDescription(Rules& r)
 	QString s=IL2+"<ConstraintStudentsSetHomeRooms>\n";
 	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(weightPercentage)+"</Weight_Percentage>\n";
 	s+=IL3+"<Students>"+protect(this->studentsName)+"</Students>\n";
-	s+=IL3+"<Number_of_Preferred_Rooms>"+QString::number(this->roomsNames.count())+"</Number_of_Preferred_Rooms>\n";
+	s+=IL3+"<Number_of_Home_Rooms>"+QString::number(this->roomsNames.count())+"</Number_of_Home_Rooms>\n";
 	for(QStringList::const_iterator it=this->roomsNames.constBegin(); it!=this->roomsNames.constEnd(); it++)
-		s+=IL3+"<Preferred_Room>"+protect(*it)+"</Preferred_Room>\n";
+		s+=IL3+"<Home_Room>"+protect(*it)+"</Home_Room>\n";
 		
 	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
 	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
@@ -5673,9 +5675,9 @@ QString ConstraintTeacherHomeRooms::getXmlDescription(Rules& r)
 	QString s=IL2+"<ConstraintTeacherHomeRooms>\n";
 	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(weightPercentage)+"</Weight_Percentage>\n";
 	s+=IL3+"<Teacher>"+protect(this->teacherName)+"</Teacher>\n";
-	s+=IL3+"<Number_of_Preferred_Rooms>"+QString::number(this->roomsNames.count())+"</Number_of_Preferred_Rooms>\n";
+	s+=IL3+"<Number_of_Home_Rooms>"+QString::number(this->roomsNames.count())+"</Number_of_Home_Rooms>\n";
 	for(QStringList::const_iterator it=this->roomsNames.constBegin(); it!=this->roomsNames.constEnd(); it++)
-		s+=IL3+"<Preferred_Room>"+protect(*it)+"</Preferred_Room>\n";
+		s+=IL3+"<Home_Room>"+protect(*it)+"</Home_Room>\n";
 		
 	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
 	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
@@ -9148,7 +9150,7 @@ double ConstraintStudentsMinGapsBetweenBuildingChanges::fitness(
 				if(crtBuildingsTimetable[d2][h2]!=-1)
 					break;
 
-			int crt_building=-1;					
+			int crt_building=-1;
 			if(h2<r.nHoursPerDay)
 				crt_building=crtBuildingsTimetable[d2][h2];
 			
@@ -26523,7 +26525,7 @@ double ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::fitness(Solution&
 						 (tr("This increases the conflicts total by %1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nWrong*weightPercentage/100)));
 						
 						dl.append(s);
-						cl.append(weightPercentage/100);
+						cl.append(nWrong*weightPercentage/100);
 						
 						*conflictsString+= s+"\n";
 					}
@@ -26755,7 +26757,7 @@ double ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::fitness(Solution
 							 (tr("This increases the conflicts total by %1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nWrong*weightPercentage/100)));
 							
 							dl.append(s);
-							cl.append(weightPercentage/100);
+							cl.append(nWrong*weightPercentage/100);
 							
 							*conflictsString+= s+"\n";
 						}

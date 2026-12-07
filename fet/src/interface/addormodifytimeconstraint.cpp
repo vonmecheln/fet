@@ -3747,7 +3747,7 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				labelForSpinBox=new QLabel(tr("Max afternoons per week"));
 				spinBox=new QSpinBox;
-				spinBox->setMinimum(1);
+				spinBox->setMinimum(0);
 				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
 				spinBox->setValue(gt.rules.nDaysPerWeek/2);
 
@@ -3767,7 +3767,7 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				labelForSpinBox=new QLabel(tr("Max afternoons per week"));
 				spinBox=new QSpinBox;
-				spinBox->setMinimum(1);
+				spinBox->setMinimum(0);
 				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
 				spinBox->setValue(gt.rules.nDaysPerWeek/2);
 
@@ -3790,7 +3790,7 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				labelForSpinBox=new QLabel(tr("Max mornings per week"));
 				spinBox=new QSpinBox;
-				spinBox->setMinimum(1);
+				spinBox->setMinimum(0);
 				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
 				spinBox->setValue(gt.rules.nDaysPerWeek/2);
 
@@ -3810,7 +3810,7 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				labelForSpinBox=new QLabel(tr("Max mornings per week"));
 				spinBox=new QSpinBox;
-				spinBox->setMinimum(1);
+				spinBox->setMinimum(0);
 				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
 				spinBox->setValue(gt.rules.nDaysPerWeek/2);
 
@@ -5210,7 +5210,7 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				labelForSpinBox=new QLabel(tr("Max days per week"));
 				spinBox=new QSpinBox;
-				spinBox->setMinimum(0);
+				spinBox->setMinimum(1);
 				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
 				spinBox->setValue(gt.rules.nDaysPerWeek/2);
 
@@ -5230,7 +5230,7 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				labelForSpinBox=new QLabel(tr("Max days per week"));
 				spinBox=new QSpinBox;
-				spinBox->setMinimum(0);
+				spinBox->setMinimum(1);
 				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
 				spinBox->setValue(gt.rules.nDaysPerWeek/2);
 

@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<fet version="7.13.0">
+<fet version="7.14.0">
   <Mode>Block_Planning</Mode>
   <Institution_Name>Default institution</Institution_Name>
   <Comments>Default comments</Comments>
@@ -2921,9 +2921,9 @@
     <ConstraintStudentsSetHomeRooms>
       <Weight_Percentage>85</Weight_Percentage>
       <Students>y1 en</Students>
-      <Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
-      <Preferred_Room>r3</Preferred_Room>
-      <Preferred_Room>r1</Preferred_Room>
+      <Number_of_Home_Rooms>2</Number_of_Home_Rooms>
+      <Home_Room>r3</Home_Room>
+      <Home_Room>r1</Home_Room>
       <Active>true</Active>
       <Comments></Comments>
     </ConstraintStudentsSetHomeRooms>
@@ -2937,9 +2937,9 @@
     <ConstraintTeacherHomeRooms>
       <Weight_Percentage>67</Weight_Percentage>
       <Teacher>t1</Teacher>
-      <Number_of_Preferred_Rooms>2</Number_of_Preferred_Rooms>
-      <Preferred_Room>r3</Preferred_Room>
-      <Preferred_Room>r2</Preferred_Room>
+      <Number_of_Home_Rooms>2</Number_of_Home_Rooms>
+      <Home_Room>r3</Home_Room>
+      <Home_Room>r2</Home_Room>
       <Active>true</Active>
       <Comments></Comments>
     </ConstraintTeacherHomeRooms>

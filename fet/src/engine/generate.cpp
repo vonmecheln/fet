@@ -25294,8 +25294,9 @@ impossiblestudentsmingapsbetweenactivitytagbetweenmorningandafternoon:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerSubgroup[sbg] - cnth >= cntsg - subgroupsMaxSingleEarlyGapsMaxGaps[sbg])
@@ -25468,8 +25469,9 @@ impossiblestudentsmaxsingleearlygaps:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerSubgroup[sbg] - cnth >= cntsg - item->maxSingleGaps)
@@ -25576,8 +25578,9 @@ impossiblestudentsmaxsingleearlygaps:
 						
 						/*n1=0;
 						for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-								n1++;*/
+							if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+								if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+									n1++;*/
 						//cout<<"2. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					}
 				}
@@ -25651,8 +25654,9 @@ impossiblestudentsmaxsinglegapsinselectedtimeslots:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerSubgroup[sbg] - cnth >= cntsg - subgroupsMaxSingleEarlyMorningGapsMaxGaps[sbg])
@@ -25828,8 +25832,9 @@ impossiblestudentsmaxsingleearlymorninggaps:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerSubgroup[sbg] - cnth >= cntsg - subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[sbg])
@@ -26022,8 +26027,9 @@ impossiblestudentsmaxsingleearlyafternoongaps:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerSubgroup[sbg] - cnth >= cntsg - subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[sbg])
@@ -36863,8 +36869,9 @@ impossibleteachersmingapsbetweenactivitytagbetweenmorningandafternoon:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForTeacher[tch]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerTeacher[tch] - cnth >= cntsg - teachersMaxSingleEarlyGapsMaxGaps[tch])
@@ -37037,8 +37044,9 @@ impossibleteachersmaxsingleearlygaps:
 					
 					int n1=0;
 					for(int ai4 : std::as_const(activitiesWithDuration1ForTeacher[tch]))
-						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-							n1++;
+						if(ai4!=ai) //Test added on 2026-11-26, fixing a logic bug discovered by Volker Dirr, using ChatGPT.
+							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+								n1++;
 					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					
 					if(nHoursPerTeacher[tch] - cnth >= cntsg - item->maxSingleGaps)

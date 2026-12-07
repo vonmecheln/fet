@@ -481,7 +481,7 @@ public:
 
 	//----------------------------------------------------------
 
-	int activityId;
+	int activityId=0;
 
 	QString roomName;
 	
@@ -489,7 +489,7 @@ public:
 	
 	QSet<int> preferredRealRooms;
 	
-	bool permanentlyLocked;
+	bool permanentlyLocked=false;
 
 	ConstraintActivityPreferredRoom();
 
@@ -553,7 +553,7 @@ public:
 
 	//----------------------------------------------------------
 
-	int activityId;
+	int activityId=0;
 
 	QStringList roomsNames;
 
@@ -600,7 +600,6 @@ class ConstraintStudentsSetHomeRoom: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetHomeRoom)
 
 public:
-
 	QList<int> _activities;
 	
 	// The index of the room
@@ -653,7 +652,6 @@ class ConstraintStudentsSetHomeRooms: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetHomeRooms)
 
 public:
-	
 	//The list of activities referred to by this constraint.
 	//This is a list of indices in the rules internal activities list.
 	QList<int> _activities;
@@ -708,7 +706,6 @@ class ConstraintTeacherHomeRoom: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherHomeRoom)
 
 public:
-
 	QList<int> _activities;
 	
 	// The index of the room
@@ -761,7 +758,6 @@ class ConstraintTeacherHomeRooms: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherHomeRooms)
 
 public:
-	
 	//The list of activities referred to by this constraint.
 	//This is a list of indices in the rules internal activities list.
 	QList<int> _activities;
@@ -820,7 +816,6 @@ class ConstraintSubjectPreferredRoom: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintSubjectPreferredRoom)
 
 public:
-
 	QList<int> _activities;
 	
 	// The index of the room
@@ -877,7 +872,6 @@ class ConstraintSubjectPreferredRooms: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintSubjectPreferredRooms)
 
 public:
-
 	QList<int> _activities;
 	
 	QList<int> _rooms;
@@ -933,7 +927,6 @@ class ConstraintSubjectActivityTagPreferredRoom: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintSubjectActivityTagPreferredRoom)
 
 public:
-
 	QList<int> _activities;
 	
 	// The index of the room
@@ -992,7 +985,6 @@ class ConstraintSubjectActivityTagPreferredRooms: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintSubjectActivityTagPreferredRooms)
 
 public:
-	
 	QList<int> _activities;
 	
 	QList<int> _rooms;
@@ -1047,7 +1039,6 @@ class ConstraintActivityTagPreferredRoom: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintActivityTagPreferredRoom)
 	
 public:
-
 	QList<int> _activities;
 	
 	// The index of the room
@@ -1100,7 +1091,6 @@ class ConstraintActivityTagPreferredRooms: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintActivityTagPreferredRooms)
 
 public:
-	
 	QList<int> _activities;
 	
 	QList<int> _rooms;
@@ -1156,7 +1146,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	QString studentsName;
 
@@ -1203,8 +1193,7 @@ class ConstraintStudentsMaxBuildingChangesPerDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxBuildingChangesPerDay)
 
 public:
-
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	ConstraintStudentsMaxBuildingChangesPerDay();
 
@@ -1252,10 +1241,10 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	QString studentsName;
 
@@ -1302,10 +1291,10 @@ class ConstraintStudentsMaxBuildingChangesPerDayInInterval: public SpaceConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxBuildingChangesPerDayInInterval)
 
 public:
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintStudentsMaxBuildingChangesPerDayInInterval();
 
@@ -1353,10 +1342,10 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	QString studentsName;
 
@@ -1403,10 +1392,10 @@ class ConstraintStudentsMaxBuildingChangesPerRealDayInInterval: public SpaceCons
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxBuildingChangesPerRealDayInInterval)
 
 public:
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintStudentsMaxBuildingChangesPerRealDayInInterval();
 
@@ -1454,10 +1443,10 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	QString studentsName;
 
@@ -1504,10 +1493,10 @@ class ConstraintStudentsMaxRoomChangesPerDayInInterval: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxRoomChangesPerDayInInterval)
 
 public:
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintStudentsMaxRoomChangesPerDayInInterval();
 
@@ -1555,10 +1544,10 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	QString studentsName;
 
@@ -1605,10 +1594,10 @@ class ConstraintStudentsMaxRoomChangesPerRealDayInInterval: public SpaceConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxRoomChangesPerRealDayInInterval)
 
 public:
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintStudentsMaxRoomChangesPerRealDayInInterval();
 
@@ -1656,7 +1645,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxBuildingChangesPerWeek;
+	int maxBuildingChangesPerWeek=0;
 
 	QString studentsName;
 
@@ -1704,7 +1693,7 @@ class ConstraintStudentsMaxBuildingChangesPerWeek: public SpaceConstraint{
 
 public:
 
-	int maxBuildingChangesPerWeek;
+	int maxBuildingChangesPerWeek=0;
 
 	ConstraintStudentsMaxBuildingChangesPerWeek();
 
@@ -1752,7 +1741,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int minGapsBetweenBuildingChanges;
+	int minGapsBetweenBuildingChanges=0;
 
 	QString studentsName;
 
@@ -1799,8 +1788,7 @@ class ConstraintStudentsMinGapsBetweenBuildingChanges: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenBuildingChanges)
 
 public:
-
-	int minGapsBetweenBuildingChanges;
+	int minGapsBetweenBuildingChanges=0;
 
 	ConstraintStudentsMinGapsBetweenBuildingChanges();
 
@@ -1848,7 +1836,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	QString teacherName;
 
@@ -1898,12 +1886,12 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	QString teacherName;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeacherMaxBuildingChangesPerDayInInterval();
 
@@ -1948,10 +1936,10 @@ class ConstraintTeachersMaxBuildingChangesPerDayInInterval: public SpaceConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxBuildingChangesPerDayInInterval)
 
 public:
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeachersMaxBuildingChangesPerDayInInterval();
 
@@ -1999,12 +1987,12 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	QString teacherName;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeacherMaxBuildingChangesPerRealDayInInterval();
 
@@ -2049,10 +2037,10 @@ class ConstraintTeachersMaxBuildingChangesPerRealDayInInterval: public SpaceCons
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxBuildingChangesPerRealDayInInterval)
 
 public:
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeachersMaxBuildingChangesPerRealDayInInterval();
 
@@ -2100,12 +2088,12 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	QString teacherName;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeacherMaxRoomChangesPerDayInInterval();
 
@@ -2150,10 +2138,10 @@ class ConstraintTeachersMaxRoomChangesPerDayInInterval: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxRoomChangesPerDayInInterval)
 
 public:
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeachersMaxRoomChangesPerDayInInterval();
 
@@ -2201,12 +2189,12 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	QString teacherName;
 	
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeacherMaxRoomChangesPerRealDayInInterval();
 
@@ -2251,10 +2239,10 @@ class ConstraintTeachersMaxRoomChangesPerRealDayInInterval: public SpaceConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxRoomChangesPerRealDayInInterval)
 
 public:
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
-	int intervalStart;
-	int intervalEnd;
+	int intervalStart=0;
+	int intervalEnd=0;
 
 	ConstraintTeachersMaxRoomChangesPerRealDayInInterval();
 
@@ -2299,8 +2287,7 @@ class ConstraintTeachersMaxBuildingChangesPerDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxBuildingChangesPerDay)
 
 public:
-
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	ConstraintTeachersMaxBuildingChangesPerDay();
 
@@ -2348,7 +2335,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxBuildingChangesPerWeek;
+	int maxBuildingChangesPerWeek=0;
 
 	QString teacherName;
 
@@ -2395,8 +2382,7 @@ class ConstraintTeachersMaxBuildingChangesPerWeek: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxBuildingChangesPerWeek)
 
 public:
-
-	int maxBuildingChangesPerWeek;
+	int maxBuildingChangesPerWeek=0;
 
 	ConstraintTeachersMaxBuildingChangesPerWeek();
 
@@ -2444,7 +2430,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int minGapsBetweenBuildingChanges;
+	int minGapsBetweenBuildingChanges=0;
 
 	QString teacherName;
 
@@ -2491,8 +2477,7 @@ class ConstraintTeachersMinGapsBetweenBuildingChanges: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenBuildingChanges)
 
 public:
-
-	int minGapsBetweenBuildingChanges;
+	int minGapsBetweenBuildingChanges=0;
 
 	ConstraintTeachersMinGapsBetweenBuildingChanges();
 
@@ -2541,7 +2526,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	QString studentsName;
 
@@ -2588,8 +2573,7 @@ class ConstraintStudentsMaxRoomChangesPerDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxRoomChangesPerDay)
 
 public:
-
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	ConstraintStudentsMaxRoomChangesPerDay();
 
@@ -2637,7 +2621,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxRoomChangesPerWeek;
+	int maxRoomChangesPerWeek=0;
 
 	QString studentsName;
 
@@ -2684,8 +2668,7 @@ class ConstraintStudentsMaxRoomChangesPerWeek: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxRoomChangesPerWeek)
 
 public:
-
-	int maxRoomChangesPerWeek;
+	int maxRoomChangesPerWeek=0;
 
 	ConstraintStudentsMaxRoomChangesPerWeek();
 
@@ -2733,7 +2716,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int minGapsBetweenRoomChanges;
+	int minGapsBetweenRoomChanges=0;
 
 	QString studentsName;
 
@@ -2780,8 +2763,7 @@ class ConstraintStudentsMinGapsBetweenRoomChanges: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenRoomChanges)
 
 public:
-
-	int minGapsBetweenRoomChanges;
+	int minGapsBetweenRoomChanges=0;
 
 	ConstraintStudentsMinGapsBetweenRoomChanges();
 
@@ -2829,7 +2811,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	QString teacherName;
 
@@ -2876,8 +2858,7 @@ class ConstraintTeachersMaxRoomChangesPerDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxRoomChangesPerDay)
 
 public:
-
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	ConstraintTeachersMaxRoomChangesPerDay();
 
@@ -2925,7 +2906,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxRoomChangesPerWeek;
+	int maxRoomChangesPerWeek=0;
 
 	QString teacherName;
 
@@ -2972,8 +2953,7 @@ class ConstraintTeachersMaxRoomChangesPerWeek: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxRoomChangesPerWeek)
 
 public:
-
-	int maxRoomChangesPerWeek;
+	int maxRoomChangesPerWeek=0;
 
 	ConstraintTeachersMaxRoomChangesPerWeek();
 
@@ -3021,7 +3001,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int minGapsBetweenRoomChanges;
+	int minGapsBetweenRoomChanges=0;
 
 	QString teacherName;
 
@@ -3068,8 +3048,7 @@ class ConstraintTeachersMinGapsBetweenRoomChanges: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenRoomChanges)
 
 public:
-
-	int minGapsBetweenRoomChanges;
+	int minGapsBetweenRoomChanges=0;
 
 	ConstraintTeachersMinGapsBetweenRoomChanges();
 
@@ -3118,7 +3097,7 @@ public:
 
 	QSet<int> activitiesIdsSet;
 	
-	int maxDifferentRooms;
+	int maxDifferentRooms=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -3224,8 +3203,7 @@ class ConstraintStudentsMaxRoomChangesPerRealDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxRoomChangesPerRealDay)
 
 public:
-
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	ConstraintStudentsMaxRoomChangesPerRealDay();
 
@@ -3273,7 +3251,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	QString studentsName;
 
@@ -3323,7 +3301,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	QString teacherName;
 
@@ -3370,8 +3348,7 @@ class ConstraintTeachersMaxRoomChangesPerRealDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxRoomChangesPerRealDay)
 
 public:
-
-	int maxRoomChangesPerDay;
+	int maxRoomChangesPerDay=0;
 
 	ConstraintTeachersMaxRoomChangesPerRealDay();
 
@@ -3416,8 +3393,7 @@ class ConstraintStudentsMaxBuildingChangesPerRealDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxBuildingChangesPerRealDay)
 
 public:
-
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	ConstraintStudentsMaxBuildingChangesPerRealDay();
 
@@ -3465,7 +3441,7 @@ public:
 	//internal variables
 	QList<int> iSubgroupsList;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	QString studentsName;
 
@@ -3515,7 +3491,7 @@ public:
 	//internal variables
 	int teacher_ID;
 
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	QString teacherName;
 
@@ -3562,8 +3538,7 @@ class ConstraintTeachersMaxBuildingChangesPerRealDay: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxBuildingChangesPerRealDay)
 
 public:
-
-	int maxBuildingChangesPerDay;
+	int maxBuildingChangesPerDay=0;
 
 	ConstraintTeachersMaxBuildingChangesPerRealDay();
 
@@ -3608,7 +3583,6 @@ class ConstraintRoomMaxActivityTagsPerDayFromSet: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomMaxActivityTagsPerDayFromSet)
 	
 public:
-
 	/**
 	The room's name
 	*/
@@ -3619,7 +3593,7 @@ public:
 	*/
 	int room_ID;
 	
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -3668,7 +3642,6 @@ class ConstraintRoomMaxActivityTagsPerRealDayFromSet: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomMaxActivityTagsPerRealDayFromSet)
 	
 public:
-
 	/**
 	The room's name
 	*/
@@ -3679,7 +3652,7 @@ public:
 	*/
 	int room_ID;
 	
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -3728,7 +3701,6 @@ class ConstraintRoomMaxActivityTagsPerWeekFromSet: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomMaxActivityTagsPerWeekFromSet)
 	
 public:
-
 	/**
 	The room's name
 	*/
@@ -3739,7 +3711,7 @@ public:
 	*/
 	int room_ID;
 	
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -3788,10 +3760,10 @@ class ConstraintRoomPairOfMutuallyExclusiveTimeSlots: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomPairOfMutuallyExclusiveTimeSlots)
 
 public:
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	QString room;
 	
@@ -3899,7 +3871,7 @@ class ConstraintRoomOccupiesMaxSetsOfTimeSlotsFromSelection: public SpaceConstra
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomOccupiesMaxSetsOfTimeSlotsFromSelection)
 
 public:
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -3955,8 +3927,7 @@ class ConstraintRoomsMaxActivityTagsPerDayFromSet: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomsMaxActivityTagsPerDayFromSet)
 	
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -4005,8 +3976,7 @@ class ConstraintRoomsMaxActivityTagsPerRealDayFromSet: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomsMaxActivityTagsPerRealDayFromSet)
 	
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -4055,8 +4025,7 @@ class ConstraintRoomsMaxActivityTagsPerWeekFromSet: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomsMaxActivityTagsPerWeekFromSet)
 	
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -4105,10 +4074,10 @@ class ConstraintRoomsPairOfMutuallyExclusiveTimeSlots: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomsPairOfMutuallyExclusiveTimeSlots)
 
 public:
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	ConstraintRoomsPairOfMutuallyExclusiveTimeSlots();
 
@@ -4208,7 +4177,7 @@ class ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection: public SpaceConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection)
 
 public:
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -4262,7 +4231,7 @@ class ConstraintBuildingMinActivitiesInEachAvailableTimeSlot: public SpaceConstr
 public:
 	QString building;
 	
-	int minActivities;
+	int minActivities=0;
 	
 	//internal
 	int building_ID;
@@ -4310,7 +4279,7 @@ class ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot: public SpaceConst
 	Q_DECLARE_TR_FUNCTIONS(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot)
 
 public:
-	int minActivities;
+	int minActivities=0;
 
 	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
 
@@ -4361,9 +4330,9 @@ public:
 	*/
 	QString room;
 	
-	int maxActivitiesPerTeacher;
+	int maxActivitiesPerTeacher=0;
 
-	bool keepSameRoomInABuilding;
+	bool keepSameRoomInABuilding=false;
 
 	/**
 	The room's id, or index in the rules
@@ -4413,10 +4382,9 @@ class ConstraintRoomsMaxActivitiesPerTeacher: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintRoomsMaxActivitiesPerTeacher)
 	
 public:
-
-	int maxActivitiesPerTeacher;
+	int maxActivitiesPerTeacher=0;
 	
-	bool keepSameRoomInABuilding;
+	bool keepSameRoomInABuilding=false;
 
 	ConstraintRoomsMaxActivitiesPerTeacher();
 
@@ -4461,7 +4429,6 @@ class ConstraintTeacherMaxActivitiesInRoom: public SpaceConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxActivitiesInRoom)
 	
 public:
-
 	/**
 	The room's name
 	*/
@@ -4476,9 +4443,9 @@ public:
 	
 	int teacher_ID;
 
-	int maxActivitiesInRoom;
+	int maxActivitiesInRoom=0;
 	
-	bool keepSameRoomInABuilding;
+	bool keepSameRoomInABuilding=false;
 
 	ConstraintTeacherMaxActivitiesInRoom();
 

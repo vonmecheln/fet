@@ -26260,7 +26260,7 @@ bool computeBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent)
 			for(int bu : std::as_const(buildingsSet))
 				buildingActivitiesCount[bu]+=gt.rules.internalActivitiesList[ai].duration;
 		}
-		int totalNhpw=0;
+		qint64 totalNhpw=0;
 		for(int bu=0; bu<gt.rules.nInternalBuildings; bu++){
 			if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[bu]==100.0){
 				int ma=buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu];
@@ -26270,8 +26270,9 @@ bool computeBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent)
 					for(int h=0; h<gt.rules.nHoursPerDay; h++)
 						if(!breakDayHour[d][h] && !buildingNotAvailableDayHour[bu][d][h])
 							nhpw++;
-				totalNhpw+=nhpw*ma;
-				if(buildingActivitiesCount[bu]<nhpw*ma){
+				const qint64 requiredHours=qint64(nhpw)*qint64(ma);
+				totalNhpw+=requiredHours;
+				if(buildingActivitiesCount[bu]<requiredHours){
 					ok=false;
 
 					int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
@@ -26284,7 +26285,7 @@ bool computeBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent)
 					 .arg(buildingActivitiesCount[bu])
 					 .arg(nhpw)
 					 .arg(ma)
-					 .arg(nhpw*ma),
+					 .arg(requiredHours),
 					 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 					 1, 0 );
 					

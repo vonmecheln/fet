@@ -7817,6 +7817,8 @@ TimeConstraint::TimeConstraint()
 {
 	type=CONSTRAINT_GENERIC_TIME;
 	
+	weightPercentage=0.0;
+	
 	active=true;
 	comments=QString("");
 }
@@ -11955,6 +11957,15 @@ bool ConstraintMinDaysBetweenActivities::canRepairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
 	
+	if(r.mode!=MORNINGS_AFTERNOONS){
+		if(r.nDaysPerWeek<=1)
+			return false;
+	}
+	else{
+		if(r.nDaysPerWeek/2<=1)
+			return false;
+	}
+	
 	return true;
 }
 
@@ -12323,6 +12334,15 @@ bool ConstraintMaxDaysBetweenActivities::hasWrongDayOrHour(Rules& r)
 bool ConstraintMaxDaysBetweenActivities::canRepairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
+	
+	if(r.mode!=MORNINGS_AFTERNOONS){
+		if(r.nDaysPerWeek<=1)
+			return false;
+	}
+	else{
+		if(r.nDaysPerWeek/2<=1)
+			return false;
+	}
 	
 	return true;
 }
@@ -33125,7 +33145,7 @@ double ConstraintActivitiesOccupyMinTimeSlotsFromSelection::fitness(Solution& c,
 			}
 			
 			dl.append(s);
-			cl.append(weightPercentage/100.0);
+			cl.append(nbroken*weightPercentage/100.0);
 		
 			*conflictsString+= s+"\n";
 		}
@@ -33998,7 +34018,7 @@ double ConstraintActivitiesMinSimultaneousInSelectedTimeSlots::fitness(Solution&
 			}
 
 			dl.append(s);
-			cl.append(weightPercentage/100.0);
+			cl.append(nbroken*weightPercentage/100.0);
 		
 			*conflictsString+= s+"\n";
 		}
@@ -34503,7 +34523,7 @@ bool ConstraintMaxTotalActivitiesFromSetInSelectedTimeSlots::hasWrongDayOrHour(R
 		 || selectedHours.at(i)<0 || selectedHours.at(i)>=r.nHoursPerDay)
 			return true;
 
-	//Do not care about minSimultaneous, which can be as high as MAX_ACTIVITIES
+	//Do not care about maxActivities, which can be as high as MAX_ACTIVITIES
 
 	return false;
 }
@@ -47904,7 +47924,7 @@ int ConstraintTeacherMinRealDaysPerWeek::categoryOfTimeConstraint()
 
 bool ConstraintTeacherMinRealDaysPerWeek::hasWrongDayOrHour(Rules& r)
 {
-	if(minDaysPerWeek>r.nDaysPerWeek)
+	if(minDaysPerWeek>r.nDaysPerWeek/2)
 		return true;
 
 	return false;
@@ -47921,8 +47941,8 @@ bool ConstraintTeacherMinRealDaysPerWeek::repairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
 
-	if(minDaysPerWeek>r.nDaysPerWeek)
-		minDaysPerWeek=r.nDaysPerWeek;
+	if(minDaysPerWeek>r.nDaysPerWeek/2)
+		minDaysPerWeek=r.nDaysPerWeek/2;
 
 	return true;
 }
@@ -48119,7 +48139,7 @@ int ConstraintTeachersMinRealDaysPerWeek::categoryOfTimeConstraint()
 
 bool ConstraintTeachersMinRealDaysPerWeek::hasWrongDayOrHour(Rules& r)
 {
-	if(minDaysPerWeek>r.nDaysPerWeek)
+	if(minDaysPerWeek>r.nDaysPerWeek/2)
 		return true;
 
 	return false;
@@ -48136,8 +48156,8 @@ bool ConstraintTeachersMinRealDaysPerWeek::repairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
 
-	if(minDaysPerWeek>r.nDaysPerWeek)
-		minDaysPerWeek=r.nDaysPerWeek;
+	if(minDaysPerWeek>r.nDaysPerWeek/2)
+		minDaysPerWeek=r.nDaysPerWeek/2;
 
 	return true;
 }
@@ -66178,6 +66198,9 @@ bool ConstraintMinHalfDaysBetweenActivities::canRepairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
 	
+	if(r.nDaysPerWeek<=1)
+		return false;
+	
 	return true;
 }
 
@@ -68924,6 +68947,9 @@ bool ConstraintMaxHalfDaysBetweenActivities::hasWrongDayOrHour(Rules& r)
 bool ConstraintMaxHalfDaysBetweenActivities::canRepairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
+	
+	if(r.nDaysPerWeek<=1)
+		return false;
 	
 	return true;
 }
@@ -74540,7 +74566,7 @@ double ConstraintStudentsSetMaxSingleGapsInSelectedTimeSlots::fitness(Solution& 
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -74887,7 +74913,7 @@ double ConstraintStudentsMaxSingleGapsInSelectedTimeSlots::fitness(Solution& c, 
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -75237,7 +75263,7 @@ double ConstraintTeachersMaxSingleGapsInSelectedTimeSlots::fitness(Solution& c, 
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -75606,7 +75632,7 @@ double ConstraintTeacherMaxSingleGapsInSelectedTimeSlots::fitness(Solution& c, R
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -83521,6 +83547,15 @@ bool ConstraintMaxDaysBetweenEachPairOfConsecutiveActivities::canRepairWrongDayO
 {
 	assert(hasWrongDayOrHour(r));
 	
+	if(r.mode!=MORNINGS_AFTERNOONS){
+		if(r.nDaysPerWeek<=1)
+			return false;
+	}
+	else{
+		if(r.nDaysPerWeek/2<=1)
+			return false;
+	}
+	
 	return true;
 }
 
@@ -83537,8 +83572,9 @@ bool ConstraintMaxDaysBetweenEachPairOfConsecutiveActivities::repairWrongDayOrHo
 			maxDays=r.nDaysPerWeek/2-1;
 	}
 	
-	if(maxDays<1) //so that we won't get an assertion failed in computeInternalStructure or an assertion failed or a division by 0 in generate.cpp
-		maxDays=1;
+	assert(maxDays>=1);
+	//if(maxDays<1) //so that we won't get an assertion failed in computeInternalStructure or an assertion failed or a division by 0 in generate.cpp
+	//	maxDays=1;
 
 	return true;
 }
@@ -85662,7 +85698,7 @@ double ConstraintStudentsSetMaxSingleEarlyMorningGaps::fitness(Solution& c, Rule
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -85882,7 +85918,7 @@ double ConstraintStudentsMaxSingleEarlyMorningGaps::fitness(Solution& c, Rules& 
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -86120,7 +86156,7 @@ double ConstraintStudentsSetMaxSingleEarlyAfternoonGaps::fitness(Solution& c, Ru
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -86340,7 +86376,7 @@ double ConstraintStudentsMaxSingleEarlyAfternoonGaps::fitness(Solution& c, Rules
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -86583,7 +86619,7 @@ double ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon::fitness(Sol
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -86808,7 +86844,7 @@ double ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon::fitness(Soluti
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -87584,7 +87620,7 @@ double ConstraintStudentsSetMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, Q
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -87804,7 +87840,7 @@ double ConstraintStudentsMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QLis
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -88038,7 +88074,7 @@ double ConstraintTeacherMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QList
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}
@@ -88262,7 +88298,7 @@ double ConstraintTeachersMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QLis
 		}
 		
 		dl.append(s);
-		cl.append(weightPercentage/100.0);
+		cl.append(nbroken*weightPercentage/100.0);
 		
 		*conflictsString+= s+"\n";
 	}

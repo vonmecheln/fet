@@ -16119,16 +16119,18 @@ void FetMainForm::helpExamsAlgeriaMoroccoAction_triggered()
 	 " - you can write that it is an English abbreviation. %1 is a date.").arg(tr("14 March 2026"));
 	s+="\n\n";
 
-	s+=tr("You can follow the FET forum on these two links: %1 and %2.")
+	s+=tr("You can follow the FET forum on these three links: %1, %2, and %3.")
 	 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=4448.0")
-	 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=6772.0");
+	 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=6772.0")
+	 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=7040.0");
 	s+="\n\n";
 	
 	s+=tr("The problem was that each FET room could host a single activity in a certain time slot, while in the exams a room can host two teachers (or three) in a certain time slot."
 	 " So, %1 had the idea to consider a FET building = a real room. There are these FET buildings, and for each real room there correspond two FET rooms (or three), with only slightly"
 	 " different names, and each such two (or three) rooms with similar names are placed in a corresponding FET building.").arg("Benahmed Abdelkrim");
 	s+=" ";
-	s+=tr("Each real room must be occupied by at least a teacher, so you can use the constraints building(s) min activities in each available slot.");
+	s+=tr("Each real room must be occupied by at least one teacher, or in some cases by at least two teachers, or maybe more, so you can use the"
+	 " constraints building(s) min activities in each available time slot.");
 	s+=" ";
 	s+=tr("(An available time slot for a building is a time slot in which there is no break constraint and in which not all rooms of that building are not available"
 	 " with a 100% weight, meaning that at least a room is (possibly) available.)");

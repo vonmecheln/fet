@@ -742,7 +742,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -820,7 +820,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -939,12 +939,12 @@ class ConstraintMinDaysBetweenActivities: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintMinDaysBetweenActivities)
 
 public:
-	bool consecutiveIfSameDay;
+	bool consecutiveIfSameDay=false;
 
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -957,7 +957,7 @@ public:
 	/**
 	The number of minimum days between each 2 activities
 	*/
-	int minDays;
+	int minDays=0;
 
 	//internal structure (redundant)
 
@@ -1027,7 +1027,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -1039,7 +1039,7 @@ public:
 	/**
 	The number of maximum days between each 2 activities
 	*/
-	int maxDays;
+	int maxDays=0;
 
 	//internal structure (redundant)
 
@@ -1103,7 +1103,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -1115,7 +1115,7 @@ public:
 	/**
 	The number of maximum hourly span of each pair of 2 activities
 	*/
-	int maxHourlySpan;
+	int maxHourlySpan=0;
 
 	//internal structure (redundant)
 
@@ -1179,7 +1179,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -1191,7 +1191,7 @@ public:
 	/**
 	The number of minimum gaps between each 2 activities, if on the same day
 	*/
-	int minGaps;
+	int minGaps=0;
 
 	//internal structure (redundant)
 
@@ -1256,7 +1256,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -1268,7 +1268,7 @@ public:
 	/**
 	The number of maximum gaps between each 2 activities, if on the same day
 	*/
-	int maxGaps;
+	int maxGaps=0;
 
 	//internal structure (redundant)
 
@@ -1333,7 +1333,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	ConstraintTeachersMaxHoursDaily();
 
@@ -1377,7 +1377,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 	
 	QString teacherName;
 	
@@ -1425,10 +1425,10 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 	
-	int startHour;
-	int endHour;
+	int startHour=0;
+	int endHour=0;
 	
 	QString teacherName;
 	
@@ -1476,10 +1476,10 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 	
-	int startHour;
-	int endHour;
+	int startHour=0;
+	int endHour=0;
 	
 	ConstraintTeachersMaxHoursDailyInInterval();
 
@@ -1520,7 +1520,7 @@ class ConstraintStudentsSetMaxHoursDailyInInterval: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursDailyInInterval)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	/**
 	The students set name
@@ -1540,8 +1540,8 @@ public:
 	//int subgroups[MAX_SUBGROUPS_PER_CONSTRAINT];
 	QList<int> iSubgroupsList;
 
-	int startHour;
-	int endHour;
+	int startHour=0;
+	int endHour=0;
 
 	ConstraintStudentsSetMaxHoursDailyInInterval();
 
@@ -1582,10 +1582,10 @@ class ConstraintStudentsMaxHoursDailyInInterval: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursDailyInInterval)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
-	int startHour;
-	int endHour;
+	int startHour=0;
+	int endHour=0;
 
 	ConstraintStudentsMaxHoursDailyInInterval();
 
@@ -1633,7 +1633,7 @@ public:
 	/**
 	The maximum hours continuously
 	*/
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 
 	ConstraintTeachersMaxHoursContinuously();
 
@@ -1677,7 +1677,7 @@ public:
 	/**
 	The maximum hours continuously
 	*/
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 	
 	QString teacherName;
 	
@@ -1725,7 +1725,7 @@ public:
 	/**
 	The maximum hours continuously
 	*/
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 	
 	QString activityTagName;
 	
@@ -1775,7 +1775,7 @@ public:
 	/**
 	The maximum hours continuously
 	*/
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 	
 	QString teacherName;
 	
@@ -1835,7 +1835,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
 	/**
 	The teacher's name
@@ -1889,7 +1889,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
 	ConstraintTeachersMaxDaysPerWeek();
 
@@ -1930,7 +1930,7 @@ class ConstraintTeacherMinDaysPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinDaysPerWeek)
 
 public:
-	int minDaysPerWeek;
+	int minDaysPerWeek=0;
 
 	/**
 	The teacher's name
@@ -1981,7 +1981,7 @@ class ConstraintTeachersMinDaysPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinDaysPerWeek)
 
 public:
-	int minDaysPerWeek;
+	int minDaysPerWeek=0;
 
 	ConstraintTeachersMinDaysPerWeek();
 
@@ -2075,7 +2075,7 @@ class ConstraintStudentsMaxGapsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxGapsPerWeek)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintStudentsMaxGapsPerWeek();
 
@@ -2121,7 +2121,7 @@ class ConstraintStudentsSetMaxGapsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxGapsPerWeek)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	/**
 	The name of the students set for this constraint
@@ -2179,7 +2179,7 @@ class ConstraintTeachersMaxGapsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxGapsPerWeek)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintTeachersMaxGapsPerWeek();
 
@@ -2220,7 +2220,7 @@ class ConstraintTeacherMaxGapsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxGapsPerWeek)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 	
 	QString teacherName;
 	
@@ -2265,7 +2265,7 @@ class ConstraintTeachersMaxGapsPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxGapsPerDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintTeachersMaxGapsPerDay();
 
@@ -2306,7 +2306,7 @@ class ConstraintTeacherMaxGapsPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxGapsPerDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 	
 	QString teacherName;
 	
@@ -2351,7 +2351,7 @@ class ConstraintTeachersMaxGapsPerMorningAndAfternoon: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxGapsPerMorningAndAfternoon)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintTeachersMaxGapsPerMorningAndAfternoon();
 
@@ -2392,7 +2392,7 @@ class ConstraintTeacherMaxGapsPerMorningAndAfternoon: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxGapsPerMorningAndAfternoon)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 	
 	QString teacherName;
 	
@@ -2446,7 +2446,7 @@ class ConstraintStudentsEarlyMaxBeginningsAtSecondHour: public TimeConstraint{
 
 public:
 
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	ConstraintStudentsEarlyMaxBeginningsAtSecondHour();
 
@@ -2487,7 +2487,7 @@ class ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour: public TimeConstraint
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetEarlyMaxBeginningsAtSecondHour)
 
 public:
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	/**
 	The name of the students
@@ -2544,7 +2544,7 @@ class ConstraintStudentsMaxHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursDaily)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	ConstraintStudentsMaxHoursDaily();
 
@@ -2585,7 +2585,7 @@ class ConstraintStudentsSetMaxHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursDaily)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	/**
 	The students set name
@@ -2644,7 +2644,7 @@ class ConstraintStudentsMaxHoursContinuously: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursContinuously)
 
 public:
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 
 	ConstraintStudentsMaxHoursContinuously();
 
@@ -2685,7 +2685,7 @@ class ConstraintStudentsSetMaxHoursContinuously: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursContinuously)
 
 public:
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 
 	/**
 	The students set name
@@ -2744,7 +2744,7 @@ class ConstraintStudentsActivityTagMaxHoursContinuously: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsActivityTagMaxHoursContinuously)
 
 public:
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 	
 	QString activityTagName;
 	
@@ -2791,7 +2791,7 @@ class ConstraintStudentsSetActivityTagMaxHoursContinuously: public TimeConstrain
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetActivityTagMaxHoursContinuously)
 
 public:
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 
 	/**
 	The students set name
@@ -2856,9 +2856,9 @@ class ConstraintStudentsMinHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinHoursDaily)
 
 public:
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
-	bool allowEmptyDays;
+	bool allowEmptyDays=false;
 
 	ConstraintStudentsMinHoursDaily();
 
@@ -2899,14 +2899,14 @@ class ConstraintStudentsSetMinHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinHoursDaily)
 
 public:
-	int minHoursDaily;
+	int minHoursDaily=0;
 
 	/**
 	The students set name
 	*/
 	QString students;
 	
-	bool allowEmptyDays;
+	bool allowEmptyDays=false;
 
 	//internal variables
 
@@ -2970,19 +2970,19 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	/**
 	The preferred day. If -1, then the user does not care about the day.
 	*/
-	int day;
+	int day=0;
 
 	/**
 	The preferred hour. If -1, then the user does not care about the hour.
 	*/
-	int hour;
+	int hour=0;
 
-	bool permanentlyLocked; //if this is true, then this activity cannot be unlocked from the timetable view form
+	bool permanentlyLocked=false; //if this is true, then this activity cannot be unlocked from the timetable view form
 
 	//internal variables
 	/**
@@ -3042,12 +3042,12 @@ public:
 	/**
 	Activity id
 	*/
-	int p_activityId;
+	int p_activityId=0;
 
 	/**
 	The number of preferred times
 	*/
-	int p_nPreferredTimeSlots_L;
+	int p_nPreferredTimeSlots_L=0;
 
 	/**
 	The preferred days. If -1, then the user does not care about the day.
@@ -3110,12 +3110,12 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	/**
 	The number of preferred times
 	*/
-	int nPreferredStartingTimes_L;
+	int nPreferredStartingTimes_L=0;
 
 	/**
 	The preferred days. If -1, then the user does not care about the day.
@@ -3202,12 +3202,12 @@ public:
 	*/
 	QString p_activityTagName;
 
-	int duration; //if -1, neglected. Otherwise, >=1.
+	int duration=0; //if -1, neglected. Otherwise, >=1.
 
 	/**
 	The number of preferred times
 	*/
-	int p_nPreferredTimeSlots_L;
+	int p_nPreferredTimeSlots_L=0;
 
 	/**
 	The preferred days. If -1, then the user does not care about the day.
@@ -3276,7 +3276,7 @@ class ConstraintSubactivitiesPreferredTimeSlots: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintSubactivitiesPreferredTimeSlots)
 
 public:
-	int componentNumber;
+	int componentNumber=0;
 
 	/**
 	The teacher. If void, all teachers.
@@ -3298,12 +3298,12 @@ public:
 	*/
 	QString p_activityTagName;
 
-	int duration; //if -1, neglected. Otherwise, >=1.
+	int duration=0; //if -1, neglected. Otherwise, >=1.
 
 	/**
 	The number of preferred times
 	*/
-	int p_nPreferredTimeSlots_L;
+	int p_nPreferredTimeSlots_L=0;
 
 	/**
 	The preferred days. If -1, then the user does not care about the day.
@@ -3392,12 +3392,12 @@ public:
 	*/
 	QString activityTagName;
 
-	int duration; //if -1, neglected. Otherwise, >=1.
+	int duration=0; //if -1, neglected. Otherwise, >=1.
 
 	/**
 	The number of preferred times
 	*/
-	int nPreferredStartingTimes_L;
+	int nPreferredStartingTimes_L=0;
 
 	/**
 	The preferred days. If -1, then the user does not care about the day.
@@ -3466,7 +3466,7 @@ class ConstraintSubactivitiesPreferredStartingTimes: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintSubactivitiesPreferredStartingTimes)
 
 public:
-	int componentNumber;
+	int componentNumber=0;
 
 	/**
 	The teacher. If void, all teachers.
@@ -3488,12 +3488,12 @@ public:
 	*/
 	QString activityTagName;
 
-	int duration; //if -1, neglected. Otherwise, >=1.
+	int duration=0; //if -1, neglected. Otherwise, >=1.
 
 	/**
 	The number of preferred times
 	*/
-	int nPreferredStartingTimes_L;
+	int nPreferredStartingTimes_L=0;
 
 	/**
 	The preferred days. If -1, then the user does not care about the day.
@@ -3563,7 +3563,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -3635,7 +3635,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -3707,12 +3707,12 @@ public:
 	/**
 	First activity id
 	*/
-	int firstActivityId;
+	int firstActivityId=0;
 
 	/**
 	Second activity id
 	*/
-	int secondActivityId;
+	int secondActivityId=0;
 
 	//internal variables
 	/**
@@ -3767,12 +3767,12 @@ public:
 	/**
 	First activity id
 	*/
-	int firstActivityId;
+	int firstActivityId=0;
 
 	/**
 	Second activity id
 	*/
-	int secondActivityId;
+	int secondActivityId=0;
 
 	//internal variables
 	/**
@@ -3827,14 +3827,14 @@ public:
 	/**
 	First activity id
 	*/
-	int firstActivityId;
+	int firstActivityId=0;
 
 	/**
 	Second activity id
 	*/
-	int secondActivityId;
+	int secondActivityId=0;
 
-	int thirdActivityId;
+	int thirdActivityId=0;
 
 	//internal variables
 	/**
@@ -3891,12 +3891,12 @@ public:
 	/**
 	First activity id
 	*/
-	int firstActivityId;
+	int firstActivityId=0;
 
 	/**
 	Second activity id
 	*/
-	int secondActivityId;
+	int secondActivityId=0;
 
 	//internal variables
 	/**
@@ -4007,12 +4007,12 @@ public:
 	/**
 	First activity id
 	*/
-	int firstActivityId;
+	int firstActivityId=0;
 
 	/**
 	Second activity id
 	*/
-	int secondActivityId;
+	int secondActivityId=0;
 
 	//internal variables
 	/**
@@ -4067,7 +4067,7 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	//internal variables
 	/**
@@ -4117,9 +4117,9 @@ public:
 	/**
 	The minimum hours daily
 	*/
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
-	bool allowEmptyDays;
+	bool allowEmptyDays=false;
 
 	ConstraintTeachersMinHoursDaily();
 
@@ -4163,13 +4163,13 @@ public:
 	/**
 	The minimum hours daily
 	*/
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
 	QString teacherName;
 	
 	int teacher_ID;
 	
-	bool allowEmptyDays;
+	bool allowEmptyDays=false;
 
 	ConstraintTeacherMinHoursDaily();
 
@@ -4213,11 +4213,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 	
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	/**
 	The teacher's name
@@ -4271,11 +4271,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 	
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	ConstraintTeachersIntervalMaxDaysPerWeek();
 
@@ -4319,11 +4319,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 	
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	/**
 	The name of the students set for this constraint
@@ -4384,11 +4384,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 	
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	ConstraintStudentsIntervalMaxDaysPerWeek();
 
@@ -4505,7 +4505,7 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	//internal variables
 	/**
@@ -4629,7 +4629,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 	
 	QString activityTagName;
 	
@@ -4679,7 +4679,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 	
 	QString teacherName;
 	
@@ -4730,7 +4730,7 @@ class ConstraintStudentsActivityTagMaxHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsActivityTagMaxHoursDaily)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 	
 	QString activityTagName;
 	
@@ -4777,7 +4777,7 @@ class ConstraintStudentsSetActivityTagMaxHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetActivityTagMaxHoursDaily)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	/**
 	The students set name
@@ -4845,9 +4845,9 @@ public:
 	/**
 	The minimum hours daily
 	*/
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
-	int minDaysWithTag;
+	int minDaysWithTag=0;
 	
 	QString activityTagName;
 	
@@ -4897,9 +4897,9 @@ public:
 	/**
 	The minimum hours daily
 	*/
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
-	int minDaysWithTag;
+	int minDaysWithTag=0;
 	
 	QString teacherName;
 	
@@ -4950,9 +4950,9 @@ class ConstraintStudentsActivityTagMinHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsActivityTagMinHoursDaily)
 
 public:
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
-	int minDaysWithTag;
+	int minDaysWithTag=0;
 	
 	QString activityTagName;
 	
@@ -4999,9 +4999,9 @@ class ConstraintStudentsSetActivityTagMinHoursDaily: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetActivityTagMinHoursDaily)
 
 public:
-	int minHoursDaily;
+	int minHoursDaily=0;
 	
-	int minDaysWithTag;
+	int minDaysWithTag=0;
 
 	/**
 	The students set name
@@ -5066,7 +5066,7 @@ class ConstraintStudentsMaxGapsPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxGapsPerDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintStudentsMaxGapsPerDay();
 
@@ -5107,7 +5107,7 @@ class ConstraintStudentsSetMaxGapsPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxGapsPerDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	/**
 	The name of the students set for this constraint
@@ -5172,7 +5172,7 @@ public:
 	QList<int> selectedDays;
 	QList<int> selectedHours;
 	
-	int maxOccupiedTimeSlots;
+	int maxOccupiedTimeSlots=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5227,7 +5227,7 @@ public:
 	QList<int> selectedDays;
 	QList<int> selectedHours;
 	
-	int minOccupiedTimeSlots;
+	int minOccupiedTimeSlots=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5282,7 +5282,7 @@ public:
 	QList<int> selectedDays;
 	QList<int> selectedHours;
 	
-	int maxSimultaneous;
+	int maxSimultaneous=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5337,9 +5337,9 @@ public:
 	QList<int> selectedDays;
 	QList<int> selectedHours;
 	
-	int minSimultaneous;
+	int minSimultaneous=0;
 	
-	bool allowEmptySlots;
+	bool allowEmptySlots=false;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5394,7 +5394,7 @@ public:
 	QList<int> selectedDays;
 	QList<int> selectedHours;
 
-	int maxActivities;
+	int maxActivities=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5446,7 +5446,7 @@ public:
 
 	QSet<int> activitiesIdsSet;
 
-	int maxActivitiesInATerm;
+	int maxActivitiesInATerm=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5498,7 +5498,7 @@ public:
 
 	QSet<int> activitiesIdsSet;
 
-	int maxOccupiedTerms;
+	int maxOccupiedTerms=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -5549,7 +5549,7 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 	
 	/**
 	The name of the students set for this constraint
@@ -5610,7 +5610,7 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 	
 	ConstraintStudentsMaxDaysPerWeek();
 
@@ -5654,9 +5654,9 @@ public:
 	/**
 	The maximum span daily
 	*/
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 	
-	bool allowOneDayExceptionPlusOne;
+	bool allowOneDayExceptionPlusOne=false;
 	
 	QString teacherName;
 	
@@ -5704,9 +5704,9 @@ public:
 	/**
 	The maximum span daily
 	*/
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 	
-	bool allowOneDayExceptionPlusOne;
+	bool allowOneDayExceptionPlusOne=false;
 
 	ConstraintTeachersMaxSpanPerDay();
 
@@ -5747,9 +5747,9 @@ class ConstraintTeacherMinRestingHours: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinRestingHours)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 	
-	bool circular;
+	bool circular=false;
 	
 	QString teacherName;
 	
@@ -5794,9 +5794,9 @@ class ConstraintTeachersMinRestingHours: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinRestingHours)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 	
-	bool circular;
+	bool circular=false;
 	
 	ConstraintTeachersMinRestingHours();
 
@@ -5837,7 +5837,7 @@ class ConstraintStudentsSetMaxSpanPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxSpanPerDay)
 
 public:
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 	
 	/**
 	The name of the students set for this constraint
@@ -5895,7 +5895,7 @@ class ConstraintStudentsMaxSpanPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSpanPerDay)
 
 public:
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 	
 	ConstraintStudentsMaxSpanPerDay();
 
@@ -5936,9 +5936,9 @@ class ConstraintStudentsSetMinRestingHours: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinRestingHours)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 	
-	bool circular;
+	bool circular=false;
 	
 	/**
 	The name of the students set for this constraint
@@ -5996,9 +5996,9 @@ class ConstraintStudentsMinRestingHours: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinRestingHours)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 	
-	bool circular;
+	bool circular=false;
 	
 	ConstraintStudentsMinRestingHours();
 
@@ -6039,7 +6039,7 @@ class ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTags: public TimeC
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTags)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString students;
 	
@@ -6092,7 +6092,7 @@ class ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTags: public TimeCons
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTags)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString firstActivityTag;
 	QString secondActivityTag;
@@ -6143,7 +6143,7 @@ class ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTags: public TimeConst
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTags)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString teacher;
 	
@@ -6196,7 +6196,7 @@ class ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTags: public TimeCons
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTags)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString firstActivityTag;
 	QString secondActivityTag;
@@ -6247,7 +6247,7 @@ class ConstraintStudentsSetMinGapsBetweenActivityTag: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinGapsBetweenActivityTag)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString students;
 	
@@ -6298,7 +6298,7 @@ class ConstraintStudentsMinGapsBetweenActivityTag: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenActivityTag)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString activityTag;
 
@@ -6347,7 +6347,7 @@ class ConstraintTeacherMinGapsBetweenActivityTag: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinGapsBetweenActivityTag)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString teacher;
 	
@@ -6398,7 +6398,7 @@ class ConstraintTeachersMinGapsBetweenActivityTag: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenActivityTag)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString activityTag;
 
@@ -6447,7 +6447,7 @@ class ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay: pu
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString students;
 	
@@ -6500,7 +6500,7 @@ class ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay: publi
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString firstActivityTag;
 	QString secondActivityTag;
@@ -6551,7 +6551,7 @@ class ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay: public
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString teacher;
 	
@@ -6604,7 +6604,7 @@ class ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay: publi
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString firstActivityTag;
 	QString secondActivityTag;
@@ -6655,7 +6655,7 @@ class ConstraintStudentsSetMinGapsBetweenActivityTagPerRealDay: public TimeConst
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinGapsBetweenActivityTagPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString students;
 	
@@ -6706,7 +6706,7 @@ class ConstraintStudentsMinGapsBetweenActivityTagPerRealDay: public TimeConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenActivityTagPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString activityTag;
 
@@ -6755,7 +6755,7 @@ class ConstraintTeacherMinGapsBetweenActivityTagPerRealDay: public TimeConstrain
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinGapsBetweenActivityTagPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString teacher;
 	
@@ -6806,7 +6806,7 @@ class ConstraintTeachersMinGapsBetweenActivityTagPerRealDay: public TimeConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenActivityTagPerRealDay)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString activityTag;
 
@@ -6855,7 +6855,7 @@ class ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorning
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString students;
 	
@@ -6908,7 +6908,7 @@ class ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAnd
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString firstActivityTag;
 	QString secondActivityTag;
@@ -6959,7 +6959,7 @@ class ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndA
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString teacher;
 	
@@ -7012,7 +7012,7 @@ class ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAnd
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenOrderedPairOfActivityTagsBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString firstActivityTag;
 	QString secondActivityTag;
@@ -7063,7 +7063,7 @@ class ConstraintStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon: 
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinGapsBetweenActivityTagBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString students;
 	
@@ -7114,7 +7114,7 @@ class ConstraintStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon: pub
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinGapsBetweenActivityTagBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString activityTag;
 
@@ -7163,7 +7163,7 @@ class ConstraintTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon: publ
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinGapsBetweenActivityTagBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString teacher;
 	
@@ -7214,7 +7214,7 @@ class ConstraintTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon: pub
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinGapsBetweenActivityTagBetweenMorningAndAfternoon)
 
 public:
-	int minGaps;
+	int minGaps=0;
 
 	QString activityTag;
 
@@ -7267,7 +7267,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	ConstraintTeachersMaxHoursDailyRealDays();
 
@@ -7311,7 +7311,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	QString teacherName;
 
@@ -7365,7 +7365,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
 	/**
 	The teacher's name
@@ -7419,7 +7419,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
 	ConstraintTeachersMaxRealDaysPerWeek();
 
@@ -7460,7 +7460,7 @@ class ConstraintTeacherMinRealDaysPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinRealDaysPerWeek)
 
 public:
-	int minDaysPerWeek;
+	int minDaysPerWeek=0;
 
 	/**
 	The teacher's name
@@ -7511,7 +7511,7 @@ class ConstraintTeachersMinRealDaysPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinRealDaysPerWeek)
 
 public:
-	int minDaysPerWeek;
+	int minDaysPerWeek=0;
 
 	ConstraintTeachersMinRealDaysPerWeek();
 
@@ -7552,9 +7552,9 @@ class ConstraintTeachersMaxGapsPerRealDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxGapsPerRealDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
-	bool allowOneDayExceptionPlusOne;
+	bool allowOneDayExceptionPlusOne=false;
 
 	ConstraintTeachersMaxGapsPerRealDay();
 
@@ -7595,9 +7595,9 @@ class ConstraintTeacherMaxGapsPerRealDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxGapsPerRealDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
-	bool allowOneDayExceptionPlusOne;
+	bool allowOneDayExceptionPlusOne=false;
 
 	QString teacherName;
 
@@ -7642,7 +7642,7 @@ class ConstraintStudentsMaxHoursDailyRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursDailyRealDays)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	ConstraintStudentsMaxHoursDailyRealDays();
 
@@ -7683,7 +7683,7 @@ class ConstraintStudentsSetMaxHoursDailyRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursDailyRealDays)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	/**
 	The students set name
@@ -7745,9 +7745,9 @@ public:
 	/**
 	The minimum hours per morning
 	*/
-	int minHoursPerMorning;
+	int minHoursPerMorning=0;
 
-	bool allowEmptyMornings;
+	bool allowEmptyMornings=false;
 
 	ConstraintTeachersMinHoursPerMorning();
 
@@ -7791,13 +7791,13 @@ public:
 	/**
 	The minimum hours per morning
 	*/
-	int minHoursPerMorning;
+	int minHoursPerMorning=0;
 
 	QString teacherName;
 
 	int teacher_ID;
 
-	bool allowEmptyMornings;
+	bool allowEmptyMornings=false;
 
 	ConstraintTeacherMinHoursPerMorning();
 
@@ -7841,9 +7841,9 @@ public:
 	/**
 	The minimum hours daily
 	*/
-	int minHoursDaily;
+	int minHoursDaily=0;
 
-	bool allowEmptyDays;
+	bool allowEmptyDays=false;
 
 	ConstraintTeachersMinHoursDailyRealDays();
 
@@ -7887,13 +7887,13 @@ public:
 	/**
 	The minimum hours daily
 	*/
-	int minHoursDaily;
+	int minHoursDaily=0;
 
 	QString teacherName;
 
 	int teacher_ID;
 
-	bool allowEmptyDays;
+	bool allowEmptyDays=false;
 
 	ConstraintTeacherMinHoursDailyRealDays();
 
@@ -7938,11 +7938,11 @@ public:
 	/**
 	The number of maximum allowed working days per week (mornings)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	/**
 	The teacher's name
@@ -7996,11 +7996,11 @@ public:
 	/**
 	The number of maximum allowed working days per week (mornings)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	ConstraintTeachersMorningIntervalMaxDaysPerWeek();
 
@@ -8045,11 +8045,11 @@ public:
 	/**
 	The number of maximum allowed working days per week (afternoons)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	/**
 	The teacher's name
@@ -8103,11 +8103,11 @@ public:
 	/**
 	The number of maximum allowed working days per week (afternoons)
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	ConstraintTeachersAfternoonIntervalMaxDaysPerWeek();
 
@@ -8151,7 +8151,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	QString activityTagName;
 
@@ -8201,7 +8201,7 @@ public:
 	/**
 	The maximum hours daily
 	*/
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	QString teacherName;
 
@@ -8252,7 +8252,7 @@ class ConstraintStudentsActivityTagMaxHoursDailyRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsActivityTagMaxHoursDailyRealDays)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	QString activityTagName;
 
@@ -8299,7 +8299,7 @@ class ConstraintStudentsSetActivityTagMaxHoursDailyRealDays: public TimeConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetActivityTagMaxHoursDailyRealDays)
 
 public:
-	int maxHoursDaily;
+	int maxHoursDaily=0;
 
 	/**
 	The students set name
@@ -8364,7 +8364,7 @@ class ConstraintStudentsMaxGapsPerRealDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxGapsPerRealDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintStudentsMaxGapsPerRealDay();
 
@@ -8405,7 +8405,7 @@ class ConstraintStudentsSetMaxGapsPerRealDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxGapsPerRealDay)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	/**
 	The name of the students set for this constraint
@@ -8466,7 +8466,7 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
 	/**
 	The name of the students set for this constraint
@@ -8527,7 +8527,7 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
 	ConstraintStudentsMaxRealDaysPerWeek();
 
@@ -8571,9 +8571,9 @@ public:
 	/**
 	The maximum span daily
 	*/
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 
-	bool allowOneDayExceptionPlusOne;
+	bool allowOneDayExceptionPlusOne=false;
 
 	QString teacherName;
 
@@ -8621,9 +8621,9 @@ public:
 	/**
 	The maximum span daily
 	*/
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 
-	bool allowOneDayExceptionPlusOne;
+	bool allowOneDayExceptionPlusOne=false;
 
 	ConstraintTeachersMaxSpanPerRealDay();
 
@@ -8664,7 +8664,7 @@ class ConstraintStudentsSetMaxSpanPerRealDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxSpanPerRealDay)
 
 public:
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 
 	/**
 	The name of the students set for this constraint
@@ -8722,7 +8722,7 @@ class ConstraintStudentsMaxSpanPerRealDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSpanPerRealDay)
 
 public:
-	int maxSpanPerDay;
+	int maxSpanPerDay=0;
 
 	ConstraintStudentsMaxSpanPerRealDay();
 
@@ -8766,7 +8766,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxAfternoonsPerWeek;
+	int maxAfternoonsPerWeek=0;
 
 	/**
 	The teacher's name
@@ -8820,7 +8820,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxAfternoonsPerWeek;
+	int maxAfternoonsPerWeek=0;
 
 	ConstraintTeachersMaxAfternoonsPerWeek();
 
@@ -8864,7 +8864,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxMorningsPerWeek;
+	int maxMorningsPerWeek=0;
 
 	/**
 	The teacher's name
@@ -8918,7 +8918,7 @@ public:
 	/**
 	The number of maximum allowed working days per week (-1 for don't care)
 	*/
-	int maxMorningsPerWeek;
+	int maxMorningsPerWeek=0;
 
 	ConstraintTeachersMaxMorningsPerWeek();
 
@@ -8959,7 +8959,6 @@ class ConstraintTeacherMaxActivityTagsPerDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxActivityTagsPerDayFromSet)
 
 public:
-
 	/**
 	The teacher's name
 	*/
@@ -8970,7 +8969,7 @@ public:
 	*/
 	int teacher_ID;
 	
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -9015,8 +9014,7 @@ class ConstraintTeachersMaxActivityTagsPerDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxActivityTagsPerDayFromSet)
 
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -9061,7 +9059,7 @@ class ConstraintTeacherMinMorningsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinMorningsPerWeek)
 
 public:
-	int minMorningsPerWeek;
+	int minMorningsPerWeek=0;
 
 	/**
 	The teacher's name
@@ -9112,7 +9110,7 @@ class ConstraintTeachersMinMorningsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinMorningsPerWeek)
 
 public:
-	int minMorningsPerWeek;
+	int minMorningsPerWeek=0;
 
 	ConstraintTeachersMinMorningsPerWeek();
 
@@ -9153,7 +9151,7 @@ class ConstraintTeacherMinAfternoonsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinAfternoonsPerWeek)
 
 public:
-	int minAfternoonsPerWeek;
+	int minAfternoonsPerWeek=0;
 
 	/**
 	The teacher's name
@@ -9204,7 +9202,7 @@ class ConstraintTeachersMinAfternoonsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinAfternoonsPerWeek)
 
 public:
-	int minAfternoonsPerWeek;
+	int minAfternoonsPerWeek=0;
 
 	ConstraintTeachersMinAfternoonsPerWeek();
 
@@ -9421,8 +9419,7 @@ class ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour: public TimeCon
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour)
 
 public:
-
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	ConstraintTeachersAfternoonsEarlyMaxBeginningsAtSecondHour();
 
@@ -9463,7 +9460,7 @@ class ConstraintTeacherAfternoonsEarlyMaxBeginningsAtSecondHour: public TimeCons
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherAfternoonsEarlyMaxBeginningsAtSecondHour)
 
 public:
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	QString teacherName;
 
@@ -9509,8 +9506,7 @@ class ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour: public TimeConst
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour)
 
 public:
-
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	ConstraintTeachersMorningsEarlyMaxBeginningsAtSecondHour();
 
@@ -9551,7 +9547,7 @@ class ConstraintTeacherMorningsEarlyMaxBeginningsAtSecondHour: public TimeConstr
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMorningsEarlyMaxBeginningsAtSecondHour)
 
 public:
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	QString teacherName;
 
@@ -9598,9 +9594,9 @@ class ConstraintStudentsMinHoursPerMorning: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinHoursPerMorning)
 
 public:
-	int minHoursPerMorning;
+	int minHoursPerMorning=0;
 
-	bool allowEmptyMornings;
+	bool allowEmptyMornings=false;
 
 	ConstraintStudentsMinHoursPerMorning();
 
@@ -9641,14 +9637,14 @@ class ConstraintStudentsSetMinHoursPerMorning: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinHoursPerMorning)
 
 public:
-	int minHoursPerMorning;
+	int minHoursPerMorning=0;
 
 	/**
 	The students set name
 	*/
 	QString students;
 
-	bool allowEmptyMornings;
+	bool allowEmptyMornings=false;
 
 	//internal variables
 
@@ -9785,7 +9781,7 @@ class ConstraintStudentsMaxAfternoonsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxAfternoonsPerWeek)
 
 public:
-	int maxAfternoonsPerWeek;
+	int maxAfternoonsPerWeek=0;
 
 	ConstraintStudentsMaxAfternoonsPerWeek();
 
@@ -9826,7 +9822,7 @@ class ConstraintStudentsSetMaxAfternoonsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxAfternoonsPerWeek)
 
 public:
-	int maxAfternoonsPerWeek;
+	int maxAfternoonsPerWeek=0;
 
 	QString students;
 
@@ -9871,7 +9867,7 @@ class ConstraintStudentsMaxMorningsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxMorningsPerWeek)
 
 public:
-	int maxMorningsPerWeek;
+	int maxMorningsPerWeek=0;
 
 	ConstraintStudentsMaxMorningsPerWeek();
 
@@ -9912,7 +9908,7 @@ class ConstraintStudentsSetMaxMorningsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxMorningsPerWeek)
 
 public:
-	int maxMorningsPerWeek;
+	int maxMorningsPerWeek=0;
 
 	QString students;
 
@@ -9958,7 +9954,7 @@ class ConstraintStudentsMinAfternoonsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinAfternoonsPerWeek)
 
 public:
-	int minAfternoonsPerWeek;
+	int minAfternoonsPerWeek=0;
 
 	ConstraintStudentsMinAfternoonsPerWeek();
 
@@ -9999,7 +9995,7 @@ class ConstraintStudentsSetMinAfternoonsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinAfternoonsPerWeek)
 
 public:
-	int minAfternoonsPerWeek;
+	int minAfternoonsPerWeek=0;
 
 	QString students;
 
@@ -10044,7 +10040,7 @@ class ConstraintStudentsMinMorningsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinMorningsPerWeek)
 
 public:
-	int minMorningsPerWeek;
+	int minMorningsPerWeek=0;
 
 	ConstraintStudentsMinMorningsPerWeek();
 
@@ -10085,7 +10081,7 @@ class ConstraintStudentsSetMinMorningsPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinMorningsPerWeek)
 
 public:
-	int minMorningsPerWeek;
+	int minMorningsPerWeek=0;
 
 	QString students;
 
@@ -10134,11 +10130,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	/**
 	The name of the students set for this constraint
@@ -10199,12 +10195,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
-
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	ConstraintStudentsMorningIntervalMaxDaysPerWeek();
 
@@ -10248,11 +10243,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	/**
 	The name of the students set for this constraint
@@ -10313,11 +10308,11 @@ public:
 	/**
 	The number of maximum allowed working days per week
 	*/
-	int maxDaysPerWeek;
+	int maxDaysPerWeek=0;
 
-	int startHour;
+	int startHour=0;
 
-	int endHour; //might be = to gt.rules.nHoursPerDay
+	int endHour=0; //might be = to gt.rules.nHoursPerDay
 
 	ConstraintStudentsAfternoonIntervalMaxDaysPerWeek();
 
@@ -10359,7 +10354,7 @@ class ConstraintTeacherMaxHoursPerAllAfternoons: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxHoursPerAllAfternoons)
 
 public:
-	int maxHoursPerAllAfternoons;
+	int maxHoursPerAllAfternoons=0;
 
 	QString teacherName;
 
@@ -10404,7 +10399,7 @@ class ConstraintTeachersMaxHoursPerAllAfternoons: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxHoursPerAllAfternoons)
 
 public:
-	int maxHoursPerAllAfternoons;
+	int maxHoursPerAllAfternoons=0;
 
 	ConstraintTeachersMaxHoursPerAllAfternoons();
 
@@ -10446,7 +10441,7 @@ class ConstraintStudentsSetMaxHoursPerAllAfternoons: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursPerAllAfternoons)
 
 public:
-	int maxHoursPerAllAfternoons;
+	int maxHoursPerAllAfternoons=0;
 
 	QString students;
 
@@ -10491,7 +10486,7 @@ class ConstraintStudentsMaxHoursPerAllAfternoons: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursPerAllAfternoons)
 
 public:
-	int maxHoursPerAllAfternoons;
+	int maxHoursPerAllAfternoons=0;
 
 	ConstraintStudentsMaxHoursPerAllAfternoons();
 
@@ -10532,7 +10527,7 @@ class ConstraintTeacherMinRestingHoursBetweenMorningAndAfternoon: public TimeCon
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMinRestingHoursBetweenMorningAndAfternoon)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 
 	QString teacherName;
 
@@ -10577,7 +10572,7 @@ class ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon: public TimeCo
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 
 	ConstraintTeachersMinRestingHoursBetweenMorningAndAfternoon();
 
@@ -10618,7 +10613,7 @@ class ConstraintStudentsSetMinRestingHoursBetweenMorningAndAfternoon: public Tim
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinRestingHoursBetweenMorningAndAfternoon)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 
 	/**
 	The name of the students set for this constraint
@@ -10676,7 +10671,7 @@ class ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon: public TimeCo
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon)
 
 public:
-	int minRestingHours;
+	int minRestingHours=0;
 
 	ConstraintStudentsMinRestingHoursBetweenMorningAndAfternoon();
 
@@ -10717,8 +10712,7 @@ class ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour: public TimeCon
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour)
 
 public:
-
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	ConstraintStudentsAfternoonsEarlyMaxBeginningsAtSecondHour();
 
@@ -10759,7 +10753,7 @@ class ConstraintStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour: public Time
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetAfternoonsEarlyMaxBeginningsAtSecondHour)
 
 public:
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	/**
 	The name of the students
@@ -10817,7 +10811,7 @@ class ConstraintStudentsMorningsEarlyMaxBeginningsAtSecondHour: public TimeConst
 
 public:
 
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	ConstraintStudentsMorningsEarlyMaxBeginningsAtSecondHour();
 
@@ -10858,7 +10852,7 @@ class ConstraintStudentsSetMorningsEarlyMaxBeginningsAtSecondHour: public TimeCo
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMorningsEarlyMaxBeginningsAtSecondHour)
 
 public:
-	int maxBeginningsAtSecondHour;
+	int maxBeginningsAtSecondHour=0;
 
 	/**
 	The name of the students
@@ -10916,7 +10910,7 @@ class ConstraintTeachersMaxGapsPerWeekForRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxGapsPerWeekForRealDays)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintTeachersMaxGapsPerWeekForRealDays();
 
@@ -10957,7 +10951,7 @@ class ConstraintTeacherMaxGapsPerWeekForRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxGapsPerWeekForRealDays)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	QString teacherName;
 
@@ -11002,7 +10996,7 @@ class ConstraintStudentsMaxGapsPerWeekForRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxGapsPerWeekForRealDays)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	ConstraintStudentsMaxGapsPerWeekForRealDays();
 
@@ -11043,7 +11037,7 @@ class ConstraintStudentsSetMaxGapsPerWeekForRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxGapsPerWeekForRealDays)
 
 public:
-	int maxGaps;
+	int maxGaps=0;
 
 	/**
 	The name of the students set for this constraint
@@ -11292,12 +11286,12 @@ class ConstraintMinHalfDaysBetweenActivities: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintMinHalfDaysBetweenActivities)
 
 public:
-	bool consecutiveIfSameDay;
+	bool consecutiveIfSameDay=false;
 
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -11310,7 +11304,7 @@ public:
 	/**
 	The number of minimum days between each 2 activities
 	*/
-	int minDays;
+	int minDays=0;
 
 	//internal structure (redundant)
 
@@ -11381,12 +11375,12 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	/**
 	The preferred day.
 	*/
-	int day;
+	int day=0;
 
 	//bool permanentlyLocked; //if this is true, then this activity cannot be unlocked from the timetable view form
 
@@ -11444,9 +11438,9 @@ public:
 
 	QSet<int> activitiesIdsSet;
 
-	int minActivitiesInATerm;
+	int minActivitiesInATerm=0;
 	
-	bool allowEmptyTerms;
+	bool allowEmptyTerms=false;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -11497,7 +11491,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -11509,7 +11503,7 @@ public:
 	/**
 	The number of maximum terms between each 2 activities
 	*/
-	int maxTerms;
+	int maxTerms=0;
 
 	//internal structure (redundant)
 
@@ -11570,7 +11564,6 @@ class ConstraintStudentsSetMaxActivityTagsPerDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxActivityTagsPerDayFromSet)
 
 public:
-
 	/**
 	The name of the students
 	*/
@@ -11581,7 +11574,7 @@ public:
 	*/
 	QList<int> iSubgroupsList;
 
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -11626,8 +11619,7 @@ class ConstraintStudentsMaxActivityTagsPerDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxActivityTagsPerDayFromSet)
 
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -11672,7 +11664,6 @@ class ConstraintTeacherMaxActivityTagsPerRealDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxActivityTagsPerRealDayFromSet)
 
 public:
-
 	/**
 	The teacher's name
 	*/
@@ -11683,7 +11674,7 @@ public:
 	*/
 	int teacher_ID;
 
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -11728,8 +11719,7 @@ class ConstraintTeachersMaxActivityTagsPerRealDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxActivityTagsPerRealDayFromSet)
 
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -11774,7 +11764,6 @@ class ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet: public TimeConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxActivityTagsPerRealDayFromSet)
 
 public:
-
 	/**
 	The name of the students
 	*/
@@ -11785,7 +11774,7 @@ public:
 	*/
 	QList<int> iSubgroupsList;
 
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -11830,8 +11819,7 @@ class ConstraintStudentsMaxActivityTagsPerRealDayFromSet: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxActivityTagsPerRealDayFromSet)
 
 public:
-
-	int maxTags;
+	int maxTags=0;
 	
 	QList<QString> tagsList;
 	
@@ -11879,7 +11867,7 @@ public:
 	/**
 	The number of activities involved in this constraint
 	*/
-	int n_activities;
+	int n_activities=0;
 
 	/**
 	The activities involved in this constraint (id-s)
@@ -11891,7 +11879,7 @@ public:
 	/**
 	The number of maximum days between each 2 activities
 	*/
-	int maxDays;
+	int maxDays=0;
 
 	//internal structure (redundant)
 
@@ -11955,7 +11943,7 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	//internal variables
 	/**
@@ -12078,7 +12066,7 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	//internal variables
 	/**
@@ -12203,9 +12191,9 @@ public:
 	/**
 	The minimum hours per morning
 	*/
-	int minHoursPerAfternoon;
+	int minHoursPerAfternoon=0;
 
-	bool allowEmptyAfternoons;
+	bool allowEmptyAfternoons=false;
 
 	ConstraintTeachersMinHoursPerAfternoon();
 
@@ -12249,13 +12237,13 @@ public:
 	/**
 	The minimum hours per morning
 	*/
-	int minHoursPerAfternoon;
+	int minHoursPerAfternoon=0;
 
 	QString teacherName;
 
 	int teacher_ID;
 
-	bool allowEmptyAfternoons;
+	bool allowEmptyAfternoons=false;
 
 	ConstraintTeacherMinHoursPerAfternoon();
 
@@ -12296,9 +12284,9 @@ class ConstraintStudentsMinHoursPerAfternoon: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMinHoursPerAfternoon)
 
 public:
-	int minHoursPerAfternoon;
+	int minHoursPerAfternoon=0;
 
-	bool allowEmptyAfternoons;
+	bool allowEmptyAfternoons=false;
 
 	ConstraintStudentsMinHoursPerAfternoon();
 
@@ -12339,14 +12327,14 @@ class ConstraintStudentsSetMinHoursPerAfternoon: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMinHoursPerAfternoon)
 
 public:
-	int minHoursPerAfternoon;
+	int minHoursPerAfternoon=0;
 
 	/**
 	The students set name
 	*/
 	QString students;
 
-	bool allowEmptyAfternoons;
+	bool allowEmptyAfternoons=false;
 
 	//internal variables
 
@@ -12489,10 +12477,10 @@ class ConstraintTeacherPairOfMutuallyExclusiveTimeSlots: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherPairOfMutuallyExclusiveTimeSlots)
 
 public:
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	QString teacherName;
 	
@@ -12537,10 +12525,10 @@ class ConstraintTeachersPairOfMutuallyExclusiveTimeSlots: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersPairOfMutuallyExclusiveTimeSlots)
 
 public:
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	ConstraintTeachersPairOfMutuallyExclusiveTimeSlots();
 
@@ -12581,10 +12569,10 @@ class ConstraintStudentsSetPairOfMutuallyExclusiveTimeSlots: public TimeConstrai
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetPairOfMutuallyExclusiveTimeSlots)
 
 public:
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	QString students;
 	
@@ -12629,10 +12617,10 @@ class ConstraintStudentsPairOfMutuallyExclusiveTimeSlots: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsPairOfMutuallyExclusiveTimeSlots)
 
 public:
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	ConstraintStudentsPairOfMutuallyExclusiveTimeSlots();
 
@@ -12730,7 +12718,7 @@ class ConstraintStudentsMaxSingleGapsInSelectedTimeSlots: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleGapsInSelectedTimeSlots)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> selectedDays;
 	QList<int> selectedHours;
@@ -12776,7 +12764,7 @@ class ConstraintStudentsSetMaxSingleGapsInSelectedTimeSlots: public TimeConstrai
 public:
 	QString students;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> selectedDays;
 	QList<int> selectedHours;
@@ -12824,7 +12812,7 @@ class ConstraintTeacherMaxSingleGapsInSelectedTimeSlots: public TimeConstraint{
 public:
 	QString teacher;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> selectedDays;
 	QList<int> selectedHours;
@@ -12871,7 +12859,7 @@ class ConstraintTeachersMaxSingleGapsInSelectedTimeSlots: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxSingleGapsInSelectedTimeSlots)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> selectedDays;
 	QList<int> selectedHours;
@@ -12915,7 +12903,7 @@ class ConstraintTeacherMaxHoursPerTerm: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxHoursPerTerm)
 
 public:
-	int maxHoursPerTerm;
+	int maxHoursPerTerm=0;
 
 	/**
 	The teacher's name
@@ -12966,7 +12954,7 @@ class ConstraintTeachersMaxHoursPerTerm: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxHoursPerTerm)
 
 public:
-	int maxHoursPerTerm;
+	int maxHoursPerTerm=0;
 
 	ConstraintTeachersMaxHoursPerTerm();
 
@@ -13284,10 +13272,10 @@ public:
 
 	QSet<int> activitiesIdsSet;
 
-	int day1;
-	int hour1;
-	int day2;
-	int hour2;
+	int day1=0;
+	int hour1=0;
+	int day2=0;
+	int hour2=0;
 	
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -13334,7 +13322,7 @@ class ConstraintTeacherOccupiesMaxSetsOfTimeSlotsFromSelection: public TimeConst
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherOccupiesMaxSetsOfTimeSlotsFromSelection)
 
 public:
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -13386,7 +13374,7 @@ class ConstraintTeachersOccupyMaxSetsOfTimeSlotsFromSelection: public TimeConstr
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersOccupyMaxSetsOfTimeSlotsFromSelection)
 
 public:
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -13434,7 +13422,7 @@ class ConstraintStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection: public TimeC
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetOccupiesMaxSetsOfTimeSlotsFromSelection)
 
 public:
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -13486,7 +13474,7 @@ class ConstraintStudentsOccupyMaxSetsOfTimeSlotsFromSelection: public TimeConstr
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsOccupyMaxSetsOfTimeSlotsFromSelection)
 
 public:
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -13587,7 +13575,7 @@ public:
 
 	QSet<int> activitiesIdsSet;
 
-	int maxOccupiedSets;
+	int maxOccupiedSets=0;
 	
 	QList<QList<int>> selectedDays;
 	QList<QList<int>> selectedHours;
@@ -13644,7 +13632,7 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	//internal variables
 	/**
@@ -13767,7 +13755,7 @@ public:
 	/**
 	Activity id
 	*/
-	int activityId;
+	int activityId=0;
 
 	//internal variables
 	/**
@@ -13895,7 +13883,7 @@ public:
 	QList<int> selectedDays;
 	QList<int> selectedHours;
 	
-	int maxNumberOfStudents;
+	int maxNumberOfStudents=0;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -13947,7 +13935,7 @@ public:
 
 	QSet<int> activitiesIdsSet;
 	
-	int maxActivityTags;
+	int maxActivityTags=0;
 	
 	QList<QString> activityTagsList;
 	
@@ -14007,9 +13995,9 @@ public:
 
 	QSet<int> activitiesIdsSet;
 	
-	int maxDays;
+	int maxDays=0;
 	
-	bool circular;
+	bool circular=false;
 
 	//internal variables
 	QList<int> _activitiesIndices;
@@ -14056,7 +14044,7 @@ class ConstraintTeacherMaxActivityTagChangesPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxActivityTagChangesPerDay)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	QString teacherName;
 	
@@ -14101,7 +14089,7 @@ class ConstraintTeachersMaxActivityTagChangesPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxActivityTagChangesPerDay)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	ConstraintTeachersMaxActivityTagChangesPerDay();
 
@@ -14142,7 +14130,7 @@ class ConstraintTeacherMaxActivityTagChangesPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxActivityTagChangesPerWeek)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	QString teacherName;
 	
@@ -14187,7 +14175,7 @@ class ConstraintTeachersMaxActivityTagChangesPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxActivityTagChangesPerWeek)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	ConstraintTeachersMaxActivityTagChangesPerWeek();
 
@@ -14228,7 +14216,7 @@ class ConstraintStudentsSetMaxActivityTagChangesPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxActivityTagChangesPerDay)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	QString students;
 	
@@ -14273,7 +14261,7 @@ class ConstraintStudentsMaxActivityTagChangesPerDay: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxActivityTagChangesPerDay)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	ConstraintStudentsMaxActivityTagChangesPerDay();
 
@@ -14314,7 +14302,7 @@ class ConstraintStudentsSetMaxActivityTagChangesPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxActivityTagChangesPerWeek)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	QString students;
 	
@@ -14359,7 +14347,7 @@ class ConstraintStudentsMaxActivityTagChangesPerWeek: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxActivityTagChangesPerWeek)
 
 public:
-	int maxChanges;
+	int maxChanges=0;
 	
 	ConstraintStudentsMaxActivityTagChangesPerWeek();
 
@@ -14402,7 +14390,7 @@ class ConstraintStudentsSetMaxSingleEarlyMorningGaps: public TimeConstraint{
 public:
 	QString students;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> iSubgroupsList;
 
@@ -14445,7 +14433,7 @@ class ConstraintStudentsMaxSingleEarlyMorningGaps: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleEarlyMorningGaps)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	ConstraintStudentsMaxSingleEarlyMorningGaps();
 
@@ -14488,7 +14476,7 @@ class ConstraintStudentsSetMaxSingleEarlyAfternoonGaps: public TimeConstraint{
 public:
 	QString students;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> iSubgroupsList;
 
@@ -14531,7 +14519,7 @@ class ConstraintStudentsMaxSingleEarlyAfternoonGaps: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleEarlyAfternoonGaps)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	ConstraintStudentsMaxSingleEarlyAfternoonGaps();
 
@@ -14574,7 +14562,7 @@ class ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon: public TimeC
 public:
 	QString students;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> iSubgroupsList;
 
@@ -14617,7 +14605,7 @@ class ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon: public TimeCons
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon();
 
@@ -14658,7 +14646,7 @@ class ConstraintStudentsMaxHoursContinuouslyRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursContinuouslyRealDays)
 
 public:
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 
 	ConstraintStudentsMaxHoursContinuouslyRealDays();
 
@@ -14699,7 +14687,7 @@ class ConstraintStudentsSetMaxHoursContinuouslyRealDays: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursContinuouslyRealDays)
 
 public:
-	int maxHoursContinuously;
+	int maxHoursContinuously=0;
 
 	/**
 	The students set name
@@ -14760,7 +14748,7 @@ class ConstraintStudentsSetMaxSingleEarlyGaps: public TimeConstraint{
 public:
 	QString students;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	QList<int> iSubgroupsList;
 
@@ -14803,7 +14791,7 @@ class ConstraintStudentsMaxSingleEarlyGaps: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleEarlyGaps)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	ConstraintStudentsMaxSingleEarlyGaps();
 
@@ -14846,7 +14834,7 @@ class ConstraintTeacherMaxSingleEarlyGaps: public TimeConstraint{
 public:
 	QString teacherName;
 
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	int teacher_ID;
 
@@ -14889,7 +14877,7 @@ class ConstraintTeachersMaxSingleEarlyGaps: public TimeConstraint{
 	Q_DECLARE_TR_FUNCTIONS(ConstraintTeachersMaxSingleEarlyGaps)
 
 public:
-	int maxSingleGaps;
+	int maxSingleGaps=0;
 
 	ConstraintTeachersMaxSingleEarlyGaps();
 

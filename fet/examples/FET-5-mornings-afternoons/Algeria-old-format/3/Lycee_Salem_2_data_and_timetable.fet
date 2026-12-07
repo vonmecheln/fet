@@ -6411,11 +6411,6 @@
 	<Active>true</Active>
 	<Comments></Comments>
 </ConstraintActivitiesPreferredStartingTimes>
-<ConstraintTeachersMaxTwoActivityTagsPerDayFromN1N2N3>
-	<Weight_Percentage>100</Weight_Percentage>
-	<Active>true</Active>
-	<Comments></Comments>
-</ConstraintTeachersMaxTwoActivityTagsPerDayFromN1N2N3>
 <ConstraintMinDaysBetweenActivities>
 	<Weight_Percentage>99.75</Weight_Percentage>
 	<Consecutive_If_Same_Day>true</Consecutive_If_Same_Day>
