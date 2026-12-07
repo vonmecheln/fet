@@ -70,11 +70,12 @@ bool haveRoomsMaxActivitiesPerTeacher;
 //bool computeRoomsMaxActivitiesPerTeacher(QWidget* parent);
 
 //2026-03-04 - NSRT
-Matrix1D<double> buildingsMinOneActivityInEachAvailableTimeSlotPercentages;
-bool haveBuildingsMinOneActivityInEachAvailableTimeSlot;
-//bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent);
+Matrix1D<double> buildingsMinActivitiesInEachAvailableTimeSlotPercentages;
+Matrix1D<int> buildingsMinActivitiesInEachAvailableTimeSlotMinActivities;
+bool haveBuildingsMinActivitiesInEachAvailableTimeSlot;
+//bool computeBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent);
 
-Matrix1D<bool> activityHasInvolvementInBuildingConstraintMinOne;
+Matrix1D<bool> activityHasInvolvementInBuildingConstraintMinActivities;
 ///////////////////
 
 Matrix1D<QSet<int>> tmpPreferredRealRooms;
@@ -2457,8 +2458,9 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	roomsMaxActivityTagsPerWeekFromSetMaxTags.resize(gt.rules.nInternalRooms);
 	roomsMaxActivityTagsPerWeekFromSetTagsSet.resize(gt.rules.nInternalRooms);
 
-	buildingsMinOneActivityInEachAvailableTimeSlotPercentages.resize(gt.rules.nInternalBuildings);
-	activityHasInvolvementInBuildingConstraintMinOne.resize(gt.rules.nInternalActivities);
+	buildingsMinActivitiesInEachAvailableTimeSlotPercentages.resize(gt.rules.nInternalBuildings);
+	buildingsMinActivitiesInEachAvailableTimeSlotMinActivities.resize(gt.rules.nInternalBuildings);
+	activityHasInvolvementInBuildingConstraintMinActivities.resize(gt.rules.nInternalActivities);
 	
 	roomsMaxActivitiesPerTeacher.resize(gt.rules.nInternalRooms);
 	keepSameRoomInABuilding.resize(gt.rules.nInternalRooms);
@@ -3281,7 +3283,8 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 
 	//NSRT
 	//!after computeActivitiesRoomsPreferences!
-	t=computeBuildingsMinOneActivityInEachAvailableTimeSlot(parent);
+	//!after computeNotAllowedRoomTimePercentages!
+	t=computeBuildingsMinActivitiesInEachAvailableTimeSlot(parent);
 	if(!t)
 		return false;
 
@@ -19536,6 +19539,8 @@ bool computeTwoSetsOfActivitiesSameSections(QWidget* parent)
 				}*/
 			//}
 
+			assert(cn->_activitiesAIndices.count()==cn->_activitiesBIndices.count()); //checked above (there is a 'continue' instruction if they are different).
+
 			for(int i=0; i<cn->_activitiesAIndices.count(); i++){
 				if(gt.rules.internalActivitiesList[cn->_activitiesAIndices.at(i)].iSubgroupsList
 				 != gt.rules.internalActivitiesList[cn->_activitiesBIndices.at(i)].iSubgroupsList){
@@ -22282,13 +22287,13 @@ bool computeNotAllowedRoomTimePercentages()
 	for(int bu=0; bu<gt.rules.nInternalBuildings; bu++)
 		for(int d=0; d<gt.rules.nDaysPerWeek; d++)
 			for(int h=0; h<gt.rules.nHoursPerDay; h++)
-				buildingNotAvailableDayHour(bu,d,h)=false;
+				buildingNotAvailableDayHour[bu][d][h]=false;
 	for(int bu=0; bu<gt.rules.nInternalBuildings; bu++){
 		QSet<int> rs=roomsInBuilding.value(bu, QSet<int>());
 		if(rs.count()==0){
 			for(int d=0; d<gt.rules.nDaysPerWeek; d++)
 				for(int h=0; h<gt.rules.nHoursPerDay; h++)
-					buildingNotAvailableDayHour(bu,d,h)=true;
+					buildingNotAvailableDayHour[bu][d][h]=true;
 		}
 		else{
 			assert(rs.count()>=1);
@@ -22306,7 +22311,7 @@ bool computeNotAllowedRoomTimePercentages()
 					}
 					
 					if(!isAllowedSlot)
-						buildingNotAvailableDayHour(bu,d,h)=true;
+						buildingNotAvailableDayHour[bu][d][h]=true;
 				}
 			}
 		}
@@ -26052,30 +26057,32 @@ bool computeRoomsMaxActivitiesPerTeacher(QWidget* parent)
 }
 
 //2026-03-04
-bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
+bool computeBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent)
 {
-	haveBuildingsMinOneActivityInEachAvailableTimeSlot=false;
+	haveBuildingsMinActivitiesInEachAvailableTimeSlot=false;
 	
-	for(int i=0; i<gt.rules.nInternalBuildings; i++)
-		buildingsMinOneActivityInEachAvailableTimeSlotPercentages[i]=-1;
+	for(int i=0; i<gt.rules.nInternalBuildings; i++){
+		buildingsMinActivitiesInEachAvailableTimeSlotPercentages[i]=-1;
+		buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[i]=-1;
+	}
 
 	for(int ai=0; ai<gt.rules.nInternalActivities; ai++)
-		activityHasInvolvementInBuildingConstraintMinOne[ai]=false;
+		activityHasInvolvementInBuildingConstraintMinActivities[ai]=false;
 	
 	bool ok=true;
 	
 	for(int i=0; i<gt.rules.nInternalSpaceConstraints; i++){
-		if(gt.rules.internalSpaceConstraintsList[i]->type==CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT){
-			haveBuildingsMinOneActivityInEachAvailableTimeSlot=true;
+		if(gt.rules.internalSpaceConstraintsList[i]->type==CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT){
+			haveBuildingsMinActivitiesInEachAvailableTimeSlot=true;
 
-			ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* sc=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)gt.rules.internalSpaceConstraintsList[i];
+			ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* sc=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)gt.rules.internalSpaceConstraintsList[i];
 			
 			if(sc->weightPercentage!=100){
 				ok=false;
 		
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-				 GeneratePreTranslate::tr("Cannot optimize, because there is a space constraint building min one activity in each available time slot"
-				 " with weight under 100%. Please correct and try again"),
+				 GeneratePreTranslate::tr("Cannot optimize, because there is a space constraint building %1 min activities in each available time slot"
+				 " with weight under 100%. Please correct and try again!").arg(sc->building),
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
 				
@@ -26083,19 +26090,21 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 					return false;
 			}
 			
-			buildingsMinOneActivityInEachAvailableTimeSlotPercentages[sc->building_ID]=100.0;
+			buildingsMinActivitiesInEachAvailableTimeSlotPercentages[sc->building_ID]=100.0;
+			buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[sc->building_ID] =
+			 std::max(buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[sc->building_ID], sc->minActivities);
 		}
-		else if(gt.rules.internalSpaceConstraintsList[i]->type==CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT){
-			haveBuildingsMinOneActivityInEachAvailableTimeSlot=true;
+		else if(gt.rules.internalSpaceConstraintsList[i]->type==CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT){
+			haveBuildingsMinActivitiesInEachAvailableTimeSlot=true;
 
-			ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* sc=(ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot*)gt.rules.internalSpaceConstraintsList[i];
+			ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* sc=(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot*)gt.rules.internalSpaceConstraintsList[i];
 			
 			if(sc->weightPercentage!=100){
 				ok=false;
-		
+				
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-				 GeneratePreTranslate::tr("Cannot optimize, because there is a space constraint buildings min one activity in each available time slot"
-				 " with weight under 100%. Please correct and try again"),
+				 GeneratePreTranslate::tr("Cannot optimize, because there is a space constraint buildings min activities in each available time slot"
+				 " with weight under 100%. Please correct and try again!"),
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
 				
@@ -26103,12 +26112,15 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 					return false;
 			}
 			
-			for(int b=0; b<gt.rules.nInternalBuildings; b++)
-				buildingsMinOneActivityInEachAvailableTimeSlotPercentages[b]=100.0;
+			for(int b=0; b<gt.rules.nInternalBuildings; b++){
+				buildingsMinActivitiesInEachAvailableTimeSlotPercentages[b]=100.0;
+				buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[b] =
+				 std::max(buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[b], sc->minActivities);
+			}
 		}
 	}
 	
-	if(haveBuildingsMinOneActivityInEachAvailableTimeSlot){
+	if(haveBuildingsMinActivitiesInEachAvailableTimeSlot){
 		/*for(int bu=0; bu<gt.rules.nInternalBuildings; bu++){
 			if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[bu]!=100.0){
 				ok=false;
@@ -26157,8 +26169,8 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 			ok=false;
 
 			int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-			 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot"
-			 " and you have at least a virtual room. To use these constraints all rooms must be real (not virtual). Please correct and try again"),
+			 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min activities in each available time slot"
+			 " and you have at least a virtual room. To use these constraints all rooms must be real (not virtual). Please correct and try again!"),
 			 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 			 1, 0 );
 			
@@ -26171,8 +26183,8 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 				ok=false;
 
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-				 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot"
-				 " and room %1 is not in a building. To use these constraints each room must be in a certain building. Please correct and try again")
+				 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min activities in each available time slot"
+				 " and room %1 is not in a building. To use these constraints each room must be in a certain building. Please correct and try again!")
 				 .arg(gt.rules.internalRoomsList[r]->name),
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
@@ -26195,9 +26207,9 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 				ok=false;
 
 				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-				 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot"
+				 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min activities in each available time slot"
 				 " and you have activity id %1 which has no related preferred room(s) constraint(s) with weight 100%. To use these constraints each activity must have at"
-				 " least an associated preferred room(s) constraint (not home room(s)) with weight 100%. Please correct and try again")
+				 " least an associated preferred room(s) constraint (not home room(s)) with weight 100%. Please correct and try again!")
 				 .arg(gt.rules.internalActivitiesList[ai].id),
 				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 				 1, 0 );
@@ -26230,8 +26242,8 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 			for(int rm : std::as_const(preferredRoomsSet)){
 				int bu=gt.rules.internalRoomsList[rm]->buildingIndex;
 				if(bu>=0){
-					if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[bu]==100.0){
-						activityHasInvolvementInBuildingConstraintMinOne[ai]=true;
+					if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[bu]==100.0){
+						activityHasInvolvementInBuildingConstraintMinActivities[ai]=true;
 						totalInvolvedActivitiesDuration+=gt.rules.internalActivitiesList[ai].duration;
 						break;
 					}
@@ -26250,24 +26262,29 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 		}
 		int totalNhpw=0;
 		for(int bu=0; bu<gt.rules.nInternalBuildings; bu++){
-			if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[bu]==100.0){
+			if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[bu]==100.0){
+				int ma=buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu];
+				assert(ma>0);
 				int nhpw=0;
 				for(int d=0; d<gt.rules.nDaysPerWeek; d++)
 					for(int h=0; h<gt.rules.nHoursPerDay; h++)
 						if(!breakDayHour[d][h] && !buildingNotAvailableDayHour[bu][d][h])
 							nhpw++;
-				totalNhpw+=nhpw;
-				if(buildingActivitiesCount[bu]<nhpw){
+				totalNhpw+=nhpw*ma;
+				if(buildingActivitiesCount[bu]<nhpw*ma){
 					ok=false;
 
 					int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-					 GeneratePreTranslate::tr("Cannot optimize, because you have a space constraint building(s) min one activity in each available time slot"
+					 GeneratePreTranslate::tr("Cannot optimize, because you have a space constraint building(s) min activities in each available time slot"
 					 " affecting building %1 and it is impossible to respect this constraint for this building, because the total duration of activities possibly"
 					 " being scheduled in this building by preferred room(s) constraints is %2, which is less than the total number of available hours per week"
-					 " for this building, which is %3. Please correct and try again")
+					 " for this building (%3) multiplied with the minimum number of activities which should be present in each such hour (%4)"
+					 " (this product equals %5). Please correct and try again!")
 					 .arg(gt.rules.internalBuildingsList[bu]->name)
 					 .arg(buildingActivitiesCount[bu])
-					 .arg(nhpw),
+					 .arg(nhpw)
+					 .arg(ma)
+					 .arg(nhpw*ma),
 					 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 					 1, 0 );
 					
@@ -26281,9 +26298,9 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 			ok=false;
 
 			int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-			 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min one activity in each available time slot"
+			 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint building(s) min activities in each available time slot"
 			 " and it is impossible to respect this(these) constraint(s), because the total duration of activities which will possibly be scheduled in an affected"
-			 " building is %1, which is less than the total number of available hours per week for the affected buildings, which is %2. Please correct and try again")
+			 " building is %1, which is less than the total number of requested hours per week for each affected building (%2). Please correct and try again!")
 			 .arg(totalInvolvedActivitiesDuration)
 			 .arg(totalNhpw),
 			 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
@@ -26293,26 +26310,72 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 				return false;
 		}
 		
-		QSet<int> buildingsWithAtLeastARoom;
-		for(int rm=0; rm<gt.rules.nInternalRooms; rm++)
-			if(gt.rules.internalRoomsList[rm]->buildingIndex>=0)
-				if(!buildingsWithAtLeastARoom.contains(gt.rules.internalRoomsList[rm]->buildingIndex))
-					buildingsWithAtLeastARoom.insert(gt.rules.internalRoomsList[rm]->buildingIndex);
+		QHash<int, QSet<int>> roomsInBuilding;
+		for(int rm=0; rm<gt.rules.nInternalRooms; rm++){
+			if(gt.rules.internalRoomsList[rm]->buildingIndex>=0){
+				QSet<int> rs=roomsInBuilding.value(gt.rules.internalRoomsList[rm]->buildingIndex, QSet<int>());
+				rs.insert(rm);
+				roomsInBuilding.insert(gt.rules.internalRoomsList[rm]->buildingIndex, rs);
+			}
+		}
 
 		for(int bu=0; bu<gt.rules.nInternalBuildings; bu++){
-			if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[bu]==100.0){
-				if(!buildingsWithAtLeastARoom.contains(bu)){
+			if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[bu]==100.0){
+				int tav=0;
+				for(int d=0; d<gt.rules.nDaysPerWeek; d++)
+					for(int h=0; h<gt.rules.nHoursPerDay; h++)
+						if(!breakDayHour[d][h] && !buildingNotAvailableDayHour[bu][d][h])
+							tav++;
+				
+				QSet<int> ribs=roomsInBuilding.value(bu, QSet<int>());
+				int nrib=ribs.count();
+				if(tav>0 && nrib<buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu]){
 					ok=false;
 
 					int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
-					 GeneratePreTranslate::tr("Cannot optimize, because you have a space constraint building(s) min one activity in each available time slot"
-					 " affecting building %1 and it is impossible to respect this constraint for this building, because the building has no room(s)."
-					 " Please correct and try again").arg(gt.rules.internalBuildingsList[bu]->name),
+					 GeneratePreTranslate::tr("Cannot optimize, because you have a space constraint building(s) min %1 activities in each available time slot"
+					 " affecting building %2 and it is impossible to respect this constraint for this building, because the building has only %3 rooms."
+					 " Please correct and try again!")
+					 .arg(buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu])
+					 .arg(gt.rules.internalBuildingsList[bu]->name).arg(nrib)
+					 +"\n\n"
+					 +GeneratePreTranslate::tr("(Remember that a certain room can host at most one activity in a certain time slot!)"),
 					 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
 					 1, 0 );
 					
 					if(t==0)
 						return false;
+				}
+				QList<int> ribl(ribs.constBegin(), ribs.constEnd());
+				std::stable_sort(ribl.begin(), ribl.end());
+				for(int d=0; d<gt.rules.nDaysPerWeek; d++){
+					for(int h=0; h<gt.rules.nHoursPerDay; h++){
+						int navr=0;
+						for(int rm : std::as_const(ribl))
+							if(!breakDayHour[d][h] && notAllowedRoomTimePercentages[rm][d+h*gt.rules.nDaysPerWeek]<100.0)
+								navr++;
+						if(navr>0 && navr<buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu]){
+							ok=false;
+
+							int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+							 GeneratePreTranslate::tr("Cannot optimize, because you have a space constraint building(s) min %1 activities in each available time slot"
+							 " affecting building %2 and it is impossible to respect this constraint for this building on the day %3, hour %4, because the building"
+							 " has only %5 rooms available in this time slot (meaning that the other rooms in this building are not available with a 100% weight in this time slot)."
+							 " Please correct and try again!")
+							 .arg(buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu])
+							 .arg(gt.rules.internalBuildingsList[bu]->name)
+							 .arg(gt.rules.daysOfTheWeek[d])
+							 .arg(gt.rules.hoursOfTheDay[h])
+							 .arg(navr)
+							 +"\n\n"
+							 +GeneratePreTranslate::tr("(Remember that a certain room can host at most one activity in a certain time slot!)"),
+							 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+							 1, 0 );
+							
+							if(t==0)
+								return false;
+						}
+					}
 				}
 			}
 		}

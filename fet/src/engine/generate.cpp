@@ -7101,14 +7101,17 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
  int& roomSlot, int& selectedSlot, QList<int>& localConflActivities, QList<int>& realRoomsList /*if the selected room is virtual, these are the real rooms for sets 0..nsets-1*/)
 {
 	//begin NSRT buildings, 2026-03-13
-	//This is the first phase of the buildings min one activity in each available time slot.
+	//This is the first phase of the buildings min activities in each available time slot.
 	QList<int> nsrtCandidates;
 	int nsrtNeeded=0;
 	//Old comment below:
 	//all buildings or none have this constraint, as a prerequisite
-	if(haveBuildingsMinOneActivityInEachAvailableTimeSlot){
+	if(haveBuildingsMinActivitiesInEachAvailableTimeSlot){
 		for(int bu=0; bu<gt.rules.nInternalBuildings; bu++){
-			if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[bu]==100.0){
+			if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[bu]==100.0){
+				int ma=buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu];
+				assert(ma>0);
+				
 				for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
 					for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
 						if(breakDayHour(d2,h2) || buildingNotAvailableDayHour(bu,d2,h2))
@@ -7123,15 +7126,15 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 							}
 						}
 
-						if(cnt==0){
-							nsrtNeeded++;
+						if(cnt<ma){
+							nsrtNeeded+=ma-cnt;
 						}
-						else if(cnt>=2){
+						else if(cnt>ma){
 							for(int ai2 : std::as_const(tl)){
 								if(!globalConflActivities.contains(ai2) /*&& !tmp_list.contains(ai2)*/){
 									if(!swappedActivities[ai2] && !(fixedTimeActivity[ai2] && fixedSpaceActivity[ai2])){
 										//assert(!nsrtCandidates.contains(ai2)); -> don't assert, because of activities with duration >= 2.
-										assert(activityHasInvolvementInBuildingConstraintMinOne[ai2]);
+										assert(activityHasInvolvementInBuildingConstraintMinActivities[ai2]);
 										if(!nsrtCandidates.contains(ai2))
 											nsrtCandidates.append(ai2);
 									}
@@ -7139,7 +7142,7 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 							}
 						}
 						else{
-							assert(cnt==1);
+							assert(cnt==ma);
 						}
 					}
 				}
@@ -7148,7 +7151,7 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 
 		if(nsrtNeeded>0){
 			for(int ai2=0; ai2<gt.rules.nInternalActivities; ai2++){
-				if(ai2!=ai && activityHasInvolvementInBuildingConstraintMinOne[ai2]){
+				if(ai2!=ai && activityHasInvolvementInBuildingConstraintMinActivities[ai2]){
 					//Old comment: TODO NSRT here the test is not perfect, assumes each activity has a building
 					assert(c.rooms[ai2]!=UNSPECIFIED_ROOM);
 					if(c.times[ai2]!=UNALLOCATED_TIME && c.rooms[ai2]!=UNALLOCATED_SPACE /*&& c.rooms[ai2]!=UNSPECIFIED_ROOM*/){
@@ -7914,9 +7917,9 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 				}
 			}
 			
-			//2026-02-28 - each building has at least one activity in each slot, if the slot is available
+			//2026-02-28 - each building has min activities in each slot, if the slot is available
 			//Note that we are not using tmp_list - this is not 100% efficient, but it works in practice.
-			if(haveBuildingsMinOneActivityInEachAvailableTimeSlot){
+			if(haveBuildingsMinActivitiesInEachAvailableTimeSlot){
 				if(dur2==act->duration){
 					int bu=gt.rules.internalRoomsList[rm]->buildingIndex;
 					assert(bu>=0);
@@ -7924,32 +7927,24 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 					int localNsrtNeeded=nsrtNeeded;
 					if(localNsrtNeeded>0){
 						for(int dur=0; dur<act->duration; dur++){
-							bool testNeeded=true;
-							
-							if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[bu]==100.0){
+							if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[bu]==100.0){
+								int ma=buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[bu];
+								assert(ma>0);
+								
 								const QList<int>& tl=buildingsTimetable(bu,d,h+dur);
 								
-								if(tl.isEmpty()){
-									testNeeded=false;
-								}
-								else{
-									bool hasActivities=false;
-									for(int ai2 : std::as_const(tl)){
-										if(!globalConflActivities.contains(ai2) /*&& !tmp_list.contains(ai2)*/){
-											hasActivities=true;
-											break;
-										}
+								int nActivities=0;
+								for(int ai2 : std::as_const(tl)){
+									if(!globalConflActivities.contains(ai2) /*&& !tmp_list.contains(ai2)*/){
+										nActivities++;
 									}
-									if(!hasActivities)
-										testNeeded=false;
 								}
-							}
-							
-							if(!testNeeded){
-								localNsrtNeeded--;
-								//assert(localNsrtNeeded>=0); don't assert, because of activities with duration >= 2.
-								if(localNsrtNeeded<=0)
-									break;
+								if(nActivities<ma){
+									localNsrtNeeded--;
+									//assert(localNsrtNeeded>=0); don't assert, because of activities with duration >= 2.
+									if(localNsrtNeeded<=0)
+										break;
+								}
 							}
 						}
 					}
@@ -7993,7 +7988,7 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 								}
 								assert(remAct>=0);
 								
-								assert(activityHasInvolvementInBuildingConstraintMinOne[remAct]);
+								assert(activityHasInvolvementInBuildingConstraintMinActivities[remAct]);
 								
 								//Don't assert that tmp_list does not contain remAct!
 								if(!tmp_list.contains(remAct))
@@ -8008,9 +8003,11 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 								assert(c.rooms[remAct]!=UNALLOCATED_SPACE && c.rooms[remAct]!=UNSPECIFIED_ROOM);
 								int remActBu=gt.rules.internalRoomsList[c.rooms[remAct]]->buildingIndex;
 								assert(remActBu>=0);
-								if(buildingsMinOneActivityInEachAvailableTimeSlotPercentages[remActBu]==100.0){
+								if(buildingsMinActivitiesInEachAvailableTimeSlotPercentages[remActBu]==100.0){
 								//In the line above, it was bu instead of remActBu, previously (which was wrong!!!).
 								//Volker Dirr, using ChatGPT, found the logic bug, on 2026-08-14.
+									int remma=buildingsMinActivitiesInEachAvailableTimeSlotMinActivities[remActBu];
+									
 									assert(c.times[remAct]!=UNALLOCATED_TIME);
 									int remActD=c.times[remAct]%gt.rules.nDaysPerWeek;
 									int remActH=c.times[remAct]/gt.rules.nDaysPerWeek;
@@ -8027,7 +8024,7 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 											}
 										}
 										
-										if(tl2.count()==0){
+										if(tl2.count()<remma){
 											//assert(0); //don't assert, because of activities with duration >=2
 											
 											//The instruction below (the increment of localNsrtNeeded) was commented by Liviu Lalescu, on 2026-08-14.
@@ -8035,20 +8032,22 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 											//and not only lose an hour for the new empty building.
 											//localNsrtNeeded++; //for activities with duration >= 2.
 										}
-										else if(tl2.count()==1){
-											if(gt.rules.internalActivitiesList[tl2.at(0)].duration==1){
-												if(!swappedActivities[tl2.at(0)] && !(fixedTimeActivity[tl2.at(0)] && fixedSpaceActivity[tl2.at(0)])){
-													assert(activityHasInvolvementInBuildingConstraintMinOne[tl2.at(0)]);
-													
-													int t=localCandidates.removeAll(tl2.at(0));
-													assert(t==1);
+										else if(tl2.count()==remma){
+											for(int ai2 : std::as_const(tl2)){
+												if(gt.rules.internalActivitiesList[ai2].duration==1){
+													if(!swappedActivities[ai2] && !(fixedTimeActivity[ai2] && fixedSpaceActivity[ai2])){
+														assert(activityHasInvolvementInBuildingConstraintMinActivities[ai2]);
+														
+														int t=localCandidates.removeAll(ai2);
+														assert(t==1);
+													}
 												}
 											}
 											
 											localNsrtNeeded--;
 										}
 										else{
-											assert(tl2.count()>=2);
+											assert(tl2.count()>remma);
 											
 											localNsrtNeeded--;
 										}
@@ -8908,7 +8907,7 @@ void Generate::generate(int maxSeconds, bool& restarted, bool& impossible, bool&
 	teachersTimetable.resize(gt.rules.nInternalTeachers, gt.rules.nDaysPerWeek, gt.rules.nHoursPerDay);
 	subgroupsTimetable.resize(gt.rules.nInternalSubgroups, gt.rules.nDaysPerWeek, gt.rules.nHoursPerDay);
 	roomsTimetable.resize(gt.rules.nInternalRooms, gt.rules.nDaysPerWeek, gt.rules.nHoursPerDay);
-	if(haveBuildingsMinOneActivityInEachAvailableTimeSlot)
+	if(haveBuildingsMinActivitiesInEachAvailableTimeSlot)
 		buildingsTimetable.resize(gt.rules.nInternalBuildings, gt.rules.nDaysPerWeek, gt.rules.nHoursPerDay);
 
 	newTeachersTimetable.resize(gt.rules.nInternalTeachers, gt.rules.nDaysPerWeek, gt.rules.nHoursPerDay);
@@ -9178,28 +9177,30 @@ prevvalue:
 		///////////////////////////////
 		//NSRT, Benahmed
 		///////////////buildings' timetable
-		if(haveBuildingsMinOneActivityInEachAvailableTimeSlot){
+		if(haveBuildingsMinActivitiesInEachAvailableTimeSlot){
 			for(int i=0; i<gt.rules.nInternalBuildings; i++)
 				for(int j=0; j<gt.rules.nDaysPerWeek; j++)
 					for(int k=0; k<gt.rules.nHoursPerDay; k++)
 						buildingsTimetable(i,j,k).clear();
 			for(int j=0; j<added_act; j++){
 				int i=permutation[j];
-				assert(c.rooms[i]!=UNALLOCATED_SPACE);
-				if(c.rooms[i]!=UNSPECIFIED_ROOM){
-					int rm=c.rooms[i];
-					int bu=gt.rules.internalRoomsList[rm]->buildingIndex;
-					
-					if(bu==-1)
-						continue;
-					
-					Activity* act=&gt.rules.internalActivitiesList[i];
-					int hour=c.times[i]/gt.rules.nDaysPerWeek;
-					int day=c.times[i]%gt.rules.nDaysPerWeek;
-					for(int dd=0; dd<act->duration && hour+dd<gt.rules.nHoursPerDay; dd++){
-						//assert(buildingsTimetable(bu,day,hour+dd).isEmpty());
-						assert(!buildingsTimetable(bu,day,hour+dd).contains(i));
-						buildingsTimetable(bu,day,hour+dd).append(i);
+				if(activityHasInvolvementInBuildingConstraintMinActivities[i]){
+					assert(c.rooms[i]!=UNALLOCATED_SPACE);
+					if(c.rooms[i]!=UNSPECIFIED_ROOM){
+						int rm=c.rooms[i];
+						int bu=gt.rules.internalRoomsList[rm]->buildingIndex;
+						
+						if(bu==-1)
+							continue;
+						
+						Activity* act=&gt.rules.internalActivitiesList[i];
+						int hour=c.times[i]/gt.rules.nDaysPerWeek;
+						int day=c.times[i]%gt.rules.nDaysPerWeek;
+						for(int dd=0; dd<act->duration && hour+dd<gt.rules.nHoursPerDay; dd++){
+							//assert(buildingsTimetable(bu,day,hour+dd).isEmpty());
+							assert(!buildingsTimetable(bu,day,hour+dd).contains(i));
+							buildingsTimetable(bu,day,hour+dd).append(i);
+						}
 					}
 				}
 			}
@@ -9795,7 +9796,7 @@ void Generate::moveActivity(int ai, int fromslot, int toslot, int fromroom, int 
 				}
 			}
 			
-			if(haveBuildingsMinOneActivityInEachAvailableTimeSlot){
+			if(haveBuildingsMinActivitiesInEachAvailableTimeSlot && activityHasInvolvementInBuildingConstraintMinActivities[ai]){
 				int bu=gt.rules.internalRoomsList[rm]->buildingIndex;
 				if(bu>=0){
 					for(int dd=0; dd<gt.rules.internalActivitiesList[ai].duration; dd++){
@@ -10016,7 +10017,7 @@ void Generate::moveActivity(int ai, int fromslot, int toslot, int fromroom, int 
 				}
 			}
 
-			if(haveBuildingsMinOneActivityInEachAvailableTimeSlot){
+			if(haveBuildingsMinActivitiesInEachAvailableTimeSlot && activityHasInvolvementInBuildingConstraintMinActivities[ai]){
 				int bu=gt.rules.internalRoomsList[rm]->buildingIndex;
 				if(bu>=0){
 					for(int dd=0; dd<gt.rules.internalActivitiesList[ai].duration; dd++){

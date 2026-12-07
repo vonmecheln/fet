@@ -1,3 +1,11 @@
+ 7.13.0
+	- Updated to Qt 6.12.1.
+	- Generalized the constraints of type building(s) min one activity in each available time slot to the constraints of type
+	building(s) min activities in each available time slot (suggested by Benahmed Abdelkrim).
+	- Minor interface bug fix (reported by Bolja škola).
+	- Minor improvements.
+	- Added two new example files, by Benahmed Abdelkrim.
+	- Updated the Bosnian translation, by Bolja škola.
  7.12.1
 	- Bug fixes, in the Mornings-Afternoons mode: when using two constraints of type teacher(s)/students (set) max hours
 	daily per real day, with different weights, the program might have incorrectly reported an impossible timetable

@@ -50,11 +50,12 @@ extern bool haveRoomsMaxActivitiesPerTeacher;
 bool computeRoomsMaxActivitiesPerTeacher(QWidget* parent);
 
 //2026-03-04 - NSRT
-extern Matrix1D<double> buildingsMinOneActivityInEachAvailableTimeSlotPercentages;
-extern bool haveBuildingsMinOneActivityInEachAvailableTimeSlot;
-bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent);
+extern Matrix1D<double> buildingsMinActivitiesInEachAvailableTimeSlotPercentages;
+extern Matrix1D<int> buildingsMinActivitiesInEachAvailableTimeSlotMinActivities;
+extern bool haveBuildingsMinActivitiesInEachAvailableTimeSlot;
+bool computeBuildingsMinActivitiesInEachAvailableTimeSlot(QWidget* parent);
 
-extern Matrix1D<bool> activityHasInvolvementInBuildingConstraintMinOne;
+extern Matrix1D<bool> activityHasInvolvementInBuildingConstraintMinActivities;
 ///////////////////
 
 extern Matrix1D<QSet<int>> tmpPreferredRealRooms;

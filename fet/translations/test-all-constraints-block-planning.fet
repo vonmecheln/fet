@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<fet version="7.12.0">
+<fet version="7.13.0">
   <Mode>Block_Planning</Mode>
   <Institution_Name>Default institution</Institution_Name>
   <Comments>Default comments</Comments>
@@ -3445,17 +3445,19 @@
       <Active>true</Active>
       <Comments></Comments>
     </ConstraintRoomsMaxActivitiesPerTeacher>
-    <ConstraintBuildingMinOneActivityInEachAvailableTimeSlot>
+    <ConstraintBuildingMinActivitiesInEachAvailableTimeSlot>
       <Weight_Percentage>100</Weight_Percentage>
       <Building>b1</Building>
+      <Min_Activities>1</Min_Activities>
       <Active>true</Active>
       <Comments></Comments>
-    </ConstraintBuildingMinOneActivityInEachAvailableTimeSlot>
-    <ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot>
+    </ConstraintBuildingMinActivitiesInEachAvailableTimeSlot>
+    <ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot>
       <Weight_Percentage>100</Weight_Percentage>
+      <Min_Activities>1</Min_Activities>
       <Active>true</Active>
       <Comments></Comments>
-    </ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot>
+    </ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot>
     <ConstraintTeacherMaxActivitiesInRoom>
       <Weight_Percentage>100</Weight_Percentage>
       <Teacher>t1</Teacher>

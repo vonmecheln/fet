@@ -1284,6 +1284,8 @@ private:
 	SpaceConstraint* readBuildingsMinOneActivityInEachNonBreakTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 	SpaceConstraint* readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 	SpaceConstraint* readBuildingsMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+	SpaceConstraint* readBuildingMinActivitiesInEachAvailableTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+	SpaceConstraint* readBuildingsMinActivitiesInEachAvailableTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 
 	SpaceConstraint* readTeacherMaxActivitiesInRoom(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 

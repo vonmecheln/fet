@@ -2092,8 +2092,8 @@ void FetMainForm::createActionsForConstraints()
 
 	dataSpaceConstraintsTeacherMaxActivitiesInRoomAction = new QAction(this);
 
-	dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction = new QAction(this);
-	dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction = new QAction(this);
+	dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction = new QAction(this);
+	dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction = new QAction(this);
 
 	dataSpaceConstraintsTeacherRoomNotAvailableTimesAction = new QAction(this);
 	dataSpaceConstraintsActivityPreferredRoomAction = new QAction(this);
@@ -2513,8 +2513,8 @@ void FetMainForm::createActionsForConstraints()
 
 	connect(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsTeacherMaxActivitiesInRoomAction_triggered);
 
-	connect(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction_triggered);
-	connect(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction_triggered);
+	connect(dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction_triggered);
+	connect(dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction_triggered);
 
 	connect(dataSpaceConstraintsTeacherRoomNotAvailableTimesAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsTeacherRoomNotAvailableTimesAction_triggered);
 	connect(dataSpaceConstraintsActivityPreferredRoomAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsActivityPreferredRoomAction_triggered);
@@ -2987,8 +2987,8 @@ void FetMainForm::retranslateConstraints()
 	dataSpaceConstraintsTeacherMaxActivitiesInRoomAction->setText(QCoreApplication::translate("FetMainForm_template", "A teacher's max activities in a room",
 	 "It means that this teacher has an upper limit on the number of activities in this room over the whole week"));
 
-	dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction->setText(QCoreApplication::translate("FetMainForm_template", "A building has min one activity in each available time slot", nullptr));
-	dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction->setText(QCoreApplication::translate("FetMainForm_template", "All buildings have min one activity in each available time slot", nullptr));
+	dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction->setText(QCoreApplication::translate("FetMainForm_template", "A building has a min number of activities in each available time slot", nullptr));
+	dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction->setText(QCoreApplication::translate("FetMainForm_template", "All buildings have a min number of activities in each available time slot", nullptr));
 
 	dataSpaceConstraintsTeacherRoomNotAvailableTimesAction->setText(QCoreApplication::translate("FetMainForm_template", "A teacher+a room's not available times", nullptr));
 	dataSpaceConstraintsActivityPreferredRoomAction->setText(QCoreApplication::translate("FetMainForm_template", "An activity has a preferred room", nullptr));
@@ -3653,7 +3653,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
-		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
+		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveSetsOfTimeSlotsAction);
@@ -3665,7 +3665,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuAll_rooms_space_constraints->addSeparator();
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction);
-		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction);
+		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction);
 		///////
 		
 		menuActivities_space_constraints->addAction(dataSpaceConstraintsActivityPreferredRoomAction);
@@ -4221,7 +4221,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
-		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
+		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveSetsOfTimeSlotsAction);
@@ -4234,7 +4234,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuAll_rooms_space_constraints->addSeparator();
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction);
-		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction);
+		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction);
 		///////
 
 		menuActivities_space_constraints->addAction(dataSpaceConstraintsActivityPreferredRoomAction);
@@ -4601,7 +4601,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
-		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
+		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveSetsOfTimeSlotsAction);
@@ -4613,7 +4613,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuAll_rooms_space_constraints->addSeparator();
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction);
-		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction);
+		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction);
 		///////
 
 		menuActivities_space_constraints->addAction(dataSpaceConstraintsActivityPreferredRoomAction);
@@ -4973,7 +4973,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
-		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
+		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveSetsOfTimeSlotsAction);
@@ -4985,7 +4985,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuAll_rooms_space_constraints->addSeparator();
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction);
-		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction);
+		menuAll_buildings_space_constraints->addAction(dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction);
 		///////
 
 		menuActivities_space_constraints->addAction(dataSpaceConstraintsActivityPreferredRoomAction);
@@ -6183,8 +6183,8 @@ void FetMainForm::updateActionsList()
 	actionsList.append(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
 	actionsList.append(dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction);
 
-	actionsList.append(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
-	actionsList.append(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction);
+	actionsList.append(dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction);
+	actionsList.append(dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction);
 
 	actionsList.append(dataSpaceConstraintsTeacherRoomNotAvailableTimesAction);
 	actionsList.append(dataSpaceConstraintsActivityPreferredRoomAction);
@@ -9819,7 +9819,7 @@ void FetMainForm::dataSpaceConstraintsTeacherMaxActivitiesInRoomAction_triggered
 	ListSpaceConstraints lscdialog(this, CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM);
 }
 
-void FetMainForm::dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction_triggered()
+void FetMainForm::dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction_triggered()
 {
 	if(!gt.rules.initialized){
 		QMessageBox::information(this, tr("FET information"),
@@ -9836,10 +9836,10 @@ void FetMainForm::dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeS
 	/*ConstraintRoomNotAvailableTimesForm form(this);
 	setParentAndOtherThings(&form, this);
 	form.exec();*/
-	ListSpaceConstraints lscdialog(this, CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT);
+	ListSpaceConstraints lscdialog(this, CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT);
 }
 
-void FetMainForm::dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction_triggered()
+void FetMainForm::dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction_triggered()
 {
 	if(!gt.rules.initialized){
 		QMessageBox::information(this, tr("FET information"),
@@ -9856,7 +9856,7 @@ void FetMainForm::dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTime
 	/*ConstraintRoomNotAvailableTimesForm form(this);
 	setParentAndOtherThings(&form, this);
 	form.exec();*/
-	ListSpaceConstraints lscdialog(this, CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT);
+	ListSpaceConstraints lscdialog(this, CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT);
 }
 
 void FetMainForm::dataSpaceConstraintsTeacherRoomNotAvailableTimesAction_triggered()
@@ -16128,7 +16128,7 @@ void FetMainForm::helpExamsAlgeriaMoroccoAction_triggered()
 	 " So, %1 had the idea to consider a FET building = a real room. There are these FET buildings, and for each real room there correspond two FET rooms (or three), with only slightly"
 	 " different names, and each such two (or three) rooms with similar names are placed in a corresponding FET building.").arg("Benahmed Abdelkrim");
 	s+=" ";
-	s+=tr("Each real room must be occupied by at least a teacher, so you can use the constraints building(s) min one activity in each available slot.");
+	s+=tr("Each real room must be occupied by at least a teacher, so you can use the constraints building(s) min activities in each available slot.");
 	s+=" ";
 	s+=tr("(An available time slot for a building is a time slot in which there is no break constraint and in which not all rooms of that building are not available"
 	 " with a 100% weight, meaning that at least a room is (possibly) available.)");

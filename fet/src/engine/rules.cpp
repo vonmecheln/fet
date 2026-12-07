@@ -2820,16 +2820,16 @@ QDataStream& operator<<(QDataStream& stream, const Rules& rules)
 					break;
 				}
 			//78
-			case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* c=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)ctr;
+					ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* c=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)ctr;
 					stream<<*c;
 					break;
 				}
 			//79
-			case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* c=(ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot*)ctr;
+					ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* c=(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot*)ctr;
 					stream<<*c;
 					break;
 				}
@@ -5949,17 +5949,17 @@ QDataStream& operator>>(QDataStream& stream, Rules& rules)
 					break;
 				}
 			//78
-			case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* c=new ConstraintBuildingMinOneActivityInEachAvailableTimeSlot;
+					ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* c=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot;
 					stream>>*c;
 					rules.spaceConstraintsList.append(c);
 					break;
 				}
 			//79
-			case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* c=new ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot;
+					ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* c=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot;
 					stream>>*c;
 					rules.spaceConstraintsList.append(c);
 					break;
@@ -12236,9 +12236,9 @@ bool Rules::modifyBuilding(const QString& initialBuildingName, const QString& fi
 
 	for(SpaceConstraint* ctr : std::as_const(spaceConstraintsList)){
 		switch(ctr->type){
-			case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* cb=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)ctr;
+					ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cb=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)ctr;
 					if(cb->building==initialBuildingName)
 						cb->building=finalBuildingName;
 					break;
@@ -15287,9 +15287,9 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 						toBeRemovedSpace.append(sc);
 					break;
 				}
-			case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* c=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)sc;
+					ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* c=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)sc;
 					if(!existingBuildingsNames.contains(c->building))
 						toBeRemovedSpace.append(sc);
 					break;
@@ -19696,6 +19696,7 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 			bool reportRoomsMaxTeachersRepetitions=true;
 			
 			bool reportBuildingMinOneActivityInEachNonBreakTimeSlot=true;
+			bool reportBuildingMinOneActivityInEachAvailableTimeSlot=true;
 
 			bool reportUnspecifiedPermanentlyLockedSpace=true;
 			
@@ -19769,8 +19770,8 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				else if(xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachNonBreakTimeSlot")){
 					if(reportBuildingMinOneActivityInEachNonBreakTimeSlot){
 						int t=RulesReconcilableMessage::information(parent, tr("FET information"),
-						 tr("File contains constraint building min one activity in each non-break time slot, which is old (it was improved in FET 7.8.3), and will be converted"
-						 " to the similar constraint of this type, constraint building min one activity in each available slot"),
+						 tr("File contains constraint building min one activity in each non-break time slot, which is old (it was improved in FET 7.13.0), and will be converted"
+						 " to the similar constraint of this type, constraint building min activities in each available slot"),
 						  tr("Skip rest"), tr("See next"), QString(), 1, 0 );
 						if(t==0)
 							reportBuildingMinOneActivityInEachNonBreakTimeSlot=false;
@@ -19781,8 +19782,8 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				else if(xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachNonBreakTimeSlot")){
 					if(reportBuildingMinOneActivityInEachNonBreakTimeSlot){
 						int t=RulesReconcilableMessage::information(parent, tr("FET information"),
-						 tr("File contains constraint buildings min one activity in each non-break time slot, which is old (it was improved in FET 7.8.3), and will be converted"
-						 " to the similar constraint of this type, constraint buildings min one activity in each available slot"),
+						 tr("File contains constraint buildings min one activity in each non-break time slot, which is old (it was improved in FET 7.13.0), and will be converted"
+						 " to the similar constraint of this type, constraint buildings min activities in each available slot"),
 						  tr("Skip rest"), tr("See next"), QString(), 1, 0 );
 						if(t==0)
 							reportBuildingMinOneActivityInEachNonBreakTimeSlot=false;
@@ -19791,10 +19792,34 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					crt_constraint=readBuildingsMinOneActivityInEachNonBreakTimeSlot(xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachAvailableTimeSlot")){
+					if(reportBuildingMinOneActivityInEachAvailableTimeSlot){
+						int t=RulesReconcilableMessage::information(parent, tr("FET information"),
+						 tr("File contains constraint building min one activity in each available time slot, which is old (it was improved in FET 7.13.0), and will be converted"
+						 " to the similar constraint of this type, constraint building min activities in each available slot"),
+						  tr("Skip rest"), tr("See next"), QString(), 1, 0 );
+						if(t==0)
+							reportBuildingMinOneActivityInEachAvailableTimeSlot=false;
+					}
+					
 					crt_constraint=readBuildingMinOneActivityInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot")){
+					if(reportBuildingMinOneActivityInEachAvailableTimeSlot){
+						int t=RulesReconcilableMessage::information(parent, tr("FET information"),
+						 tr("File contains constraint buildings min one activity in each available time slot, which is old (it was improved in FET 7.13.0), and will be converted"
+						 " to the similar constraint of this type, constraint buildings min activities in each available slot"),
+						  tr("Skip rest"), tr("See next"), QString(), 1, 0 );
+						if(t==0)
+							reportBuildingMinOneActivityInEachAvailableTimeSlot=false;
+					}
+					
 					crt_constraint=readBuildingsMinOneActivityInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintBuildingMinActivitiesInEachAvailableTimeSlot")){
+					crt_constraint=readBuildingMinActivitiesInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot")){
+					crt_constraint=readBuildingsMinActivitiesInEachAvailableTimeSlot(xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomTypeNotAllowedSubjects") && !skipDeprecatedConstraints){
 				
@@ -46522,7 +46547,8 @@ SpaceConstraint* Rules::readTeacherMaxActivitiesInRoom(QXmlStreamReader& xmlRead
 
 SpaceConstraint* Rules::readBuildingMinOneActivityInEachNonBreakTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachNonBreakTimeSlot"));
-	ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* cn=new ConstraintBuildingMinOneActivityInEachAvailableTimeSlot();
+	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
+	cn->minActivities=1;
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
 		if(xmlReader.name()==QString("Weight_Percentage")){
@@ -46560,7 +46586,8 @@ SpaceConstraint* Rules::readBuildingMinOneActivityInEachNonBreakTimeSlot(QXmlStr
 
 SpaceConstraint* Rules::readBuildingsMinOneActivityInEachNonBreakTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachNonBreakTimeSlot"));
-	ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot();
+	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
+	cn->minActivities=1;
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
 		if(xmlReader.name()==QString("Weight_Percentage")){
@@ -46593,7 +46620,8 @@ SpaceConstraint* Rules::readBuildingsMinOneActivityInEachNonBreakTimeSlot(QXmlSt
 
 SpaceConstraint* Rules::readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachAvailableTimeSlot"));
-	ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* cn=new ConstraintBuildingMinOneActivityInEachAvailableTimeSlot();
+	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
+	cn->minActivities=1;
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
 		if(xmlReader.name()==QString("Weight_Percentage")){
@@ -46631,7 +46659,8 @@ SpaceConstraint* Rules::readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlSt
 
 SpaceConstraint* Rules::readBuildingsMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot"));
-	ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot();
+	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
+	cn->minActivities=1;
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
 		if(xmlReader.name()==QString("Weight_Percentage")){
@@ -46648,6 +46677,103 @@ SpaceConstraint* Rules::readBuildingsMinOneActivityInEachAvailableTimeSlot(QXmlS
 		else if(xmlReader.name()==QString("Comments")){
 			QString text=xmlReader.readElementText();
 			cn->comments=text;
+		}
+
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+SpaceConstraint* Rules::readBuildingMinActivitiesInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingMinActivitiesInEachAvailableTimeSlot"));
+	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Read weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+
+		else if(xmlReader.name()==QString("Building")){
+			QString text=xmlReader.readElementText();
+			cn->building=text;
+			xmlReadingLog+="    Read building name="+cn->building+"\n";
+		}
+		else if(xmlReader.name()==QString("Min_Activities")){
+			QString text=xmlReader.readElementText();
+			cn->minActivities=text.toInt();
+			
+			if(cn->minActivities<=0 || cn->minActivities>MAX_ACTIVITIES){
+				xmlReader.raiseError(tr("The minimum number of activities must be greater than or equal to 1 and less than or equal to %1.").arg(MAX_ACTIVITIES));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+
+			xmlReadingLog+="    Read minimum number of activities="+CustomFETString::number(cn->minActivities)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+SpaceConstraint* Rules::readBuildingsMinActivitiesInEachAvailableTimeSlot(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot"));
+	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* cn=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Read weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Min_Activities")){
+			QString text=xmlReader.readElementText();
+			cn->minActivities=text.toInt();
+
+			if(cn->minActivities<=0 || cn->minActivities>MAX_ACTIVITIES){
+				xmlReader.raiseError(tr("The minimum number of activities must be greater than or equal to 1 and less than or equal to %1.").arg(MAX_ACTIVITIES));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+
+			xmlReadingLog+="    Read minimum number of activities="+CustomFETString::number(cn->minActivities)+"\n";
 		}
 
 		else{

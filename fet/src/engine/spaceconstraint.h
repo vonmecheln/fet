@@ -159,8 +159,8 @@ const int CONSTRAINT_ROOMS_PAIR_OF_MUTUALLY_EXCLUSIVE_TIME_SLOTS				=1075;
 const int CONSTRAINT_ROOMS_PAIR_OF_MUTUALLY_EXCLUSIVE_SETS_OF_TIME_SLOTS		=1076;
 const int CONSTRAINT_ROOMS_OCCUPY_MAX_SETS_OF_TIME_SLOTS_FROM_SELECTION			=1077;
 
-const int CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT		=1078;
-const int CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT		=1079;
+const int CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT		=1078;
+const int CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT		=1079;
 
 const int CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER							=1080;
 const int CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER							=1081;
@@ -4256,18 +4256,20 @@ public:
 	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
 };
 
-class ConstraintBuildingMinOneActivityInEachAvailableTimeSlot: public SpaceConstraint{
-	Q_DECLARE_TR_FUNCTIONS(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot)
+class ConstraintBuildingMinActivitiesInEachAvailableTimeSlot: public SpaceConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot)
 
 public:
 	QString building;
 	
+	int minActivities;
+	
 	//internal
 	int building_ID;
 
-	ConstraintBuildingMinOneActivityInEachAvailableTimeSlot();
+	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot();
 
-	ConstraintBuildingMinOneActivityInEachAvailableTimeSlot(double wp, const QString& _building);
+	ConstraintBuildingMinActivitiesInEachAvailableTimeSlot(double wp, const QString& _building, int _minActivies);
 
 	QString getXmlDescription(Rules& r);
 
@@ -4304,13 +4306,15 @@ public:
 	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
 };
 
-class ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot: public SpaceConstraint{
-	Q_DECLARE_TR_FUNCTIONS(ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot)
+class ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot: public SpaceConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot)
 
 public:
-	ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot();
+	int minActivities;
 
-	ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot(double wp);
+	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot();
+
+	ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot(double wp, int _minActivities);
 
 	QString getXmlDescription(Rules& r);
 
@@ -4670,9 +4674,9 @@ QDataStream& operator<<(QDataStream& stream, const ConstraintRoomsPairOfMutually
 //77
 QDataStream& operator<<(QDataStream& stream, const ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection& sc);
 //78
-QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingMinOneActivityInEachAvailableTimeSlot& sc);
+QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingMinActivitiesInEachAvailableTimeSlot& sc);
 //79
-QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot& sc);
+QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot& sc);
 //80
 QDataStream& operator<<(QDataStream& stream, const ConstraintRoomMaxActivitiesPerTeacher& sc);
 //81
@@ -4835,9 +4839,9 @@ QDataStream& operator>>(QDataStream& stream, ConstraintRoomsPairOfMutuallyExclus
 //77
 QDataStream& operator>>(QDataStream& stream, ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection& sc);
 //78
-QDataStream& operator>>(QDataStream& stream, ConstraintBuildingMinOneActivityInEachAvailableTimeSlot& sc);
+QDataStream& operator>>(QDataStream& stream, ConstraintBuildingMinActivitiesInEachAvailableTimeSlot& sc);
 //79
-QDataStream& operator>>(QDataStream& stream, ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot& sc);
+QDataStream& operator>>(QDataStream& stream, ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot& sc);
 //80
 QDataStream& operator>>(QDataStream& stream, ConstraintRoomMaxActivitiesPerTeacher& sc);
 //81

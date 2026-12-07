@@ -1030,10 +1030,10 @@ ListSpaceConstraints::ListSpaceConstraints(QWidget* parent, int _type)
 				break;
 			}
 		//78
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				dialogTitle=tr("Constraints building min one activity in each available time slot", "The title of the dialog to list the constraints of this type");
-				dialogName=QString("ConstraintsBuildingMinOneActivityInEachAvailableTimeSlot");
+				dialogTitle=tr("Constraints building min activities in each available time slot", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsBuildingMinActivitiesInEachAvailableTimeSlot");
 
 				//firstInstructionsLabel=new QLabel(tr("This constraint is for exam timetables in certain countries.")+QString(" ")+tr("Please click the Help button for details!"));
 				firstInstructionsLabel=new QLabel(tr("Note: For FET to be able to start the generation, you need to respect these conditions:")+"\n"
@@ -1051,10 +1051,10 @@ ListSpaceConstraints::ListSpaceConstraints(QWidget* parent, int _type)
 				break;
 			}
 		//79
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				dialogTitle=tr("Constraints buildings min one activity in each available time slot", "The title of the dialog to list the constraints of this type");
-				dialogName=QString("ConstraintsBuildingsMinOneActivityInEachAvailableTimeSlot");
+				dialogTitle=tr("Constraints buildings min activities in each available time slot", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsBuildingsMinActivitiesInEachAvailableTimeSlot");
 
 				//firstInstructionsLabel=new QLabel(tr("This constraint is for exam timetables in certain countries.")+QString(" ")+tr("Please click the Help button for details!"));
 				firstInstructionsLabel=new QLabel(tr("Note: For FET to be able to start the generation, you need to respect these conditions:")+"\n"
@@ -2506,19 +2506,19 @@ filtered_ok:
 				break;
 			}
 		//78
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
 				assert(buildingsComboBox!=nullptr);
 
-				ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)sc;
+				ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)sc;
 				return buildingsComboBox->currentText()=="" || ctr->building==buildingsComboBox->currentText();
 
 				break;
 			}
 		//79
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				//ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)sc;
+				//ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* ctr=(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot*)sc;
 				return true;
 
 				break;
@@ -2536,7 +2536,7 @@ filtered_ok:
 		//81
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
 			{
-				//ConstraintRoomMaxActivitiesPerTeacher* ctr=(ConstraintRoomMaxActivitiesPerTeacher*)sc;
+				//ConstraintRoomsMaxActivitiesPerTeacher* ctr=(ConstraintRoomsMaxActivitiesPerTeacher*)sc;
 				return true;
 
 				break;
@@ -2920,10 +2920,10 @@ void ListSpaceConstraints::helpClicked()
 				break;
 			}
 		//78
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
 		//79
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
 				QString s=tr("This constraint was suggested by %1.", "%1 is the person who suggested this constraint.")
 				.arg("Benahmed Abdelkrim");
@@ -2934,10 +2934,11 @@ void ListSpaceConstraints::helpClicked()
 				 " are not available in that time slot with a weight of 100% (not lower).");
 				s+="\n\n";
 				s+=tr("You have some examples in the %1 directory of the FET examples, and you can read more on these"
-				 " two FET forum links: %2 and %3.")
+				 " three FET forum links: %2, %3, and %4.")
 				 .arg("exams")
 				 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=4448.0")
-				 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=6772.0");
+				 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=6772.0")
+				 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=7040.0");
 				s+="\n";
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);

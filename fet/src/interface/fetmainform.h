@@ -157,8 +157,8 @@ private:
 
 	QAction* dataSpaceConstraintsTeacherMaxActivitiesInRoomAction;
 
-	QAction* dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction;
-	QAction* dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction;
+	QAction* dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction;
+	QAction* dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction;
 
 	QAction* dataSpaceConstraintsTeacherRoomNotAvailableTimesAction;
 	QAction* dataSpaceConstraintsActivityPreferredRoomAction;
@@ -669,8 +669,8 @@ public Q_SLOTS:
 
 	void dataSpaceConstraintsTeacherMaxActivitiesInRoomAction_triggered();
 
-	void dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction_triggered();
-	void dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction_triggered();
+	void dataSpaceConstraintsBuildingMinActivitiesInEachAvailableTimeSlotAction_triggered();
+	void dataSpaceConstraintsBuildingsMinActivitiesInEachAvailableTimeSlotAction_triggered();
 
 	void dataSpaceConstraintsTeacherRoomNotAvailableTimesAction_triggered();
 

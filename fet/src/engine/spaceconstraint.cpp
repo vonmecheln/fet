@@ -1046,25 +1046,27 @@ QDataStream& operator<<(QDataStream& stream, const ConstraintRoomsOccupyMaxSetsO
 }
 
 //78
-QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingMinOneActivityInEachAvailableTimeSlot& sc)
+QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingMinActivitiesInEachAvailableTimeSlot& sc)
 {
 	//stream<<sc.type;
 	stream<<sc.weightPercentage;
 	stream<<sc.active;
 	stream<<sc.comments;
 
-	stream<<sc.building;
+	stream<<sc.building<<sc.minActivities;
 
 	return stream;
 }
 
 //79
-QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot& sc)
+QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot& sc)
 {
 	//stream<<sc.type;
 	stream<<sc.weightPercentage;
 	stream<<sc.active;
 	stream<<sc.comments;
+
+	stream<<sc.minActivities;
 
 	return stream;
 }
@@ -2108,25 +2110,27 @@ QDataStream& operator>>(QDataStream& stream, ConstraintRoomsOccupyMaxSetsOfTimeS
 }
 
 //78
-QDataStream& operator>>(QDataStream& stream, ConstraintBuildingMinOneActivityInEachAvailableTimeSlot& sc)
+QDataStream& operator>>(QDataStream& stream, ConstraintBuildingMinActivitiesInEachAvailableTimeSlot& sc)
 {
 	//stream>>sc.type;
 	stream>>sc.weightPercentage;
 	stream>>sc.active;
 	stream>>sc.comments;
 
-	stream>>sc.building;
+	stream>>sc.building>>sc.minActivities;
 
 	return stream;
 }
 
 //79
-QDataStream& operator>>(QDataStream& stream, ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot& sc)
+QDataStream& operator>>(QDataStream& stream, ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot& sc)
 {
 	//stream>>sc.type;
 	stream>>sc.weightPercentage;
 	stream>>sc.active;
 	stream>>sc.comments;
+
+	stream>>sc.minActivities;
 
 	return stream;
 }
@@ -2413,9 +2417,9 @@ bool SpaceConstraint::canBeUsedInOfficialMode()
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_OCCUPY_MAX_SETS_OF_TIME_SLOTS_FROM_SELECTION:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
@@ -2596,9 +2600,9 @@ bool SpaceConstraint::canBeUsedInMorningsAfternoonsMode()
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_OCCUPY_MAX_SETS_OF_TIME_SLOTS_FROM_SELECTION:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
@@ -2742,9 +2746,9 @@ bool SpaceConstraint::canBeUsedInBlockPlanningMode()
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_OCCUPY_MAX_SETS_OF_TIME_SLOTS_FROM_SELECTION:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
@@ -2888,9 +2892,9 @@ bool SpaceConstraint::canBeUsedInTermsMode()
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_OCCUPY_MAX_SETS_OF_TIME_SLOTS_FROM_SELECTION:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			[[fallthrough]];
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
@@ -26382,51 +26386,55 @@ void ConstraintRoomsOccupyMaxSetsOfTimeSlotsFromSelection::updateConstraintsForN
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::ConstraintBuildingMinOneActivityInEachAvailableTimeSlot()
+ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::ConstraintBuildingMinActivitiesInEachAvailableTimeSlot()
 	: SpaceConstraint()
 {
-	this->type=CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT;
+	this->type=CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT;
 }
 
-ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::ConstraintBuildingMinOneActivityInEachAvailableTimeSlot(double wp, const QString& _building)
+ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::ConstraintBuildingMinActivitiesInEachAvailableTimeSlot(double wp, const QString& _building, int _minActivities)
  : SpaceConstraint(wp)
  {
 	this->building=_building;
+	this->minActivities=_minActivities;
 
-	this->type=CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT;
+	this->type=CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::computeInternalStructure(QWidget* parent, Rules& r)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::computeInternalStructure(QWidget* parent, Rules& r)
 {
 	Q_UNUSED(parent);
 
 	building_ID=r.buildingsHash.value(building, -1);
 	assert(this->building_ID>=0);
+	
+	assert(minActivities>0);
 
 	return true;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::hasInactiveActivities(Rules& r)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::hasInactiveActivities(Rules& r)
 {
 	Q_UNUSED(r);
 	return false;
 }
 
-QString ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::getXmlDescription(Rules& r)
+QString ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::getXmlDescription(Rules& r)
 {
 	Q_UNUSED(r);
 
-	QString s=IL2+"<ConstraintBuildingMinOneActivityInEachAvailableTimeSlot>\n";
+	QString s=IL2+"<ConstraintBuildingMinActivitiesInEachAvailableTimeSlot>\n";
 	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(this->weightPercentage)+"</Weight_Percentage>\n";
 	s+=IL3+"<Building>"+protect(this->building)+"</Building>\n";
+	s+=IL3+"<Min_Activities>"+CustomFETString::number(this->minActivities)+"</Min_Activities>\n";
 
 	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
 	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
-	s+=IL2+"</ConstraintBuildingMinOneActivityInEachAvailableTimeSlot>\n";
+	s+=IL2+"</ConstraintBuildingMinActivitiesInEachAvailableTimeSlot>\n";
 	return s;
 }
 
-QString ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::getDescription(Rules& r)
+QString ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::getDescription(Rules& r)
 {
 	Q_UNUSED(r);
 
@@ -26440,14 +26448,15 @@ QString ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::getDescription(
 	
 	QString s;
 	//s+=tr("Exam", "Exam space constraint, meaning a space constraint designed for exams timetables");s+=QString(": ");
-	s+=tr("Building min one activity in each available time slot");s+=translatedCommaSpace();
+	s+=tr("Building min activities in each available time slot");s+=translatedCommaSpace();
 	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
-	s+=tr("B:%1", "Building").arg(this->building);
+	s+=tr("B:%1", "Building").arg(this->building);s+=translatedCommaSpace();
+	s+=tr("mA:%1", "Minimum number of activities").arg(this->minActivities);
 
 	return begin+s+end;
 }
 
-QString ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::getDetailedDescription(Rules& r, bool richText, bool colors, bool showTeacherDetails)
+QString ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::getDetailedDescription(Rules& r, bool richText, bool colors, bool showTeacherDetails)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(colors);
@@ -26455,9 +26464,10 @@ QString ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::getDetailedDesc
 
 	//QString s=tr("Exam space constraint", "A space constraint designed for exams timetables");s+="\n";
 	QString s=tr("Space constraint");s+="\n";
-	s+=tr("A building has min one activity in each available time slot");s+="\n";
+	s+=tr("A building has a minimum number of activities in each available time slot");s+="\n";
 	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
 	s+=tr("Building=%1").arg(this->building);s+="\n";
+	s+=tr("Minimum number of activities=%1").arg(this->minActivities);s+="\n";
 
 	if(!active){
 		s+=tr("Active space constraint=%1", "Represents a yes/no value, if a space constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
@@ -26471,7 +26481,7 @@ QString ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::getDetailedDesc
 	return richText?protect4(s):s;
 }
 
-double ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString)
+double ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString)
 {
 	//if the matrix roomsMatrix is already calculated, do not calculate it again!
 	if(!c.roomsMatrixReady){
@@ -26482,33 +26492,35 @@ double ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::fitness(Solution
 	}
 
 	int nbroken=0;
-
 	int b=this->building_ID;
 	
 	for(int d=0; d<r.nDaysPerWeek; d++){
 		for(int h=0; h<r.nHoursPerDay; h++){
 			if(!breakDayHour[d][h] && !buildingNotAvailableDayHour[b][d][h]){
 				int rm;
+				int cnt=0;
+				
 				for(rm=0; rm<r.nInternalRooms; rm++){
 					if(r.internalRoomsList[rm]->buildingIndex==b){
 						if(roomsMatrix[rm][d][h]>0){
-							break;
+							cnt++;
 						}
 					}
 				}
-				if(rm==r.nInternalRooms){
-					nbroken++;
+				if(cnt < this->minActivities){
+					int nWrong=this->minActivities-cnt;
+					nbroken+=nWrong;
 
 					if(conflictsString!=nullptr){
 						QString s=(tr(
-						 "Space constraint building min one activity in each available time slot broken for building %1, time slot's day %2, time slot's hour %3.")
+						 "Space constraint building min activities in each available time slot broken for building %1, time slot's day %2, time slot's hour %3.")
 						 .arg(r.internalBuildingsList[b]->name)
 						 .arg(r.daysOfTheWeek[d])
 						 .arg(r.hoursOfTheDay[h])
 						 )
 						 +" "
 						 +
-						 (tr("This increases the conflicts total by %1").arg(CustomFETString::numberPlusTwoDigitsPrecision(weightPercentage/100)));
+						 (tr("This increases the conflicts total by %1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nWrong*weightPercentage/100)));
 						
 						dl.append(s);
 						cl.append(weightPercentage/100);
@@ -26526,7 +26538,7 @@ double ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::fitness(Solution
 	return weightPercentage/100 * nbroken;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToActivity(Rules& r, int aid)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToActivity(Rules& r, int aid)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(aid);
@@ -26534,28 +26546,28 @@ bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToActivit
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToTeacher(const QString& t)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToTeacher(const QString& t)
 {
 	Q_UNUSED(t)
 
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToSubject(const QString& s)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToSubject(const QString& s)
 {
 	Q_UNUSED(s);
 
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToActivityTag(const QString& s)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToActivityTag(const QString& s)
 {
 	Q_UNUSED(s);
 
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToStudentsSet(Rules& r, const QString& s)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToStudentsSet(Rules& r, const QString& s)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(s);
@@ -26563,38 +26575,38 @@ bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToStudent
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToRoom(const QString& r)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToRoom(const QString& r)
 {
 	Q_UNUSED(r);
 
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::isRelatedToBuilding(const QString& b)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::isRelatedToBuilding(const QString& b)
 {
 	return this->building==b;
 }
 
-int ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::categoryOfSpaceConstraint()
+int ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::categoryOfSpaceConstraint()
 {
 	return IS_BUILDING_SPACE_CONSTRAINT;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::hasWrongDayOrHour(Rules& r)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::hasWrongDayOrHour(Rules& r)
 {
 	Q_UNUSED(r);
 	
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::canRepairWrongDayOrHour(Rules& r)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::canRepairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
 	
 	return false;
 }
 
-bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::repairWrongDayOrHour(Rules& r)
+bool ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::repairWrongDayOrHour(Rules& r)
 {
 	Q_UNUSED(r);
 	assert(0);
@@ -26602,7 +26614,7 @@ bool ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::repairWrongDayOrHo
 	return true;
 }
 
-void ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+void ConstraintBuildingMinActivitiesInEachAvailableTimeSlot::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(newExistingDaysHash);
@@ -26611,46 +26623,51 @@ void ConstraintBuildingMinOneActivityInEachAvailableTimeSlot::updateConstraintsF
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot()
+ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot()
 	: SpaceConstraint()
 {
-	this->type=CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT;
+	this->type=CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT;
 }
 
-ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot(double wp)
+ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot(double wp, int _minActivities)
  : SpaceConstraint(wp)
  {
-	this->type=CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT;
+	this->type=CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT;
+	
+	this->minActivities=_minActivities;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::computeInternalStructure(QWidget* parent, Rules& r)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::computeInternalStructure(QWidget* parent, Rules& r)
 {
 	Q_UNUSED(parent);
 	Q_UNUSED(r);
 
+	assert(minActivities>0);
+
 	return true;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::hasInactiveActivities(Rules& r)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::hasInactiveActivities(Rules& r)
 {
 	Q_UNUSED(r);
 	return false;
 }
 
-QString ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::getXmlDescription(Rules& r)
+QString ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::getXmlDescription(Rules& r)
 {
 	Q_UNUSED(r);
 
-	QString s=IL2+"<ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot>\n";
+	QString s=IL2+"<ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot>\n";
 	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(this->weightPercentage)+"</Weight_Percentage>\n";
+	s+=IL3+"<Min_Activities>"+CustomFETString::number(this->minActivities)+"</Min_Activities>\n";
 
 	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
 	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
-	s+=IL2+"</ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot>\n";
+	s+=IL2+"</ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot>\n";
 	return s;
 }
 
-QString ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::getDescription(Rules& r)
+QString ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::getDescription(Rules& r)
 {
 	Q_UNUSED(r);
 
@@ -26664,13 +26681,14 @@ QString ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::getDescription
 	
 	QString s;
 	//s+=tr("Exam", "Exam space constraint, meaning a space constraint designed for exams timetables");s+=QString(": ");
-	s+=tr("Buildings min one activity in each available time slot");s+=translatedCommaSpace();
-	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));
+	s+=tr("Buildings min activities in each available time slot");s+=translatedCommaSpace();
+	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
+	s+=tr("mA:%1", "Minimum number of activities").arg(this->minActivities);
 
 	return begin+s+end;
 }
 
-QString ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::getDetailedDescription(Rules& r, bool richText, bool colors, bool showTeacherDetails)
+QString ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::getDetailedDescription(Rules& r, bool richText, bool colors, bool showTeacherDetails)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(colors);
@@ -26678,8 +26696,9 @@ QString ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::getDetailedDes
 
 	//QString s=tr("Exam space constraint", "A space constraint designed for exams timetables");s+="\n";
 	QString s=tr("Space constraint");s+="\n";
-	s+=tr("All buildings have min one activity in each available time slot");s+="\n";
+	s+=tr("All buildings have a minimum number of activities in each available time slot");s+="\n";
 	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
+	s+=tr("Minimum number of activities=%1").arg(this->minActivities);s+="\n";
 
 	if(!active){
 		s+=tr("Active space constraint=%1", "Represents a yes/no value, if a space constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
@@ -26693,7 +26712,7 @@ QString ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::getDetailedDes
 	return richText?protect4(s):s;
 }
 
-double ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString)
+double ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString)
 {
 	//if the matrix roomsMatrix is already calculated, do not calculate it again!
 	if(!c.roomsMatrixReady){
@@ -26711,26 +26730,29 @@ double ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::fitness(Solutio
 			for(int h=0; h<r.nHoursPerDay; h++){
 				if(!breakDayHour[d][h] && !buildingNotAvailableDayHour[b][d][h]){
 					int rm;
+					int cnt=0;
+					
 					for(rm=0; rm<r.nInternalRooms; rm++){
 						if(r.internalRoomsList[rm]->buildingIndex==b){
 							if(roomsMatrix[rm][d][h]>0){
-								break;
+								cnt++;
 							}
 						}
 					}
-					if(rm==r.nInternalRooms){
-						nbroken++;
+					if(cnt < this->minActivities){
+						int nWrong=this->minActivities-cnt;
+						nbroken+=nWrong;
 
 						if(conflictsString!=nullptr){
 							QString s=(tr(
-							 "Space constraint buildings min one activity in each available time slot broken for building %1, time slot's day %2, time slot's hour %3.")
+							 "Space constraint buildings min activities in each available time slot broken for building %1, time slot's day %2, time slot's hour %3.")
 							 .arg(r.internalBuildingsList[b]->name)
 							 .arg(r.daysOfTheWeek[d])
 							 .arg(r.hoursOfTheDay[h])
 							 )
 							 +" "
 							 +
-							 (tr("This increases the conflicts total by %1").arg(CustomFETString::numberPlusTwoDigitsPrecision(weightPercentage/100)));
+							 (tr("This increases the conflicts total by %1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nWrong*weightPercentage/100)));
 							
 							dl.append(s);
 							cl.append(weightPercentage/100);
@@ -26749,7 +26771,7 @@ double ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::fitness(Solutio
 	return weightPercentage/100 * nbroken;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToActivity(Rules& r, int aid)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToActivity(Rules& r, int aid)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(aid);
@@ -26757,28 +26779,28 @@ bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToActivi
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToTeacher(const QString& t)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToTeacher(const QString& t)
 {
 	Q_UNUSED(t)
 
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToSubject(const QString& s)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToSubject(const QString& s)
 {
 	Q_UNUSED(s);
 
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToActivityTag(const QString& s)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToActivityTag(const QString& s)
 {
 	Q_UNUSED(s);
 
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToStudentsSet(Rules& r, const QString& s)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToStudentsSet(Rules& r, const QString& s)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(s);
@@ -26786,40 +26808,40 @@ bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToStuden
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToRoom(const QString& r)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToRoom(const QString& r)
 {
 	Q_UNUSED(r);
 
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::isRelatedToBuilding(const QString& b)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::isRelatedToBuilding(const QString& b)
 {
 	Q_UNUSED(b);
 
 	return true;
 }
 
-int ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::categoryOfSpaceConstraint()
+int ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::categoryOfSpaceConstraint()
 {
 	return IS_BUILDING_SPACE_CONSTRAINT;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::hasWrongDayOrHour(Rules& r)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::hasWrongDayOrHour(Rules& r)
 {
 	Q_UNUSED(r);
 	
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::canRepairWrongDayOrHour(Rules& r)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::canRepairWrongDayOrHour(Rules& r)
 {
 	assert(hasWrongDayOrHour(r));
 	
 	return false;
 }
 
-bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::repairWrongDayOrHour(Rules& r)
+bool ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::repairWrongDayOrHour(Rules& r)
 {
 	Q_UNUSED(r);
 	assert(0);
@@ -26827,7 +26849,7 @@ bool ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::repairWrongDayOrH
 	return true;
 }
 
-void ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+void ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(newExistingDaysHash);

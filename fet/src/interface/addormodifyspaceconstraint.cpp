@@ -2362,33 +2362,45 @@ AddOrModifySpaceConstraint::AddOrModifySpaceConstraint(QWidget* parent, int _typ
 				break;
 			}
 		//78
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
 				if(oldsc==nullptr){
-					dialogTitle=tr("Add building min one activity in each available time slot", "The title of the dialog to add a new constraint of this type");
-					dialogName=QString("AddConstraintBuildingMinOneActivityInEachAvailableTimeSlot");
+					dialogTitle=tr("Add building min activities in each available time slot", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintBuildingMinActivitiesInEachAvailableTimeSlot");
 				}
 				else{
-					dialogTitle=tr("Modify building min one activity in each available time slot", "The title of the dialog to modify a new constraint of this type");
-					dialogName=QString("ModifyConstraintBuildingMinOneActivityInEachAvailableTimeSlot");
+					dialogTitle=tr("Modify building min activities in each available time slot", "The title of the dialog to modify a new constraint of this type");
+					dialogName=QString("ModifyConstraintBuildingMinActivitiesInEachAvailableTimeSlot");
 				}
 
 				buildingLabel=new QLabel(tr("Building"));
 				buildingsComboBox=new QComboBox;
 
+				labelForSpinBox=new QLabel(tr("Min activities"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(1);
+				spinBox->setMaximum(MAX_ACTIVITIES);
+				spinBox->setValue(1);
+
 				break;
 			}
 		//79
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
 				if(oldsc==nullptr){
-					dialogTitle=tr("Add buildings min one activity in each available time slot", "The title of the dialog to add a new constraint of this type");
-					dialogName=QString("AddConstraintBuildingsMinOneActivityInEachAvailableTimeSlot");
+					dialogTitle=tr("Add buildings min activities in each available time slot", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintBuildingsMinActivitiesInEachAvailableTimeSlot");
 				}
 				else{
-					dialogTitle=tr("Modify buildings min one activity in each available time slot", "The title of the dialog to modify a new constraint of this type");
-					dialogName=QString("ModifyConstraintBuildingsMinOneActivityInEachAvailableTimeSlot");
+					dialogTitle=tr("Modify buildings min activities in each available time slot", "The title of the dialog to modify a new constraint of this type");
+					dialogName=QString("ModifyConstraintBuildingsMinActivitiesInEachAvailableTimeSlot");
 				}
+
+				labelForSpinBox=new QLabel(tr("Min activities"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(1);
+				spinBox->setMaximum(MAX_ACTIVITIES);
+				spinBox->setValue(1);
 
 				break;
 			}
@@ -4406,18 +4418,22 @@ AddOrModifySpaceConstraint::AddOrModifySpaceConstraint(QWidget* parent, int _typ
 					break;
 				}
 			//78
-			case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)oldsc;
+					ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)oldsc;
 
 					buildingsComboBox->setCurrentIndex(buildingsComboBox->findText(ctr->building));
+
+					spinBox->setValue(ctr->minActivities);
 
 					break;
 				}
 			//79
-			case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+			case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 				{
-					//ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* ctr=(ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot*)oldsc;
+					ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* ctr=(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot*)oldsc;
+
+					spinBox->setValue(ctr->minActivities);
 
 					break;
 				}
@@ -5969,16 +5985,16 @@ void AddOrModifySpaceConstraint::addConstraintClicked()
 				break;
 			}
 		//78
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				sc=new ConstraintBuildingMinOneActivityInEachAvailableTimeSlot(weight, buildingsComboBox->currentText());
+				sc=new ConstraintBuildingMinActivitiesInEachAvailableTimeSlot(weight, buildingsComboBox->currentText(), spinBox->value());
 
 				break;
 			}
 		//79
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				sc=new ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot(weight);
+				sc=new ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot(weight, spinBox->value());
 
 				break;
 			}
@@ -8089,18 +8105,21 @@ void AddOrModifySpaceConstraint::okClicked()
 				break;
 			}
 		//78
-		case CONSTRAINT_BUILDING_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDING_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				ConstraintBuildingMinOneActivityInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinOneActivityInEachAvailableTimeSlot*)oldsc;
+				ConstraintBuildingMinActivitiesInEachAvailableTimeSlot* ctr=(ConstraintBuildingMinActivitiesInEachAvailableTimeSlot*)oldsc;
 
 				ctr->building=buildingsComboBox->currentText();
+				ctr->minActivities=spinBox->value();
 
 				break;
 			}
 		//79
-		case CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT:
+		case CONSTRAINT_BUILDINGS_MIN_ACTIVITIES_IN_EACH_AVAILABLE_TIME_SLOT:
 			{
-				//ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot* ctr=(ConstraintBuildingsMinOneActivityInEachAvailableTimeSlot*)oldsc;
+				ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot* ctr=(ConstraintBuildingsMinActivitiesInEachAvailableTimeSlot*)oldsc;
+
+				ctr->minActivities=spinBox->value();
 
 				break;
 			}
