@@ -83,7 +83,7 @@ HelpAboutForm::HelpAboutForm(QWidget* parent): QDialog(parent)
 	 "or a combination of these), %2 are the copyright holders").arg("2002-2026").arg("Liviu Lalescu, Volker Dirr");
 	about+=QString("<br /><br />");
 	about+=tr("Version: %1 (%2 %3).", "%1 is the current FET version, %2 is the current release month, %3 is the current release year").arg(FET_VERSION)
-	 .arg(QCoreApplication::translate("MonthsNames", "September")).arg("2026");
+	 .arg(QCoreApplication::translate("MonthsNames", "October")).arg("2026");
 	about+=QString("<br /><br />");
 	about+=tr("Licensed under the GNU Affero General Public License version 3.");
 	about+=QString("<br /><br />");
@@ -1595,6 +1595,16 @@ HelpAboutForm::HelpAboutForm(QWidget* parent): QDialog(parent)
 	thanksTo+=QString("Abdeljalil LAABAD");
 	thanksTo+=QString("<br />");
 	thanksTo+=QString("Ahmed Messaoudi");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("Herbadji Djamel");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("abd");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("xdv");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("Massimiliano Spaziani");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("Mohamed Harmich");
 	thanksTo+=QString("<br />");
 	
 	thanksToTextBrowser->setHtml(thanksTo);

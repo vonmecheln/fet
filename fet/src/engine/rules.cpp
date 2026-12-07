@@ -2177,6 +2177,62 @@ QDataStream& operator<<(QDataStream& stream, const Rules& rules)
 					stream<<*c;
 					break;
 				}
+			//264
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyMorningGaps* c=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//265
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyMorningGaps* c=(ConstraintStudentsMaxSingleEarlyMorningGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//266
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* c=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//267
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyAfternoonGaps* c=(ConstraintStudentsMaxSingleEarlyAfternoonGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//268
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* c=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)ctr;
+					stream<<*c;
+					break;
+				}
+			//269
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* c=(ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon*)ctr;
+					stream<<*c;
+					break;
+				}
+			//270
+			case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsSetMaxHoursContinuouslyRealDays* c=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)ctr;
+					stream<<*c;
+					break;
+				}
+			//271
+			case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsMaxHoursContinuouslyRealDays* c=(ConstraintStudentsMaxHoursContinuouslyRealDays*)ctr;
+					stream<<*c;
+					break;
+				}
 			
 			default:
 				assert(0);
@@ -5111,7 +5167,71 @@ QDataStream& operator>>(QDataStream& stream, Rules& rules)
 					rules.timeConstraintsList.append(c);
 					break;
 				}
-				
+			//264
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyMorningGaps* c=new ConstraintStudentsSetMaxSingleEarlyMorningGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//265
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyMorningGaps* c=new ConstraintStudentsMaxSingleEarlyMorningGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//266
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* c=new ConstraintStudentsSetMaxSingleEarlyAfternoonGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//267
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyAfternoonGaps* c=new ConstraintStudentsMaxSingleEarlyAfternoonGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//268
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* c=new ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//269
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* c=new ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//270
+			case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsSetMaxHoursContinuouslyRealDays* c=new ConstraintStudentsSetMaxHoursContinuouslyRealDays;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//271
+			case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsMaxHoursContinuouslyRealDays* c=new ConstraintStudentsMaxHoursContinuouslyRealDays;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			
 			default:
 				//commented, so that the program won't crash on wrong history files.
 				//assert(0);
@@ -9519,6 +9639,13 @@ bool Rules::modifyStudentsSet(const QString& initialStudentsSetName, const QStri
 							crt_constraint->students=finalStudentsSetName;
 						break;
 					}
+				case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+					{
+						ConstraintStudentsSetMaxHoursContinuouslyRealDays* crt_constraint=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)ctr;
+						if(initialStudentsSetName == crt_constraint->students)
+							crt_constraint->students=finalStudentsSetName;
+						break;
+					}
 				case CONSTRAINT_STUDENTS_SET_ACTIVITY_TAG_MAX_HOURS_CONTINUOUSLY:
 					{
 						ConstraintStudentsSetActivityTagMaxHoursContinuously* crt_constraint=(ConstraintStudentsSetActivityTagMaxHoursContinuously*)ctr;
@@ -9911,6 +10038,28 @@ bool Rules::modifyStudentsSet(const QString& initialStudentsSetName, const QStri
 						break;
 					}
 
+				case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+					{
+						ConstraintStudentsSetMaxSingleEarlyMorningGaps* crt_constraint=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)ctr;
+						if(initialStudentsSetName == crt_constraint->students)
+							crt_constraint->students=finalStudentsSetName;
+						break;
+					}
+				case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+					{
+						ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* crt_constraint=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)ctr;
+						if(initialStudentsSetName == crt_constraint->students)
+							crt_constraint->students=finalStudentsSetName;
+						break;
+					}
+				case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+					{
+						ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* crt_constraint=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)ctr;
+						if(initialStudentsSetName == crt_constraint->students)
+							crt_constraint->students=finalStudentsSetName;
+						break;
+					}
+
 				default:
 					//do nothing.
 					break;
@@ -10101,6 +10250,13 @@ bool Rules::modifyStudentsSets(const QHash<QString, QString>& oldAndNewStudentsS
 			case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY:
 				{
 					ConstraintStudentsSetMaxHoursContinuously* crt_constraint=(ConstraintStudentsSetMaxHoursContinuously*)ctr;
+					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
+						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsSetMaxHoursContinuouslyRealDays* crt_constraint=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)ctr;
 					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
 						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
 					break;
@@ -10492,6 +10648,27 @@ bool Rules::modifyStudentsSets(const QHash<QString, QString>& oldAndNewStudentsS
 			case CONSTRAINT_STUDENTS_SET_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 				{
 					ConstraintStudentsSetMaxActivityTagChangesPerWeek* crt_constraint=(ConstraintStudentsSetMaxActivityTagChangesPerWeek*)ctr;
+					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
+						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyMorningGaps* crt_constraint=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)ctr;
+					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
+						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* crt_constraint=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)ctr;
+					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
+						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* crt_constraint=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)ctr;
 					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
 						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
 					break;
@@ -13190,6 +13367,13 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 						toBeRemovedTime.append(tc);
 					break;
 				}
+			case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsSetMaxHoursContinuouslyRealDays* c=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)tc;
+					if(!permanentStudentsHash.contains(c->students))
+						toBeRemovedTime.append(tc);
+					break;
+				}
 			case CONSTRAINT_STUDENTS_ACTIVITY_TAG_MAX_HOURS_CONTINUOUSLY:
 				{
 					ConstraintStudentsActivityTagMaxHoursContinuously* c=(ConstraintStudentsActivityTagMaxHoursContinuously*)tc;
@@ -14473,6 +14657,28 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 			case CONSTRAINT_STUDENTS_SET_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 				{
 					ConstraintStudentsSetMaxActivityTagChangesPerWeek* c=(ConstraintStudentsSetMaxActivityTagChangesPerWeek*)tc;
+					if(!permanentStudentsHash.contains(c->students))
+						toBeRemovedTime.append(tc);
+					break;
+				}
+
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyMorningGaps* c=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)tc;
+					if(!permanentStudentsHash.contains(c->students))
+						toBeRemovedTime.append(tc);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* c=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)tc;
+					if(!permanentStudentsHash.contains(c->students))
+						toBeRemovedTime.append(tc);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* c=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)tc;
 					if(!permanentStudentsHash.contains(c->students))
 						toBeRemovedTime.append(tc);
 					break;
@@ -18004,6 +18210,12 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuously")){
 					crt_constraint=readStudentsSetMaxHoursContinuously(xmlReader, xmlReadingLog);
 				}
+				else if(xmlReader.name()==QString("ConstraintStudentsMaxHoursContinuouslyRealDays")){
+					crt_constraint=readStudentsMaxHoursContinuouslyRealDays(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuouslyRealDays")){
+					crt_constraint=readStudentsSetMaxHoursContinuouslyRealDays(xmlReader, xmlReadingLog);
+				}
 				else if(xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursContinuously")){
 					crt_constraint=readStudentsSetActivityTagMaxHoursContinuously(xmlReader, xmlReadingLog);
 				}
@@ -18322,6 +18534,25 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				}
 				else if(xmlReader.name()==QString("ConstraintTeachersMaxSingleGapsInSelectedTimeSlots")){
 					crt_constraint=readTeachersMaxSingleGapsInSelectedTimeSlots(xmlReader, xmlReadingLog);
+				}
+
+				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyMorningGaps")){
+					crt_constraint=readStudentsSetMaxSingleEarlyMorningGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyMorningGaps")){
+					crt_constraint=readStudentsMaxSingleEarlyMorningGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyAfternoonGaps")){
+					crt_constraint=readStudentsSetMaxSingleEarlyAfternoonGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyAfternoonGaps")){
+					crt_constraint=readStudentsMaxSingleEarlyAfternoonGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon")){
+					crt_constraint=readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon")){
+					crt_constraint=readStudentsMaxSingleGapsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
 				}
 
 				else if(xmlReader.name()==QString("ConstraintStudentsEarly")){
@@ -24599,6 +24830,151 @@ TimeConstraint* Rules::readStudentsSetMaxHoursContinuously(QXmlStreamReader& xml
 	return cn;
 }
 
+TimeConstraint* Rules::readStudentsMaxHoursContinuouslyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxHoursContinuouslyRealDays"));
+	ConstraintStudentsMaxHoursContinuouslyRealDays* cn=new ConstraintStudentsMaxHoursContinuouslyRealDays();
+	cn->maxHoursContinuously=-1;
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight")){
+			//cn->weight=customFETStrToDouble(text);
+			xmlReader.skipCurrentElement();
+			xmlReadingLog+="    Ignoring old tag - weight - making weight percentage=100\n";
+			cn->weightPercentage=100;
+		}
+		else if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Compulsory")){
+			QString text=xmlReader.readElementText();
+			if(text=="yes"){
+				//cn->compulsory=true;
+				xmlReadingLog+="    Ignoring old tag - Current constraint is compulsory\n";
+				cn->weightPercentage=100;
+			}
+			else{
+				//cn->compulsory=false;
+				xmlReadingLog+="    Old tag - current constraint is not compulsory - making weightPercentage=0%\n";
+				cn->weightPercentage=0;
+			}
+		}
+		else if(xmlReader.name()==QString("Maximum_Hours_Continuously")){
+			QString text=xmlReader.readElementText();
+			cn->maxHoursContinuously=text.toInt();
+			if(cn->maxHoursContinuously<0){
+				xmlReader.raiseError(tr("%1 is incorrect").arg("Maximum_Hours_Continuously"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			xmlReadingLog+="    Read maxHoursContinuously="+CustomFETString::number(cn->maxHoursContinuously)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	if(cn->maxHoursContinuously<0){
+		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Continuously"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	assert(cn->maxHoursContinuously>=0);
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsSetMaxHoursContinuouslyRealDays(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxHoursContinuouslyRealDays"));
+	ConstraintStudentsSetMaxHoursContinuouslyRealDays* cn=new ConstraintStudentsSetMaxHoursContinuouslyRealDays();
+	cn->maxHoursContinuously=-1;
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight")){
+			//cn->weight=customFETStrToDouble(text);
+			xmlReader.skipCurrentElement();
+			xmlReadingLog+="    Ignoring old tag - weight - making weight percentage=100\n";
+			cn->weightPercentage=100;
+		}
+		else if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Compulsory")){
+			QString text=xmlReader.readElementText();
+			if(text=="yes"){
+				//cn->compulsory=true;
+				xmlReadingLog+="    Ignoring old tag - Current constraint is compulsory\n";
+				cn->weightPercentage=100;
+			}
+			else{
+				//cn->compulsory=false;
+				xmlReadingLog+="    Old tag - current constraint is not compulsory - making weightPercentage=0%\n";
+				cn->weightPercentage=0;
+			}
+		}
+		else if(xmlReader.name()==QString("Maximum_Hours_Continuously")){
+			QString text=xmlReader.readElementText();
+			cn->maxHoursContinuously=text.toInt();
+			if(cn->maxHoursContinuously<0){
+				xmlReader.raiseError(tr("%1 is incorrect").arg("Maximum_Hours_Continuously"));
+				delete cn;
+				cn=nullptr;
+				return nullptr;
+			}
+			xmlReadingLog+="    Read maxHoursContinuously="+CustomFETString::number(cn->maxHoursContinuously)+"\n";
+		}
+		else if(xmlReader.name()==QString("Students")){
+			QString text=xmlReader.readElementText();
+			cn->students=text;
+			xmlReadingLog+="    Read students name="+cn->students+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	if(cn->maxHoursContinuously<0){
+		xmlReader.raiseError(tr("%1 not found").arg("Maximum_Hours_Continuously"));
+		delete cn;
+		cn=nullptr;
+		return nullptr;
+	}
+	assert(cn->maxHoursContinuously>=0);
+	return cn;
+}
+
 TimeConstraint* Rules::readStudentsSetActivityTagMaxHoursContinuously(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetActivityTagMaxHoursContinuously"));
 	ConstraintStudentsSetActivityTagMaxHoursContinuously* cn=new ConstraintStudentsSetActivityTagMaxHoursContinuously();
@@ -30513,6 +30889,250 @@ TimeConstraint* Rules::readTeachersMaxSingleGapsInSelectedTimeSlots(QXmlStreamRe
 		delete cn;
 		cn=nullptr;
 		return nullptr;
+	}
+	return cn;
+}
+
+//2026-09-27
+TimeConstraint* Rules::readStudentsSetMaxSingleEarlyMorningGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyMorningGaps"));
+	ConstraintStudentsSetMaxSingleEarlyMorningGaps* cn=new ConstraintStudentsSetMaxSingleEarlyMorningGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else if(xmlReader.name()==QString("Students")){
+			QString text=xmlReader.readElementText();
+			cn->students=text;
+			xmlReadingLog+="    Read students name="+cn->students+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsMaxSingleEarlyMorningGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyMorningGaps"));
+	ConstraintStudentsMaxSingleEarlyMorningGaps* cn=new ConstraintStudentsMaxSingleEarlyMorningGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsSetMaxSingleEarlyAfternoonGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyAfternoonGaps"));
+	ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* cn=new ConstraintStudentsSetMaxSingleEarlyAfternoonGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else if(xmlReader.name()==QString("Students")){
+			QString text=xmlReader.readElementText();
+			cn->students=text;
+			xmlReadingLog+="    Read students name="+cn->students+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsMaxSingleEarlyAfternoonGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyAfternoonGaps"));
+	ConstraintStudentsMaxSingleEarlyAfternoonGaps* cn=new ConstraintStudentsMaxSingleEarlyAfternoonGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon"));
+	ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* cn=new ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else if(xmlReader.name()==QString("Students")){
+			QString text=xmlReader.readElementText();
+			cn->students=text;
+			xmlReadingLog+="    Read students name="+cn->students+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsMaxSingleGapsBetweenMorningAndAfternoon(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon"));
+	ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* cn=new ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
 	}
 	return cn;
 }

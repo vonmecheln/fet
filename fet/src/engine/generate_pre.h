@@ -986,6 +986,17 @@ bool computeStudentsMaxHoursContinuously(QWidget* parent);
 ////////END   students (set) max hours continuously
 
 
+////////BEGIN students (set) max hours continuously real days
+extern Matrix1D<double> subgroupsMaxHoursContinuouslyRealDaysPercentages1;
+extern Matrix1D<int> subgroupsMaxHoursContinuouslyRealDaysMaxHours1;
+
+extern Matrix1D<double> subgroupsMaxHoursContinuouslyRealDaysPercentages2;
+extern Matrix1D<int> subgroupsMaxHoursContinuouslyRealDaysMaxHours2;
+
+bool computeStudentsMaxHoursContinuouslyRealDays(QWidget* parent);
+////////END   students (set) max hours continuously real days
+
+
 ///////BEGIN students (set) activity tag max hours daily
 extern bool haveStudentsActivityTagMaxHoursDaily;
 
@@ -1946,6 +1957,26 @@ extern Matrix1D<QList<int>> activitiesWithDuration1ForTeacher;
 bool computeTeachersMaxSingleGapsInSelectedTimeSlots(QWidget* parent);
 
 /////////////////////////////////////////////////////////////////////////
+
+///////
+
+//2026-09-27
+extern bool haveStudentsMaxSingleEarlyMorningGaps;
+extern Matrix1D<double> subgroupsMaxSingleEarlyMorningGapsPercentages;
+extern Matrix1D<int> subgroupsMaxSingleEarlyMorningGapsMaxGaps;
+bool computeSubgroupsMaxSingleEarlyMorningGapsPercentages(QWidget* parent);
+
+extern bool haveStudentsMaxSingleEarlyAfternoonGaps;
+extern Matrix1D<double> subgroupsMaxSingleEarlyAfternoonGapsPercentages;
+extern Matrix1D<int> subgroupsMaxSingleEarlyAfternoonGapsMaxGaps;
+bool computeSubgroupsMaxSingleEarlyAfternoonGapsPercentages(QWidget* parent);
+
+extern bool haveStudentsMaxSingleGapsBetweenMorningAndAfternoon;
+extern Matrix1D<double> subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages;
+extern Matrix1D<int> subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps;
+bool computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(QWidget* parent);
+
+///////
 
 //2019-11-20
 class SubgroupActivityTagMinHoursDaily_item

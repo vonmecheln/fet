@@ -439,6 +439,16 @@ const int CONSTRAINT_STUDENTS_MAX_ACTIVITY_TAG_CHANGES_PER_DAY													=261;
 const int CONSTRAINT_STUDENTS_SET_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK												=262;
 const int CONSTRAINT_STUDENTS_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK													=263;
 
+const int CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS													=264;
+const int CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS														=265;
+const int CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS												=266;
+const int CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS													=267;
+const int CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON									=268;
+const int CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON										=269;
+
+const int CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS							=270;
+const int CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS						=271;
+
 ///////
 
 const int IS_BASIC_TIME_CONSTRAINT				=0;
@@ -14381,6 +14391,364 @@ public:
 	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
 };
 
+class ConstraintStudentsSetMaxSingleEarlyMorningGaps: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxSingleEarlyMorningGaps)
+
+public:
+	QString students;
+
+	int maxSingleGaps;
+
+	QList<int> iSubgroupsList;
+
+	ConstraintStudentsSetMaxSingleEarlyMorningGaps();
+
+	ConstraintStudentsSetMaxSingleEarlyMorningGaps(double wp, const QString& st, int maxsg);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsMaxSingleEarlyMorningGaps: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleEarlyMorningGaps)
+
+public:
+	int maxSingleGaps;
+
+	ConstraintStudentsMaxSingleEarlyMorningGaps();
+
+	ConstraintStudentsMaxSingleEarlyMorningGaps(double wp, int maxsg);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsSetMaxSingleEarlyAfternoonGaps: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps)
+
+public:
+	QString students;
+
+	int maxSingleGaps;
+
+	QList<int> iSubgroupsList;
+
+	ConstraintStudentsSetMaxSingleEarlyAfternoonGaps();
+
+	ConstraintStudentsSetMaxSingleEarlyAfternoonGaps(double wp, const QString& st, int maxsg);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsMaxSingleEarlyAfternoonGaps: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleEarlyAfternoonGaps)
+
+public:
+	int maxSingleGaps;
+
+	ConstraintStudentsMaxSingleEarlyAfternoonGaps();
+
+	ConstraintStudentsMaxSingleEarlyAfternoonGaps(double wp, int maxsg);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon)
+
+public:
+	QString students;
+
+	int maxSingleGaps;
+
+	QList<int> iSubgroupsList;
+
+	ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon();
+
+	ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(double wp, const QString& st, int maxsg);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon)
+
+public:
+	int maxSingleGaps;
+
+	ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon();
+
+	ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon(double wp, int maxsg);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsMaxHoursContinuouslyRealDays: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsMaxHoursContinuouslyRealDays)
+
+public:
+	int maxHoursContinuously;
+
+	ConstraintStudentsMaxHoursContinuouslyRealDays();
+
+	ConstraintStudentsMaxHoursContinuouslyRealDays(double wp, int maxnh);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+	
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+	
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
+class ConstraintStudentsSetMaxHoursContinuouslyRealDays: public TimeConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintStudentsSetMaxHoursContinuouslyRealDays)
+
+public:
+	int maxHoursContinuously;
+
+	/**
+	The students set name
+	*/
+	QString students;
+
+	//internal variables
+
+	/**
+	The number of subgroups
+	*/
+	//int nSubgroups;
+
+	/**
+	The subgroups
+	*/
+	//int subgroups[MAX_SUBGROUPS_PER_CONSTRAINT];
+	QList<int> iSubgroupsList;
+
+	ConstraintStudentsSetMaxHoursContinuouslyRealDays();
+
+	ConstraintStudentsSetMaxHoursContinuouslyRealDays(double wp, int maxnh, const QString& s);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+
+	bool isRelatedToActivity(Rules& r, int aid);
+	
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+	
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	int categoryOfTimeConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
 //1
 QDataStream& operator<<(QDataStream& stream, const ConstraintBasicCompulsoryTime& tc);
 //2
@@ -14907,6 +15275,22 @@ QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxActivity
 QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxActivityTagChangesPerWeek& tc);
 //263
 QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxActivityTagChangesPerWeek& tc);
+//264
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxSingleEarlyMorningGaps& tc);
+//265
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxSingleEarlyMorningGaps& tc);
+//266
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxSingleEarlyAfternoonGaps& tc);
+//267
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxSingleEarlyAfternoonGaps& tc);
+//268
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon& tc);
+//269
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon& tc);
+//270
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxHoursContinuouslyRealDays& tc);
+//271
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxHoursContinuouslyRealDays& tc);
 
 //1
 QDataStream& operator>>(QDataStream& stream, ConstraintBasicCompulsoryTime& tc);
@@ -15434,5 +15818,21 @@ QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxActivityTagCha
 QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxActivityTagChangesPerWeek& tc);
 //263
 QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxActivityTagChangesPerWeek& tc);
+//264
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxSingleEarlyMorningGaps& tc);
+//265
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxSingleEarlyMorningGaps& tc);
+//266
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxSingleEarlyAfternoonGaps& tc);
+//267
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxSingleEarlyAfternoonGaps& tc);
+//268
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon& tc);
+//269
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon& tc);
+//270
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxHoursContinuouslyRealDays& tc);
+//271
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxHoursContinuouslyRealDays& tc);
 
 #endif

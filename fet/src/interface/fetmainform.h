@@ -274,6 +274,10 @@ private:
 	QAction* dataTimeConstraintsTeacherMaxHoursContinuouslyAction;
 	QAction* dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction;
 	QAction* dataTimeConstraintsStudentsMaxHoursContinuouslyAction;
+
+	QAction* dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction;
+	QAction* dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction;
+
 	QAction* dataTimeConstraintsActivitiesPreferredStartingTimesAction;
 	QAction* dataTimeConstraintsActivityPreferredTimeSlotsAction;
 	QAction* dataTimeConstraintsActivityPreferredStartingTimesAction;
@@ -329,6 +333,13 @@ private:
 	QAction* dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction;
 
 	//mornings-afternoons
+	QAction* dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction;
+	QAction* dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction;
+	QAction* dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction;
+	QAction* dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction;
+	QAction* dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction;
+	QAction* dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction;
+
 	QAction* dataTimeConstraintsTeacherMaxRealDaysPerWeekAction;
 	QAction* dataTimeConstraintsTeacherMaxMorningsPerWeekAction;
 	QAction* dataTimeConstraintsTeacherMaxTwoConsecutiveMorningsAction;
@@ -864,12 +875,22 @@ public Q_SLOTS:
 	void dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction_triggered();
 	void dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction_triggered();
 
+	void dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction_triggered();
+	void dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction_triggered();
+	void dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction_triggered();
+	void dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction_triggered();
+	void dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction_triggered();
+	void dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction_triggered();
+
 	void dataTimeConstraintsStudentsEarlyMaxBeginningsAtSecondHourAction_triggered();
 	void dataTimeConstraintsStudentsSetEarlyMaxBeginningsAtSecondHourAction_triggered();
 	void dataTimeConstraintsStudentsMaxHoursDailyAction_triggered();
 	void dataTimeConstraintsStudentsSetMaxHoursDailyAction_triggered();
 	void dataTimeConstraintsStudentsMaxHoursContinuouslyAction_triggered();
 	void dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction_triggered();
+
+	void dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction_triggered();
+	void dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction_triggered();
 
 	void dataTimeConstraintsStudentsActivityTagMaxHoursContinuouslyAction_triggered();
 	void dataTimeConstraintsStudentsSetActivityTagMaxHoursContinuouslyAction_triggered();

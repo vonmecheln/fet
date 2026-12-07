@@ -2211,6 +2211,10 @@ void FetMainForm::createActionsForConstraints()
 	dataTimeConstraintsTeacherMaxHoursContinuouslyAction = new QAction(this);
 	dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction = new QAction(this);
 	dataTimeConstraintsStudentsMaxHoursContinuouslyAction = new QAction(this);
+
+	dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction = new QAction(this);
+	dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction = new QAction(this);
+
 	dataTimeConstraintsActivitiesPreferredStartingTimesAction = new QAction(this);
 	dataTimeConstraintsActivityPreferredTimeSlotsAction = new QAction(this);
 	dataTimeConstraintsActivityPreferredStartingTimesAction = new QAction(this);
@@ -2264,6 +2268,13 @@ void FetMainForm::createActionsForConstraints()
 	dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction = new QAction(this);
 
 	//mornings-afternoons
+	dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction = new QAction(this);
+	dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction = new QAction(this);
+	dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction = new QAction(this);
+	dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction = new QAction(this);
+	dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction = new QAction(this);
+	dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction = new QAction(this);
+
 	dataTimeConstraintsTeacherMaxRealDaysPerWeekAction = new QAction(this);
 	dataTimeConstraintsTeacherMaxMorningsPerWeekAction = new QAction(this);
 	dataTimeConstraintsTeacherMaxTwoConsecutiveMorningsAction = new QAction(this);
@@ -2614,6 +2625,10 @@ void FetMainForm::createActionsForConstraints()
 	connect(dataTimeConstraintsTeacherMaxHoursContinuouslyAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeacherMaxHoursContinuouslyAction_triggered);
 	connect(dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction_triggered);
 	connect(dataTimeConstraintsStudentsMaxHoursContinuouslyAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsMaxHoursContinuouslyAction_triggered);
+
+	connect(dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction_triggered);
+	connect(dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction_triggered);
+
 	connect(dataTimeConstraintsActivitiesPreferredStartingTimesAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsActivitiesPreferredStartingTimesAction_triggered);
 	connect(dataTimeConstraintsActivityPreferredTimeSlotsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsActivityPreferredTimeSlotsAction_triggered);
 	connect(dataTimeConstraintsActivityPreferredStartingTimesAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsActivityPreferredStartingTimesAction_triggered);
@@ -2667,6 +2682,13 @@ void FetMainForm::createActionsForConstraints()
 	connect(dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction_triggered);
 
 	//mornings-afternoons
+	connect(dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction_triggered);
+	connect(dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction_triggered);
+	connect(dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction_triggered);
+	connect(dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction_triggered);
+	connect(dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction_triggered);
+	connect(dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction_triggered);
+
 	connect(dataTimeConstraintsTeacherMaxRealDaysPerWeekAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeacherMaxRealDaysPerWeekAction_triggered);
 	connect(dataTimeConstraintsTeacherMaxMorningsPerWeekAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeacherMaxMorningsPerWeekAction_triggered);
 	connect(dataTimeConstraintsTeacherMaxTwoConsecutiveMorningsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeacherMaxTwoConsecutiveMorningsAction_triggered);
@@ -3070,6 +3092,10 @@ void FetMainForm::retranslateConstraints()
 	dataTimeConstraintsTeacherMaxHoursContinuouslyAction->setText(QCoreApplication::translate("FetMainForm_template", "Max hours continuously for a teacher", nullptr));
 	dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction->setText(QCoreApplication::translate("FetMainForm_template", "Max hours continuously for a students set", nullptr));
 	dataTimeConstraintsStudentsMaxHoursContinuouslyAction->setText(QCoreApplication::translate("FetMainForm_template", "Max hours continuously for all students", nullptr));
+
+	dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction->setText(QCoreApplication::translate("FetMainForm_template", "Max hours continuously for real days for a students set", nullptr));
+	dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction->setText(QCoreApplication::translate("FetMainForm_template", "Max hours continuously for real days for all students", nullptr));
+
 	dataTimeConstraintsActivitiesPreferredStartingTimesAction->setText(QCoreApplication::translate("FetMainForm_template", "A set of activities has a set of preferred starting times", nullptr));
 	dataTimeConstraintsActivityPreferredTimeSlotsAction->setText(QCoreApplication::translate("FetMainForm_template", "An activity has a set of preferred time slots", nullptr));
 	dataTimeConstraintsActivityPreferredStartingTimesAction->setText(QCoreApplication::translate("FetMainForm_template", "An activity has a set of preferred starting times", nullptr));
@@ -3123,6 +3149,13 @@ void FetMainForm::retranslateConstraints()
 	dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single gaps in selected time slots for all teachers", nullptr));
 
 	//mornings-afternoons
+	dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early morning gaps for a students set", nullptr));
+	dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early morning gaps for all students", nullptr));
+	dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early afternoon gaps for a students set", nullptr));
+	dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early afternoon gaps for all students", nullptr));
+	dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single gaps between morning and afternoon for a students set", nullptr));
+	dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single gaps between morning and afternoon for all students", nullptr));
+
 	dataTimeConstraintsTeacherMaxRealDaysPerWeekAction->setText(QCoreApplication::translate("FetMainForm_template", "Max real days per week for a teacher", nullptr));
 	dataTimeConstraintsTeacherMaxMorningsPerWeekAction->setText(QCoreApplication::translate("FetMainForm_template", "Max mornings per week for a teacher", nullptr));
 	dataTimeConstraintsTeacherMaxTwoConsecutiveMorningsAction->setText(QCoreApplication::translate("FetMainForm_template", "A teacher works max two consecutive mornings", nullptr));
@@ -3924,10 +3957,17 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMinMorningsPerWeekAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMinAfternoonsPerWeekAction);
 
-		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerDayAction);
-		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekAction);
+		menuA_students_set_1_time_constraints->addSeparator();
 
-		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction);
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerDayAction);
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekAction);
+
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction);
+
+		//2026-09-27
+		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction);
+		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction);
+		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction);
 
 		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerRealDayAction);
 		menuA_students_set_2_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekForRealDaysAction);
@@ -3962,6 +4002,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_students_set_3_time_constraints->addAction(dataTimeConstraintsStudentsSetActivityTagMinHoursDailyAction);
 		
 		menuA_students_set_3_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxHoursContinuouslyAction);
+		menuA_students_set_3_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction);
 		menuA_students_set_3_time_constraints->addAction(dataTimeConstraintsStudentsSetActivityTagMaxHoursContinuouslyAction);
 
 		menuA_students_set_4_time_constraints->addAction(dataTimeConstraintsStudentsSetMinGapsBetweenActivityTagAction);
@@ -3993,10 +4034,16 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMinMorningsPerWeekAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMinAfternoonsPerWeekAction);
 
-		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerDayAction);
-		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekAction);
+		menuAll_students_1_time_constraints->addSeparator();
 
-		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction);
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerDayAction);
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekAction);
+
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction);
+
+		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction);
+		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction);
+		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction);
 
 		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerRealDayAction);
 		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekForRealDaysAction);
@@ -4031,6 +4078,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_students_3_time_constraints->addAction(dataTimeConstraintsStudentsActivityTagMinHoursDailyAction);
 		
 		menuAll_students_3_time_constraints->addAction(dataTimeConstraintsStudentsMaxHoursContinuouslyAction);
+		menuAll_students_3_time_constraints->addAction(dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction);
 		menuAll_students_3_time_constraints->addAction(dataTimeConstraintsStudentsActivityTagMaxHoursContinuouslyAction);
 
 		menuAll_students_4_time_constraints->addAction(dataTimeConstraintsStudentsMinGapsBetweenActivityTagAction);
@@ -12201,6 +12249,126 @@ void FetMainForm::dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAct
 	ListTimeConstraints ltcdialog(this, CONSTRAINT_TEACHERS_MAX_SINGLE_GAPS_IN_SELECTED_TIME_SLOTS);
 }
 
+void FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyAfternoonGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsMaxSingleEarlyAfternoonGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoonAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoonAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON);
+}
+
 void FetMainForm::dataTimeConstraintsTeachersMaxGapsPerWeekAction_triggered()
 {
 	if(!gt.rules.initialized){
@@ -12439,6 +12607,46 @@ void FetMainForm::dataTimeConstraintsStudentsMaxHoursContinuouslyAction_triggere
 	setParentAndOtherThings(&form, this);
 	form.exec();*/
 	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsSetMaxHoursContinuouslyRealDaysAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxHoursContinuouslyForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsMaxHoursContinuouslyRealDaysAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsMaxHoursContinuouslyForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS);
 }
 
 void FetMainForm::dataTimeConstraintsStudentsSetActivityTagMaxHoursContinuouslyAction_triggered()

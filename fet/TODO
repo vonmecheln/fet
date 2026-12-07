@@ -11003,32 +11003,7 @@ for the students and the teachers in the Mornings-Afternoons mode for half-days)
 4. After the user interrupts the single timetable generation, he gets a dialog with the order of the impossible activities. He suggested
 to highlight the locked activities (he suggested the yellow color).
 
-734--------------------------------------------------------
-From Youssef Bourdha (via GUEFFAZ REDA, on Facebook), copied by Liviu Lalescu on the forum:
-https://lalescu.ro/liviu/fet/forum/index.php?topic=6491.0
-
-Google Translate from Arabic to English:
-
-This is a suggestion from Brother Youssef Bourdha
-To develop a new entry
-Develop the existing entry
-There is an entry
-Students arrive early, maximum start time in the second period
----------
-We add a new entry
---------
-Students arrive early, maximum start time in the third period
-----*****-------
-Thus, we use the first entry to prevent attendance in the second period by setting it to 0
-And we allow attendance and start time with the third period with the new entry
-
-Liviu Lalescu:
-
-It is not like that
-Max 0 beginnings at second hour means that the students will always begin at the first hour.
-The solution might be another new constraint, if the students have activities at the second hour they must have also activities in the first hour.
-
-See also item #755.
+734---------DONE in FET-7.11.0, on 27 September 2026-------
 
 735--------------------------------------------------------
 From GUEFFAZ REDA (on Facebook):
@@ -11352,15 +11327,7 @@ I would like to suggest that, if possible, kindly provide one more student group
 Example: Year - July 2025 Term, Group - UGProg_Arts, Subgroup - Section_A. If one more subgroup under
 Section_a, it is useful for group students for common elective subjects from core subjects.
 
-755---------------------------------------------------------
-From Bahri Abderezak (on Facebook):
-
-A suggestion that will surely help lots of schools in different countries .. which is related to the numerous classes in comparison to the number of rooms
-.. a suggestion to help reducing the entrance/ exit movement of students to the school .. through introducing a new constraint if it s possible..
-which makes all classes start studies whether at session 1 or 3, to avoid entrance at 9 (it is similar to .. all sts start early constraint, but different
-in starting the third hour).
-
-See also item #734.
+755---------DONE in FET-7.11.0, on 27 September 2026-------
 
 756---------------------------------------------------------
 From YOUSSEF HOUIET (on forum):
@@ -14189,3 +14156,185 @@ A useful constraint might be: if a students set has an activity at hour
 From ngoctp29121982 (on Facebook):
 
 Max students sets per building.
+
+897--------------------------------------------------------
+From Fran (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6946.0
+
+Everything seems to work with this file, but when I go into the menu for all time constraints, FET freezes.
+
+---
+
+Sometimes I use two screens when working with FET and spreadsheets for data entry, so I place certain FET dialog boxes on one screen or the other.
+
+Later, when using FET with just one screen—for some reason—the dialog box tries to open on the missing screen or at the very edge of the current screen,
+where it's barely visible.
+
+So, FET wasn't actually freezing: the dialog box just wasn't visible.
+
+898--------------------------------------------------------
+From Darren McDonald:
+
+The new icon works, but there’s a way to set different icons for dark mode and light mode, though I don’t have enough experience to know how to get
+this done. Perhaps a project for the future!
+
+899--------------------------------------------------------
+From Herbadji Djamel (on Facebook):
+
+I suggest
+Resume Timetable Generation After Interruption
+I would like to suggest a useful feature for future versions of FET.
+Currently, if the timetable generation process is interrupted, for
+example due to a power outage, computer shutdown, or system crash, the
+generation has to be restarted from the beginning. It would be very
+useful to have a "Resume Generation" feature that periodically saves
+the current generation state. If the process is interrupted, FET could
+continue from the last saved state instead of starting over. This would
+be especially helpful for complex timetables where generation can take
+several hours. Thank you very much for your excellent work on FET and
+for considering this suggestion. Best regards, Dr. Djamel Herbadji
+
+900--------------------------------------------------------
+From abd (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6964.0
+
+In the morning–afternoon mode, is it possible to use a constraint to force the teacher to work a full day (that is, both morning and afternoon),
+while avoiding the case where they are scheduled only in the afternoon? For example: on Thursday, if the teacher has classes in the afternoon,
+can the constraint be set so that the program also assigns them classes in the morning, making their day distributed across both periods
+(morning and afternoon)?
+
+Liviu Lalescu:
+
+You cannot specify this in current FET. It might be possible as a new constraint, conditional: if the teacher has activities in slots X,
+he/she should have activities in slots Y.
+
+abd:
+
+A new conditional constraint:
+If the teacher has activities in time slots X, he/she must also have activities in time slots Y.
+
+In Algeria, in the morning–afternoon mode:
+
+History teachers are not scheduled for activities on Friday, Saturday, and Sunday, so we are obliged to assign them activities on Monday and Thursday.
+
+Natural sciences, physics, and technology teachers are not scheduled for activities on Friday, Saturday, Wednesday afternoon, or Wednesday morning and
+afternoon, so we are obliged to assign them activities on Tuesday and Thursday.
+
+Arabic language teachers are not scheduled for activities on Friday, Saturday, Monday afternoon, or Monday morning and afternoon, so we are obliged
+to assign them activities on Sunday and Tuesday.
+
+Mathematics teachers are not scheduled for activities on Thursday, Friday, and Saturday, so we are obliged to assign them activities on Wednesday and Sunday.
+
+English and French teachers are not scheduled for activities on Friday, Saturday, and Tuesday, so we are obliged to assign them activities on Monday and Wednesday.
+
+Suggestion:
+It would be preferable if you could add in the morning–afternoon mode another suggestion similar to my first one :
+Another new conditional constraint:
+If the teacher does not have activities during half-day a, or full day b, or half-days c; d; ... or full days e; f; ...,
+then he/she must have activities during half-day u, or full day v, or half-days w; x; ... or full days y; z; ....
+
+And also another new constraint opposite to the previous one:
+If the teacher has activities during half-day a, or full day b, or half-days c; d; ... or full days e; f; ...,
+then he/she must not have activities during half-day u, or full day v, or half-days w; x; ... or full days y; z; ....
+
+901--------------------------------------------------------
+From Thái Chí Phương (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6969.msg38966#msg38966
+
+I have a suggestion: Could you add an option for a "minimum of 1 hour" constraint applicable to specific days? For example, I might want a teacher
+to have at least one hour scheduled on Monday morning and Friday afternoon (as a mandatory requirement). Perhaps a checkbox could be used to select
+the specific days.
+
+Liviu Lalescu:
+
+You could use two constraints activities occupy min time slots from selection.
+
+Thái Chí Phương:
+
+Perhaps you haven't quite understood my proposal. I would like each teacher to have a minimum of one teaching hour across any one, two, or three
+sessions (this is mandatory). For the remaining sessions, they may have either no hours or a minimum of two hours.
+
+Liviu Lalescu:
+
+Now I think I understood. You choose some half-days, like Monday morning, or Friday afternoon, which must have minimum 1 hour for each teacher,
+and each teacher can have in the rest of half-days either 0 hours or at least 2.
+
+I have a trick for you: add a dummy activity for each teacher for each half-day with minimum 1 hour, and constrain these dummy activities to be
+placed in the correct half-day; you can make them begin or end teachers' day, so there are no additional gaps.
+
+Thái Chí Phương:
+
+I have many teachers who need to have at least one hour of teaching during specific half-days of the week, and I find this method very time-consuming.
+It would be great if you could add a checkbox to select the half-days where a one-hour session is mandatory.
+
+902--------------------------------------------------------
+From Massimiliano Spaziani:
+
+I've notice that missing a function for modifying the timetable by swapping
+the placement of two activities.
+In timetable I've added the function chain-swap editor, to import/export
+activities and arrange via mouse the placement.
+
+If you like it, use it.
+
+I've not feel with github or similar, so I share the repository (source,
+win executable) with you here:
+
+FET <...> (Google drive link removed from here, to avoid possible privacy problems.)
+
+Liviu Lalescu: I have put the original FET-7.10.4 source files and the modified
+ones on this link:
+
+https://lalescu.ro/liviu/fet/download/tools-links/massimiliano-spaziani/
+
+903---------DONE in FET-7.11.0, on 27 September 2026-------
+
+904--------------------------------------------------------
+From GUEFFAZ REDA (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6980.0
+
+Write highest stage timetable without stopping generation in the multiple mode.
+
+(GUEFFAZ REDA provided a screenshot, with a modified generate multiple timetables dialog,
+which has a button in the first tab (and normally in the other tabs), "Write highest-stage
+timetable / Without stopping the generation".)
+
+905--------------------------------------------------------
+From Mohamed Harmich (on Facebook):
+
+Is there any practical way to allow these patterns in Mornings-Afternoons mode, without preventing a student from starting his lessons from the
+4th period of the real school day?
+
+For example:
+
+gap-gap-gap-11-gap-gap-gap
+gap-gap-gap-111-gap-gap
+gap-gap-gap-1111-gap-gap
+gap-1111-gap-gap-gap
+
+This is the main difference I see between the two modes: Official/continuous mode allows these patterns, but it has the problem of isolated single
+lessons. Mornings-Afternoons mode can prevent isolated single lessons, but seems to restrict these patterns.
+
+Is there a practical way to combine the advantages of both modes?
+
+---
+
+I have another question :
+
+Is there a constraint that could work like this in Official mode?
+
+For example, we select 3 consecutive time slots and tell FET that at least 2 of these slots must be occupied by the student, or all 3 must remain empty.
+
+In other words, within any selected group of 3 time slots, FET would not allow only one lesson.
+
+Such a constraint could temporarily solve the problem of isolated single lessons for students in Official mode.
+
+---
+
+Liviu Lalescu:
+
+Maybe the constraints teacher(s)/students (set) min hours continuously would be a solution.

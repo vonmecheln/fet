@@ -3338,6 +3338,90 @@ ListTimeConstraints::ListTimeConstraints(QWidget* parent, int _type)
 
 				break;
 			}
+		//264
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				dialogTitle=tr("Constraints students set max single early morning gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsSetMaxSingleEarlyMorningGaps");
+
+				studentsComboBox=new QComboBox;
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//265
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				dialogTitle=tr("Constraints students max single early morning gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsMaxSingleEarlyMorningGaps");
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//266
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				dialogTitle=tr("Constraints students set max single early afternoon gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsSetMaxSingleEarlyAfternoonGaps");
+
+				studentsComboBox=new QComboBox;
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//267
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				dialogTitle=tr("Constraints students max single early afternoon gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsMaxSingleEarlyAfternoonGaps");
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//268
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				dialogTitle=tr("Constraints students set max single gaps between morning and afternoon", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsSetMaxSingleGapsBetweenMorningAndAfternoon");
+
+				studentsComboBox=new QComboBox;
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//269
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				dialogTitle=tr("Constraints students max single gaps between morning and afternoon", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsMaxSingleGapsBetweenMorningAndAfternoon");
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//270
+		case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				dialogTitle=tr("Constraints students max hours continuously real days", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsMaxHoursContinuouslyRealDays");
+
+				break;
+			}
+		//271
+		case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				dialogTitle=tr("Constraints students set max hours continuously real days", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsSetMaxHoursContinuouslyRealDays");
+
+				studentsComboBox=new QComboBox;
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -7600,6 +7684,70 @@ filtered_ok:
 
 				break;
 			}
+		//264
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				assert(studentsComboBox!=nullptr);
+				ConstraintStudentsSetMaxSingleEarlyMorningGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)tc;
+				return studentsComboBox->currentText()==QString("") || showedStudents.contains(ctr->students);
+
+				break;
+			}
+		//265
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				return true;
+
+				break;
+			}
+		//266
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				assert(studentsComboBox!=nullptr);
+				ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)tc;
+				return studentsComboBox->currentText()==QString("") || showedStudents.contains(ctr->students);
+
+				break;
+			}
+		//267
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				return true;
+
+				break;
+			}
+		//268
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				assert(studentsComboBox!=nullptr);
+				ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* ctr=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)tc;
+				return studentsComboBox->currentText()==QString("") || showedStudents.contains(ctr->students);
+
+				break;
+			}
+		//269
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				return true;
+
+				break;
+			}
+		//270
+		case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				return true;
+
+				break;
+			}
+		//271
+		case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				assert(studentsComboBox!=nullptr);
+				ConstraintStudentsSetMaxHoursContinuouslyRealDays* ctr=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)tc;
+				return studentsComboBox->currentText()==QString("") || showedStudents.contains(ctr->students);
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -9031,6 +9179,55 @@ void ListTimeConstraints::helpClicked()
 				 " course, that set of tags 1 and set of tags 2 are not empty).");
 				s+="\n\n";
 				s+=tr("The number of activity tag changes per week is computed as the sum of the number of activity tag changes on each day.");
+
+				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
+
+				break;
+			}
+		//264
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+			[[fallthrough]];
+		//265
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				QString s=tr("This constraint was suggested by %1, %2, and %3.", "%1, %2, and %3 are the persons who suggested this constraint.")
+				 .arg("Youssef Bourdha").arg("Bahri Abderezak").arg("Mohamed Harmich");
+				s+="\n\n";
+				s+=tr("A single early morning gap means that on a certain real day the affected students begin their activities at the second morning hour.");
+
+				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
+
+				break;
+			}
+		//266
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			[[fallthrough]];
+		//267
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				QString s=tr("This constraint was suggested by %1, %2, and %3.", "%1, %2, and %3 are the persons who suggested this constraint.")
+				 .arg("Youssef Bourdha").arg("Bahri Abderezak").arg("Mohamed Harmich");
+				s+="\n\n";
+				s+=tr("A single early afternoon gap means that on a certain real day the affected students begin their afternoon activities at the"
+				 " second afternoon hour.");
+
+				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
+
+				break;
+			}
+		//268
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			[[fallthrough]];
+		//269
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				QString s=tr("This constraint was suggested by %1, %2, and %3.", "%1, %2, and %3 are the persons who suggested this constraint.")
+				 .arg("Youssef Bourdha").arg("Bahri Abderezak").arg("Mohamed Harmich");
+				s+="\n\n";
+				s+=tr("A single gap between morning and afternoon means that on a certain real day the affected students: 1) have an activity on the"
+				 " last morning hour, are free on the first afternoon hour, and have an activity on the second afternoon hour, or"
+				 " 2) have an activity on the penultimate morning hour, are free on the last morning hour, and have an activity"
+				 " on the first afternoon hour.");
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
 

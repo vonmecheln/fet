@@ -1,10 +1,28 @@
+ 7.11.1
+	- Crash bugs fixed when using constraints of type teacher(s)/students (set) max single gaps in selected time slots
+	together with constraints of type break or teacher/students set not available times.
+	- Corrected the Arabic translation, by Benahmed Abdelkrim.
+ 7.11.0
+	- Updated to Qt 6.12.0.
+	- Corrected/improved the constraints of type 'max single gaps' to take care of breaks and teacher/students set not
+	available times (suggested by Mohamed Harmich).
+	- Code improvements in the constraints of type teacher(s)/students (set) max single gaps in selected time slots.
+	- Added three new types of time constraints in the Mornings-Afternoons mode: students (set) max single early morning
+	gaps, students (set) max single early afternoon gaps, and students (set) max single gaps between morning and afternoon
+	(suggested by Youssef Bourdha, Bahri Abderezak, and Mohamed Harmich).
+	- Added a new type of time constraint in the Mornings-Afternoons mode: students (set) max hours continuously
+	for real days (suggested by Mohamed Harmich).
+	- Corrected the Arabic translation, by Benahmed Abdelkrim.
+	- Updated the Uzbek translation, by Ulugbek Tulakov. It is now complete.
+	- Added a new example file, by xdv.
  7.10.5
 	- Corrected some non-critical bugs, reported by Volker Dirr, who found them using ChatGPT.
 	- Minor code corrections (reported by Volker Dirr, who found them using Coverity Scan).
 	- The HTML timetables will no longer contain an empty header cell or title, if the names, long names, and possibly codes
 	are all disabled by the user for that category, but they will contain the names, instead (suggested by Vangelis Karafillidis).
 	- Improved the program icon (suggested by Michael Towers, who reported that the previous icons were not correctly visible
-	with a dark color scheme; the new colors were chosen by Michael Towers, Rodica Lalescu, and Liviu Lalescu).
+	with a dark color scheme; the new colors were chosen by Michael Towers, Rodica Lalescu, and Liviu Lalescu; Michael Towers
+	also suggested to keep the SVG format).
 	- Added a new example file, for the Mornings-Afternoons mode, by Benahmed Abdelkrim.
  7.10.4
 	- Crash bug fixed (in the Mornings-Afternoons mode), if using constraints of type students (set) min hours daily with

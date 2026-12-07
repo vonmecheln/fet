@@ -8525,6 +8525,178 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				break;
 			}
+		//264
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students set max single early morning gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsSetMaxSingleEarlyMorningGaps");
+				}
+				else{
+					dialogTitle=tr("Modify students set max single early morning gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsSetMaxSingleEarlyMorningGaps");
+				}
+
+				studentsLabel=new QLabel(tr("Students set"));
+				studentsComboBox=new QComboBox;
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//265
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students max single early morning gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsMaxSingleEarlyMorningGaps");
+				}
+				else{
+					dialogTitle=tr("Modify students max single early morning gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsMaxSingleEarlyMorningGaps");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//266
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students set max single early afternoon gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsSetMaxSingleEarlyAfternoonGaps");
+				}
+				else{
+					dialogTitle=tr("Modify students set max single early afternoon gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsSetMaxSingleEarlyAfternoonGaps");
+				}
+
+				studentsLabel=new QLabel(tr("Students set"));
+				studentsComboBox=new QComboBox;
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//267
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students max single early afternoon gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsMaxSingleEarlyAfternoonGaps");
+				}
+				else{
+					dialogTitle=tr("Modify students max single early afternoon gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsMaxSingleEarlyAfternoonGaps");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//268
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students set max single gaps between morning and afternoon", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon");
+				}
+				else{
+					dialogTitle=tr("Modify students set max single gaps between morning and afternoon", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon");
+				}
+
+				studentsLabel=new QLabel(tr("Students set"));
+				studentsComboBox=new QComboBox;
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//269
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students max single gaps between morning and afternoon", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon");
+				}
+				else{
+					dialogTitle=tr("Modify students max single gaps between morning and afternoon", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek/2);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//270
+		case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students max hours continuously real days", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsMaxHoursContinuouslyRealDays");
+				}
+				else{
+					dialogTitle=tr("Modify students max hours continuously real days", "The title of the dialog to modify a constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsMaxHoursContinuouslyRealDays");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max hours continuously"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(1);
+				spinBox->setMaximum(2*gt.rules.nHoursPerDay);
+				spinBox->setValue(2*gt.rules.nHoursPerDay);
+
+				break;
+			}
+		//271
+		case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students set max hours continuously real days", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsSetMaxHoursContinuouslyRealDays");
+				}
+				else{
+					dialogTitle=tr("Modify students set max hours continuously real days", "The title of the dialog to modify a constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsSetMaxHoursContinuouslyRealDays");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max hours continuously"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(1);
+				spinBox->setMaximum(2*gt.rules.nHoursPerDay);
+				spinBox->setValue(2*gt.rules.nHoursPerDay);
+
+				studentsLabel=new QLabel(tr("Students set"));
+				studentsComboBox=new QComboBox;
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -14387,6 +14559,106 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 					break;
 				}
+			//264
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyMorningGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)oldtc;
+
+					int j=studentsComboBox->findText(ctr->students);
+					if(j<0)
+						showWarningForInvisibleSubgroupConstraint(parent, ctr->students);
+					else
+						assert(j>=0);
+					studentsComboBox->setCurrentIndex(j);
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//265
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyMorningGaps* ctr=(ConstraintStudentsMaxSingleEarlyMorningGaps*)oldtc;
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//266
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)oldtc;
+
+					int j=studentsComboBox->findText(ctr->students);
+					if(j<0)
+						showWarningForInvisibleSubgroupConstraint(parent, ctr->students);
+					else
+						assert(j>=0);
+					studentsComboBox->setCurrentIndex(j);
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//267
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyAfternoonGaps* ctr=(ConstraintStudentsMaxSingleEarlyAfternoonGaps*)oldtc;
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//268
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* ctr=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)oldtc;
+
+					int j=studentsComboBox->findText(ctr->students);
+					if(j<0)
+						showWarningForInvisibleSubgroupConstraint(parent, ctr->students);
+					else
+						assert(j>=0);
+					studentsComboBox->setCurrentIndex(j);
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//269
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+				{
+					ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* ctr=(ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon*)oldtc;
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//270
+			case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsMaxHoursContinuouslyRealDays* ctr=(ConstraintStudentsMaxHoursContinuouslyRealDays*)oldtc;
+
+					spinBox->setValue(ctr->maxHoursContinuously);
+
+					break;
+				}
+			//271
+			case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+				{
+					ConstraintStudentsSetMaxHoursContinuouslyRealDays* ctr=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)oldtc;
+
+					int j=studentsComboBox->findText(ctr->students);
+					if(j<0)
+						showWarningForInvisibleSubgroupConstraint(parent, ctr->students);
+					else
+						assert(j>=0);
+					studentsComboBox->setCurrentIndex(j);
+
+					spinBox->setValue(ctr->maxHoursContinuously);
+
+					break;
+				}
 
 			default:
 				assert(0);
@@ -18816,6 +19088,62 @@ void AddOrModifyTimeConstraint::addConstraintClicked()
 		case CONSTRAINT_STUDENTS_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 			{
 				tc=new ConstraintStudentsMaxActivityTagChangesPerWeek(weight, spinBox->value());
+
+				break;
+			}
+		//264
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				tc=new ConstraintStudentsSetMaxSingleEarlyMorningGaps(weight, studentsComboBox->currentText(), spinBox->value());
+
+				break;
+			}
+		//265
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				tc=new ConstraintStudentsMaxSingleEarlyMorningGaps(weight, spinBox->value());
+
+				break;
+			}
+		//266
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				tc=new ConstraintStudentsSetMaxSingleEarlyAfternoonGaps(weight, studentsComboBox->currentText(), spinBox->value());
+
+				break;
+			}
+		//267
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				tc=new ConstraintStudentsMaxSingleEarlyAfternoonGaps(weight, spinBox->value());
+
+				break;
+			}
+		//268
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				tc=new ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(weight, studentsComboBox->currentText(), spinBox->value());
+
+				break;
+			}
+		//269
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				tc=new ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon(weight, spinBox->value());
+
+				break;
+			}
+		//270
+		case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				tc=new ConstraintStudentsMaxHoursContinuouslyRealDays(weight, spinBox->value());
+
+				break;
+			}
+		//271
+		case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				tc=new ConstraintStudentsSetMaxHoursContinuouslyRealDays(weight, spinBox->value(), studentsComboBox->currentText());
 
 				break;
 			}
@@ -25688,6 +26016,82 @@ void AddOrModifyTimeConstraint::okClicked()
 				ConstraintStudentsMaxActivityTagChangesPerWeek* ctr=(ConstraintStudentsMaxActivityTagChangesPerWeek*)oldtc;
 
 				ctr->maxChanges=spinBox->value();
+
+				break;
+			}
+		//264
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				ConstraintStudentsSetMaxSingleEarlyMorningGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*)oldtc;
+
+				ctr->students=studentsComboBox->currentText();
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//265
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS:
+			{
+				ConstraintStudentsMaxSingleEarlyMorningGaps* ctr=(ConstraintStudentsMaxSingleEarlyMorningGaps*)oldtc;
+
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//266
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*)oldtc;
+
+				ctr->students=studentsComboBox->currentText();
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//267
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS:
+			{
+				ConstraintStudentsMaxSingleEarlyAfternoonGaps* ctr=(ConstraintStudentsMaxSingleEarlyAfternoonGaps*)oldtc;
+
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//268
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* ctr=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)oldtc;
+
+				ctr->students=studentsComboBox->currentText();
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//269
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
+			{
+				ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* ctr=(ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon*)oldtc;
+
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//270
+		case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				ConstraintStudentsMaxHoursContinuouslyRealDays* ctr=(ConstraintStudentsMaxHoursContinuouslyRealDays*)oldtc;
+
+				ctr->maxHoursContinuously=spinBox->value();
+
+				break;
+			}
+		//271
+		case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			{
+				ConstraintStudentsSetMaxHoursContinuouslyRealDays* ctr=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)oldtc;
+
+				ctr->students=studentsComboBox->currentText();
+				ctr->maxHoursContinuously=spinBox->value();
 
 				break;
 			}

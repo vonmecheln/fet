@@ -371,6 +371,11 @@ public:
 
 	inline bool getOptimumActivitiesToDisplace(int level, const QList<QList<int>>& activitiesList, const QList<bool>& canEmpty, QList<int>& chosenActivitiesList);
 
+	inline int sbgPred(int sbg, int d, int h);
+	inline int sbgNext(int sbg, int d, int h);
+	inline int tchPred(int tch, int d, int h);
+	inline int tchNext(int tch, int d, int h);
+
 	Solution c;
 	
 	int nPlacedActivities;

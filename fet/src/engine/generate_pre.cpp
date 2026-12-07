@@ -788,6 +788,17 @@ Matrix1D<int> subgroupsMaxHoursContinuouslyMaxHours2;
 ////////END   students (set) max hours continuously
 
 
+////////BEGIN students (set) max hours continuously real days
+Matrix1D<double> subgroupsMaxHoursContinuouslyRealDaysPercentages1;
+Matrix1D<int> subgroupsMaxHoursContinuouslyRealDaysMaxHours1;
+
+Matrix1D<double> subgroupsMaxHoursContinuouslyRealDaysPercentages2;
+Matrix1D<int> subgroupsMaxHoursContinuouslyRealDaysMaxHours2;
+
+//bool computeStudentsMaxHoursContinuouslyRealDays(QWidget* parent);
+////////END   students (set) max hours continuously real days
+
+
 ///////BEGIN students (set) activity tag max hours daily
 bool haveStudentsActivityTagMaxHoursDaily;
 
@@ -1470,6 +1481,22 @@ Matrix1D<QList<int>> activitiesWithDuration1ForSubgroup;
 
 //bool computeStudentsMaxSingleGapsInSelectedTimeSlots(QWidget* parent);
 
+//2026-09-27
+bool haveStudentsMaxSingleEarlyMorningGaps;
+Matrix1D<double> subgroupsMaxSingleEarlyMorningGapsPercentages;
+Matrix1D<int> subgroupsMaxSingleEarlyMorningGapsMaxGaps;
+//bool computeSubgroupsMaxSingleEarlyMorningGapsPercentages(QWidget* parent);
+
+bool haveStudentsMaxSingleEarlyAfternoonGaps;
+Matrix1D<double> subgroupsMaxSingleEarlyAfternoonGapsPercentages;
+Matrix1D<int> subgroupsMaxSingleEarlyAfternoonGapsMaxGaps;
+//bool computeSubgroupsMaxSingleEarlyAfternoonGapsPercentages(QWidget* parent);
+
+bool haveStudentsMaxSingleGapsBetweenMorningAndAfternoon;
+Matrix1D<double> subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages;
+Matrix1D<int> subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps;
+//bool computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(QWidget* parent);
+
 /////////////////////////////////////////////////////////////////////////
 
 //We need the references to the elements to be valid, so we need this to be a std::list
@@ -1880,6 +1907,11 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	subgroupsMaxHoursContinuouslyPercentages2.resize(gt.rules.nInternalSubgroups);
 	subgroupsMaxHoursContinuouslyMaxHours2.resize(gt.rules.nInternalSubgroups);
 	//
+	subgroupsMaxHoursContinuouslyRealDaysPercentages1.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxHoursContinuouslyRealDaysMaxHours1.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxHoursContinuouslyRealDaysPercentages2.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxHoursContinuouslyRealDaysMaxHours2.resize(gt.rules.nInternalSubgroups);
+	//
 	subgroupsMinHoursDailyPercentages.resize(gt.rules.nInternalSubgroups, 2);
 	subgroupsMinHoursDailyMinHours.resize(gt.rules.nInternalSubgroups, 2);
 	subgroupsMinHoursDailyAllowEmptyDays.resize(gt.rules.nInternalSubgroups);
@@ -2262,6 +2294,17 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	smsgistsListForSubgroup.resize(gt.rules.nInternalSubgroups);
 	tmsgistsListForTeacher.resize(gt.rules.nInternalTeachers);
 
+	///////
+	subgroupsMaxSingleEarlyMorningGapsMaxGaps.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxSingleEarlyMorningGapsPercentages.resize(gt.rules.nInternalSubgroups);
+
+	subgroupsMaxSingleEarlyAfternoonGapsMaxGaps.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxSingleEarlyAfternoonGapsPercentages.resize(gt.rules.nInternalSubgroups);
+
+	subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages.resize(gt.rules.nInternalSubgroups);
+	///////
+
 	satmhdListForSubgroup.resize(gt.rules.nInternalSubgroups);
 	tatmhdListForTeacher.resize(gt.rules.nInternalTeachers);
 
@@ -2501,12 +2544,49 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	if(!t)
 		return false;
 
-	t=computeStudentsMaxSingleGapsInSelectedTimeSlots(parent);
-	if(!t)
-		return false;
 	t=computeTeachersMaxSingleGapsInSelectedTimeSlots(parent);
 	if(!t)
 		return false;
+	if(haveTeachersMaxSingleGapsInSelectedTimeSlots){
+		activitiesWithDuration1ForTeacher.resize(gt.rules.nInternalTeachers);
+		for(int tch=0; tch<gt.rules.nInternalTeachers; tch++){
+			activitiesWithDuration1ForTeacher[tch].clear();
+			
+			const QList<int>& l1=gt.rules.internalTeachersList[tch]->activitiesForTeacher;
+			
+			for(int ai : std::as_const(l1))
+				if(gt.rules.internalActivitiesList[ai].duration==1)
+					activitiesWithDuration1ForTeacher[tch].append(ai);
+		}
+	}
+
+	t=computeStudentsMaxSingleGapsInSelectedTimeSlots(parent);
+	if(!t)
+		return false;
+	t=computeSubgroupsMaxSingleEarlyMorningGapsPercentages(parent);
+	if(!t)
+		return false;
+	t=computeSubgroupsMaxSingleEarlyAfternoonGapsPercentages(parent);
+	if(!t)
+		return false;
+	t=computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(parent);
+	if(!t)
+		return false;
+	if(haveStudentsMaxSingleGapsInSelectedTimeSlots
+	 || haveStudentsMaxSingleEarlyMorningGaps
+	 || haveStudentsMaxSingleEarlyAfternoonGaps
+	 || haveStudentsMaxSingleGapsBetweenMorningAndAfternoon){
+		activitiesWithDuration1ForSubgroup.resize(gt.rules.nInternalSubgroups);
+		for(int sbg=0; sbg<gt.rules.nInternalSubgroups; sbg++){
+			activitiesWithDuration1ForSubgroup[sbg].clear();
+			
+			const QList<int>& l1=gt.rules.internalSubgroupsList[sbg]->activitiesForSubgroup;
+			
+			for(int ai : std::as_const(l1))
+				if(gt.rules.internalActivitiesList[ai].duration==1)
+					activitiesWithDuration1ForSubgroup[sbg].append(ai);
+		}
+	}
 	
 	//!!!After subgroups early
 	t=computeSubgroupsAfternoonsEarlyMaxBeginningsAtSecondHourPercentages(parent);
@@ -2673,6 +2753,10 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 		return false;
 
 	t=computeStudentsMaxHoursContinuously(parent);
+	if(!t)
+		return false;
+
+	t=computeStudentsMaxHoursContinuouslyRealDays(parent);
 	if(!t)
 		return false;
 
@@ -5619,6 +5703,165 @@ bool computeStudentsMaxHoursContinuously(QWidget* parent)
 	return ok;
 }
 
+bool computeStudentsMaxHoursContinuouslyRealDays(QWidget* parent)
+{
+	bool ok=true;
+	
+	for(int i=0; i<gt.rules.nInternalSubgroups; i++){
+		subgroupsMaxHoursContinuouslyRealDaysMaxHours1[i]=-1;
+		subgroupsMaxHoursContinuouslyRealDaysPercentages1[i]=-1;
+
+		subgroupsMaxHoursContinuouslyRealDaysMaxHours2[i]=-1;
+		subgroupsMaxHoursContinuouslyRealDaysPercentages2[i]=-1;
+	}
+
+	for(int i=0; i<gt.rules.nInternalTimeConstraints; i++){
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS){
+			ConstraintStudentsMaxHoursContinuouslyRealDays* smd=(ConstraintStudentsMaxHoursContinuouslyRealDays*)gt.rules.internalTimeConstraintsList[i];
+
+			for(int sb=0; sb<gt.rules.nInternalSubgroups; sb++){
+				if(subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb]==-1 ||
+				 (subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb] >= smd->maxHoursContinuously &&
+				 subgroupsMaxHoursContinuouslyRealDaysPercentages1[sb] <= smd->weightPercentage)){
+				 	subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb] = smd->maxHoursContinuously;
+					subgroupsMaxHoursContinuouslyRealDaysPercentages1[sb] = smd->weightPercentage;
+					}
+				else if(subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb] <= smd->maxHoursContinuously &&
+				 subgroupsMaxHoursContinuouslyRealDaysPercentages1[sb] >= smd->weightPercentage){
+				 	//nothing
+				}
+				else{
+					if(subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb]==-1 ||
+					 (subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb] >= smd->maxHoursContinuously &&
+					 subgroupsMaxHoursContinuouslyRealDaysPercentages2[sb] <= smd->weightPercentage)){
+					 	subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb] = smd->maxHoursContinuously;
+						subgroupsMaxHoursContinuouslyRealDaysPercentages2[sb] = smd->weightPercentage;
+						}
+					else if(subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb] <= smd->maxHoursContinuously &&
+					 subgroupsMaxHoursContinuouslyRealDaysPercentages2[sb] >= smd->weightPercentage){
+					 	//nothing
+					}
+					else{
+						 //cannot proceed
+						ok=false;
+		
+						int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+						 GeneratePreTranslate::tr("Cannot optimize for subgroup %1, because there are too many constraints"
+						 " of type max hours continuously for real days relating to it, which cannot be compressed in 2 constraints of this type."
+						 " Two constraints max hours can be compressed into a single one if the max hours are lower"
+						 " in the first one and the weight percentage is higher on the first one."
+						 " It is possible to use any number of such constraints for a subgroup, but their resultant must"
+						 " be maximum 2 constraints of type max hours continuously.\n\n"
+						 " Example: you are allowed to use 3 constraints: 6 hours 95%, 7 hours 100% and 8 hours 100%,"
+						 " which can be compressed into 2 constraints: 6 hours 95%, 7 hours 100%\n\n"
+						 " Please modify your data accordingly and try again.")
+						 .arg(gt.rules.internalSubgroupsList[sb]->name),
+						 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+						 1, 0 );
+				 	
+						if(t==0)
+							return false;
+					}
+				}
+			}
+		}
+		else if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS){
+			ConstraintStudentsSetMaxHoursContinuouslyRealDays* smd=(ConstraintStudentsSetMaxHoursContinuouslyRealDays*)gt.rules.internalTimeConstraintsList[i];
+
+			for(int q=0; q<smd->iSubgroupsList.count(); q++){
+				int sb=smd->iSubgroupsList.at(q);
+			//for(int sb=0; sb<gt.rules.nInternalSubgroups; sb++){
+				if(subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb]==-1 ||
+				 (subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb] >= smd->maxHoursContinuously &&
+				 subgroupsMaxHoursContinuouslyRealDaysPercentages1[sb] <= smd->weightPercentage)){
+				 	subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb] = smd->maxHoursContinuously;
+					subgroupsMaxHoursContinuouslyRealDaysPercentages1[sb] = smd->weightPercentage;
+					}
+				else if(subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sb] <= smd->maxHoursContinuously &&
+				 subgroupsMaxHoursContinuouslyRealDaysPercentages1[sb] >= smd->weightPercentage){
+				 	//nothing
+				}
+				else{
+					if(subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb]==-1 ||
+					 (subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb] >= smd->maxHoursContinuously &&
+					 subgroupsMaxHoursContinuouslyRealDaysPercentages2[sb] <= smd->weightPercentage)){
+					 	subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb] = smd->maxHoursContinuously;
+						subgroupsMaxHoursContinuouslyRealDaysPercentages2[sb] = smd->weightPercentage;
+						}
+					else if(subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sb] <= smd->maxHoursContinuously &&
+					 subgroupsMaxHoursContinuouslyRealDaysPercentages2[sb] >= smd->weightPercentage){
+					 	//nothing
+					}
+					else{
+						//cannot proceed
+						ok=false;
+	
+						int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+						 GeneratePreTranslate::tr("Cannot optimize for subgroup %1, because there are too many constraints"
+						 " of type max hours continuously for real days relating to it, which cannot be compressed in 2 constraints of this type."
+						 " Two constraints max hours can be compressed into a single one if the max hours are lower"
+						 " in the first one and the weight percentage is higher on the first one."
+						 " It is possible to use any number of such constraints for a subgroup, but their resultant must"
+						 " be maximum 2 constraints of type max hours continuously.\n\n"
+						 " Example: you are allowed to use 3 constraints: 6 hours 95%, 7 hours 100% and 8 hours 100%,"
+						 " which can be compressed into 2 constraints: 6 hours 95%, 7 hours 100%\n\n"
+						 " Please modify your data accordingly and try again.")
+						 .arg(gt.rules.internalSubgroupsList[sb]->name),
+						 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+						 1, 0 );
+
+						if(t==0)
+							return false;
+					}
+				}
+			}
+		}
+	}
+	
+	for(int ai=0; ai<gt.rules.nInternalActivities; ai++){
+		for(int sbg : std::as_const(gt.rules.internalActivitiesList[ai].iSubgroupsList)){
+			if(subgroupsMaxHoursContinuouslyRealDaysPercentages1[sbg]>=0 && gt.rules.internalActivitiesList[ai].duration > subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sbg]){
+				QString s;
+				s=GeneratePreTranslate::tr("Cannot optimize for subgroup %1, because there is a constraint of type"
+				 " max %2 hours continuously for real days which cannot be respected because of activity with id %3 (which has duration %4).")
+				 .arg(gt.rules.internalSubgroupsList[sbg]->name)
+				 .arg(subgroupsMaxHoursContinuouslyRealDaysMaxHours1[sbg])
+				 .arg(gt.rules.internalActivitiesList[ai].id)
+				 .arg(gt.rules.internalActivitiesList[ai].duration);
+				s+="\n\n";
+				s+=GeneratePreTranslate::tr("Please modify your data accordingly and try again");
+	
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+			if(subgroupsMaxHoursContinuouslyRealDaysPercentages2[sbg]>=0 && gt.rules.internalActivitiesList[ai].duration > subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sbg]){
+				QString s;
+				s=GeneratePreTranslate::tr("Cannot optimize for subgroup %1, because there is a constraint of type"
+				 " max %2 hours continuously for real days which cannot be respected because of activity with id %3 (which has duration %4).")
+				 .arg(gt.rules.internalSubgroupsList[sbg]->name)
+				 .arg(subgroupsMaxHoursContinuouslyRealDaysMaxHours2[sbg])
+				 .arg(gt.rules.internalActivitiesList[ai].id)
+				 .arg(gt.rules.internalActivitiesList[ai].duration);
+				s+="\n\n";
+				s+=GeneratePreTranslate::tr("Please modify your data accordingly and try again");
+	
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"), s,
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+		}
+	}
+	
+	return ok;
+}
+
 bool computeStudentsActivityTagMaxHoursDaily(QWidget* parent)
 {
 	haveStudentsActivityTagMaxHoursDaily=false;
@@ -7256,19 +7499,6 @@ bool computeStudentsMaxSingleGapsInSelectedTimeSlots(QWidget* parent)
 			}
 		}
 	}
-	
-	if(haveStudentsMaxSingleGapsInSelectedTimeSlots){
-		activitiesWithDuration1ForSubgroup.resize(gt.rules.nInternalSubgroups);
-		for(int sbg=0; sbg<gt.rules.nInternalSubgroups; sbg++){
-			activitiesWithDuration1ForSubgroup[sbg].clear();
-			
-			const QList<int>& l1=gt.rules.internalSubgroupsList[sbg]->activitiesForSubgroup;
-			
-			for(int ai : std::as_const(l1))
-				if(gt.rules.internalActivitiesList[ai].duration==1)
-					activitiesWithDuration1ForSubgroup[sbg].append(ai);
-		}
-	}
 
 	return ok;
 }
@@ -7354,19 +7584,6 @@ bool computeTeachersMaxSingleGapsInSelectedTimeSlots(QWidget* parent)
 				tmsgistsList.push_back(item);
 				tmsgistsListForTeacher[smd->teacher_ID].append(&tmsgistsList.back());
 			}
-		}
-	}
-	
-	if(haveTeachersMaxSingleGapsInSelectedTimeSlots){
-		activitiesWithDuration1ForTeacher.resize(gt.rules.nInternalTeachers);
-		for(int tch=0; tch<gt.rules.nInternalTeachers; tch++){
-			activitiesWithDuration1ForTeacher[tch].clear();
-			
-			const QList<int>& l1=gt.rules.internalTeachersList[tch]->activitiesForTeacher;
-			
-			for(int ai : std::as_const(l1))
-				if(gt.rules.internalActivitiesList[ai].duration==1)
-					activitiesWithDuration1ForTeacher[tch].append(ai);
 		}
 	}
 
@@ -15718,6 +15935,213 @@ bool computeSubgroupsMaxGapsPerRealDayPercentages(QWidget* parent)
 		}
 	}
 
+	return ok;
+}
+
+bool computeSubgroupsMaxSingleEarlyMorningGapsPercentages(QWidget* parent)
+{
+	haveStudentsMaxSingleEarlyMorningGaps=false;
+
+	for(int i=0; i<gt.rules.nInternalSubgroups; i++){
+		subgroupsMaxSingleEarlyMorningGapsPercentages[i]=-1;
+		subgroupsMaxSingleEarlyMorningGapsMaxGaps[i]=-1;
+	}
+	
+	bool ok=true;
+
+	for(int i=0; i<gt.rules.nInternalTimeConstraints; i++){
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_MORNING_GAPS){
+			haveStudentsMaxSingleEarlyMorningGaps=true;
+			ConstraintStudentsMaxSingleEarlyMorningGaps* sg=(ConstraintStudentsMaxSingleEarlyMorningGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students max single early morning gaps"
+				 " with weight under 100%. Please correct and try again!"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<gt.rules.nInternalSubgroups; j++){ //weight is 100% for all of them
+				if(subgroupsMaxSingleEarlyMorningGapsPercentages[j] < sg->weightPercentage)
+					subgroupsMaxSingleEarlyMorningGapsPercentages[j] = sg->weightPercentage;
+				if(subgroupsMaxSingleEarlyMorningGapsMaxGaps[j]==-1 || subgroupsMaxSingleEarlyMorningGapsMaxGaps[j] > sg->maxSingleGaps){
+					subgroupsMaxSingleEarlyMorningGapsMaxGaps[j] = sg->maxSingleGaps;
+				}
+			}
+		}
+
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS){
+			haveStudentsMaxSingleEarlyMorningGaps=true;
+			ConstraintStudentsSetMaxSingleEarlyMorningGaps* sg=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students set %1 max single early morning gaps"
+				 " with weight under 100%. Please correct and try again!").arg(sg->students),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<sg->iSubgroupsList.count(); j++){
+				int s=sg->iSubgroupsList.at(j);
+				if(subgroupsMaxSingleEarlyMorningGapsPercentages[s] < sg->weightPercentage)
+					subgroupsMaxSingleEarlyMorningGapsPercentages[s] = sg->weightPercentage;
+				if(subgroupsMaxSingleEarlyMorningGapsMaxGaps[s]==-1 || subgroupsMaxSingleEarlyMorningGapsMaxGaps[s] > sg->maxSingleGaps){
+					subgroupsMaxSingleEarlyMorningGapsMaxGaps[s] = sg->maxSingleGaps;
+				}
+			}
+		}
+	}
+	
+	return ok;
+}
+
+bool computeSubgroupsMaxSingleEarlyAfternoonGapsPercentages(QWidget* parent)
+{
+	haveStudentsMaxSingleEarlyAfternoonGaps=false;
+
+	for(int i=0; i<gt.rules.nInternalSubgroups; i++){
+		subgroupsMaxSingleEarlyAfternoonGapsPercentages[i]=-1;
+		subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[i]=-1;
+	}
+	
+	bool ok=true;
+
+	for(int i=0; i<gt.rules.nInternalTimeConstraints; i++){
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_AFTERNOON_GAPS){
+			haveStudentsMaxSingleEarlyAfternoonGaps=true;
+			ConstraintStudentsMaxSingleEarlyAfternoonGaps* sg=(ConstraintStudentsMaxSingleEarlyAfternoonGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students max single early afternoon gaps"
+				 " with weight under 100%. Please correct and try again!"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<gt.rules.nInternalSubgroups; j++){ //weight is 100% for all of them
+				if(subgroupsMaxSingleEarlyAfternoonGapsPercentages[j] < sg->weightPercentage)
+					subgroupsMaxSingleEarlyAfternoonGapsPercentages[j] = sg->weightPercentage;
+				if(subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[j]==-1 || subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[j] > sg->maxSingleGaps){
+					subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[j] = sg->maxSingleGaps;
+				}
+			}
+		}
+
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS){
+			haveStudentsMaxSingleEarlyAfternoonGaps=true;
+			ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* sg=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students set %1 max single early afternoon gaps"
+				 " with weight under 100%. Please correct and try again!").arg(sg->students),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<sg->iSubgroupsList.count(); j++){
+				int s=sg->iSubgroupsList.at(j);
+				if(subgroupsMaxSingleEarlyAfternoonGapsPercentages[s] < sg->weightPercentage)
+					subgroupsMaxSingleEarlyAfternoonGapsPercentages[s] = sg->weightPercentage;
+				if(subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[s]==-1 || subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[s] > sg->maxSingleGaps){
+					subgroupsMaxSingleEarlyAfternoonGapsMaxGaps[s] = sg->maxSingleGaps;
+				}
+			}
+		}
+	}
+	
+	return ok;
+}
+
+bool computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(QWidget* parent)
+{
+	haveStudentsMaxSingleGapsBetweenMorningAndAfternoon=false;
+
+	for(int i=0; i<gt.rules.nInternalSubgroups; i++){
+		subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[i]=-1;
+		subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[i]=-1;
+	}
+	
+	bool ok=true;
+
+	for(int i=0; i<gt.rules.nInternalTimeConstraints; i++){
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON){
+			haveStudentsMaxSingleGapsBetweenMorningAndAfternoon=true;
+			ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon* sg=(ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students max single gaps between morning and afternoon"
+				 " with weight under 100%. Please correct and try again!"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<gt.rules.nInternalSubgroups; j++){ //weight is 100% for all of them
+				if(subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[j] < sg->weightPercentage)
+					subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[j] = sg->weightPercentage;
+				if(subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[j]==-1 || subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[j] > sg->maxSingleGaps){
+					subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[j] = sg->maxSingleGaps;
+				}
+			}
+		}
+
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON){
+			haveStudentsMaxSingleGapsBetweenMorningAndAfternoon=true;
+			ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* sg=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students set %1 max single gaps between morning and afternoon"
+				 " with weight under 100%. Please correct and try again!").arg(sg->students),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<sg->iSubgroupsList.count(); j++){
+				int s=sg->iSubgroupsList.at(j);
+				if(subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[s] < sg->weightPercentage)
+					subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[s] = sg->weightPercentage;
+				if(subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[s]==-1 || subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[s] > sg->maxSingleGaps){
+					subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps[s] = sg->maxSingleGaps;
+				}
+			}
+		}
+	}
+	
 	return ok;
 }
 
@@ -24346,6 +24770,8 @@ void computeMustComputeTimetableSubgroups()
 			  subgroupsMaxHoursDailyInIntervalPercentages[sbg].count()>0 ||
 			  subgroupsMaxHoursContinuouslyPercentages1[sbg]>=0 ||
 			  subgroupsMaxHoursContinuouslyPercentages2[sbg]>=0 ||
+			  subgroupsMaxHoursContinuouslyRealDaysPercentages1[sbg]>=0 ||
+			  subgroupsMaxHoursContinuouslyRealDaysPercentages2[sbg]>=0 ||
 			  subgroupsMinHoursDailyPercentages[sbg][MIN_HOURS_DAILY_INDEX_IN_ARRAY]>=0 || //daily for official, afternoon for mornings-afternoons
 			
 			  subgroupsMaxSpanPerDayPercentages[sbg]>=0 ||
@@ -24367,6 +24793,10 @@ void computeMustComputeTimetableSubgroups()
 			  satmhdListForSubgroup[sbg].count()>0 ||
 
 			  smsgistsListForSubgroup[sbg].count()>0 ||
+
+			  subgroupsMaxSingleEarlyMorningGapsPercentages[sbg]>=0 ||
+			  subgroupsMaxSingleEarlyAfternoonGapsPercentages[sbg]>=0 ||
+			  subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[sbg]>=0 ||
 
 			  //no need to consider constraints students (set) min gaps between ordered pair of activity tags
 			  //or min gaps between activity tag

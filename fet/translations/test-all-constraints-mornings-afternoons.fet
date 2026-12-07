@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<fet version="7.10.3">
+<fet version="7.11.0">
   <Mode>Mornings_Afternoons</Mode>
   <Institution_Name>Default institution</Institution_Name>
   <Comments>Default comments</Comments>
@@ -3569,6 +3569,58 @@
       <Active>true</Active>
       <Comments></Comments>
     </ConstraintStudentsMaxActivityTagChangesPerWeek>
+    <ConstraintStudentsSetMaxSingleEarlyMorningGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Students>y1</Students>
+      <Max_Single_Gaps>1</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsSetMaxSingleEarlyMorningGaps>
+    <ConstraintStudentsSetMaxSingleEarlyAfternoonGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Students>y2</Students>
+      <Max_Single_Gaps>2</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsSetMaxSingleEarlyAfternoonGaps>
+    <ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Students>y2</Students>
+      <Max_Single_Gaps>1</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon>
+    <ConstraintStudentsSetMaxHoursContinuouslyRealDays>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Maximum_Hours_Continuously>6</Maximum_Hours_Continuously>
+      <Students>y1</Students>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsSetMaxHoursContinuouslyRealDays>
+    <ConstraintStudentsMaxSingleEarlyMorningGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Max_Single_Gaps>0</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsMaxSingleEarlyMorningGaps>
+    <ConstraintStudentsMaxSingleEarlyAfternoonGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Max_Single_Gaps>1</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsMaxSingleEarlyAfternoonGaps>
+    <ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Max_Single_Gaps>2</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsMaxSingleGapsBetweenMorningAndAfternoon>
+    <ConstraintStudentsMaxHoursContinuouslyRealDays>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Maximum_Hours_Continuously>7</Maximum_Hours_Continuously>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsMaxHoursContinuouslyRealDays>
   </Time_Constraints_List>
   <Space_Constraints_List>
     <ConstraintBasicCompulsorySpace>
