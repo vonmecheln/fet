@@ -2233,6 +2233,34 @@ QDataStream& operator<<(QDataStream& stream, const Rules& rules)
 					stream<<*c;
 					break;
 				}
+			//272
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyGaps* c=(ConstraintStudentsSetMaxSingleEarlyGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//273
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyGaps* c=(ConstraintStudentsMaxSingleEarlyGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//274
+			case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeacherMaxSingleEarlyGaps* c=(ConstraintTeacherMaxSingleEarlyGaps*)ctr;
+					stream<<*c;
+					break;
+				}
+			//275
+			case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeachersMaxSingleEarlyGaps* c=(ConstraintTeachersMaxSingleEarlyGaps*)ctr;
+					stream<<*c;
+					break;
+				}
 			
 			default:
 				assert(0);
@@ -2816,6 +2844,13 @@ QDataStream& operator<<(QDataStream& stream, const Rules& rules)
 			case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
 				{
 					ConstraintRoomsMaxActivitiesPerTeacher* c=(ConstraintRoomsMaxActivitiesPerTeacher*)ctr;
+					stream<<*c;
+					break;
+				}
+			//82
+			case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+				{
+					ConstraintTeacherMaxActivitiesInRoom* c=(ConstraintTeacherMaxActivitiesInRoom*)ctr;
 					stream<<*c;
 					break;
 				}
@@ -5231,6 +5266,38 @@ QDataStream& operator>>(QDataStream& stream, Rules& rules)
 					rules.timeConstraintsList.append(c);
 					break;
 				}
+			//272
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyGaps* c=new ConstraintStudentsSetMaxSingleEarlyGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//273
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyGaps* c=new ConstraintStudentsMaxSingleEarlyGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//274
+			case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeacherMaxSingleEarlyGaps* c=new ConstraintTeacherMaxSingleEarlyGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
+			//275
+			case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeachersMaxSingleEarlyGaps* c=new ConstraintTeachersMaxSingleEarlyGaps;
+					stream>>*c;
+					rules.timeConstraintsList.append(c);
+					break;
+				}
 			
 			default:
 				//commented, so that the program won't crash on wrong history files.
@@ -5909,6 +5976,14 @@ QDataStream& operator>>(QDataStream& stream, Rules& rules)
 			case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
 				{
 					ConstraintRoomsMaxActivitiesPerTeacher* c=new ConstraintRoomsMaxActivitiesPerTeacher;
+					stream>>*c;
+					rules.spaceConstraintsList.append(c);
+					break;
+				}
+			//82
+			case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+				{
+					ConstraintTeacherMaxActivitiesInRoom* c=new ConstraintTeacherMaxActivitiesInRoom;
 					stream>>*c;
 					rules.spaceConstraintsList.append(c);
 					break;
@@ -8009,6 +8084,13 @@ bool Rules::modifyTeacher(const QString& initialTeacherName, const QString& fina
 						crt_constraint->teacher=finalTeacherName;
 					break;
 				}
+			case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeacherMaxSingleEarlyGaps* crt_constraint=(ConstraintTeacherMaxSingleEarlyGaps*)ctr;
+					if(initialTeacherName == crt_constraint->teacherName)
+						crt_constraint->teacherName=finalTeacherName;
+					break;
+				}
 			case CONSTRAINT_TEACHER_MAX_HOURS_PER_TERM:
 				{
 					ConstraintTeacherMaxHoursPerTerm* crt_constraint=(ConstraintTeacherMaxHoursPerTerm*)ctr;
@@ -8049,6 +8131,13 @@ bool Rules::modifyTeacher(const QString& initialTeacherName, const QString& fina
 			case CONSTRAINT_TEACHER_HOME_ROOM:
 				{
 					ConstraintTeacherHomeRoom* crt_constraint=(ConstraintTeacherHomeRoom*)ctr;
+					if(initialTeacherName == crt_constraint->teacherName)
+						crt_constraint->teacherName=finalTeacherName;
+					break;
+				}
+			case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+				{
+					ConstraintTeacherMaxActivitiesInRoom* crt_constraint=(ConstraintTeacherMaxActivitiesInRoom*)ctr;
 					if(initialTeacherName == crt_constraint->teacherName)
 						crt_constraint->teacherName=finalTeacherName;
 					break;
@@ -10059,6 +10148,13 @@ bool Rules::modifyStudentsSet(const QString& initialStudentsSetName, const QStri
 							crt_constraint->students=finalStudentsSetName;
 						break;
 					}
+				case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+					{
+						ConstraintStudentsSetMaxSingleEarlyGaps* crt_constraint=(ConstraintStudentsSetMaxSingleEarlyGaps*)ctr;
+						if(initialStudentsSetName == crt_constraint->students)
+							crt_constraint->students=finalStudentsSetName;
+						break;
+					}
 
 				default:
 					//do nothing.
@@ -10669,6 +10765,13 @@ bool Rules::modifyStudentsSets(const QHash<QString, QString>& oldAndNewStudentsS
 			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON:
 				{
 					ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* crt_constraint=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*)ctr;
+					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
+						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
+					break;
+				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyGaps* crt_constraint=(ConstraintStudentsSetMaxSingleEarlyGaps*)ctr;
 					if(oldAndNewStudentsSetNames.contains(crt_constraint->students))
 						crt_constraint->students=oldAndNewStudentsSetNames.value(crt_constraint->students);
 					break;
@@ -11892,6 +11995,13 @@ bool Rules::modifyRoom(const QString& initialRoomName, const QString& finalRoomN
 					ConstraintTeacherHomeRoom* c=(ConstraintTeacherHomeRoom*)ctr;
 					if(c->roomName==initialRoomName)
 						c->roomName=finalRoomName;
+					break;
+				}
+			case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+				{
+					ConstraintTeacherMaxActivitiesInRoom* c=(ConstraintTeacherMaxActivitiesInRoom*)ctr;
+					if(c->room==initialRoomName)
+						c->room=finalRoomName;
 					break;
 				}
 			case CONSTRAINT_TEACHER_HOME_ROOMS:
@@ -14556,6 +14666,14 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 					break;
 				}
 
+			case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeacherMaxSingleEarlyGaps* c=(ConstraintTeacherMaxSingleEarlyGaps*)tc;
+					if(!existingTeachersNames.contains(c->teacherName))
+						toBeRemovedTime.append(tc);
+					break;
+				}
+
 			case CONSTRAINT_TEACHER_MAX_HOURS_PER_TERM:
 				{
 					ConstraintTeacherMaxHoursPerTerm* c=(ConstraintTeacherMaxHoursPerTerm*)tc;
@@ -14683,6 +14801,13 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 						toBeRemovedTime.append(tc);
 					break;
 				}
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyGaps* c=(ConstraintStudentsSetMaxSingleEarlyGaps*)tc;
+					if(!permanentStudentsHash.contains(c->students))
+						toBeRemovedTime.append(tc);
+					break;
+				}
 
 			default:
 				//do nothing.
@@ -14758,6 +14883,13 @@ void Rules::updateConstraintsAfterRemoval(bool recompute)
 				{
 					ConstraintTeacherHomeRoom* c=(ConstraintTeacherHomeRoom*)sc;
 					if(!existingTeachersNames.contains(c->teacherName) || !existingRoomsNames.contains(c->roomName))
+						toBeRemovedSpace.append(sc);
+					break;
+				}
+			case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+				{
+					ConstraintTeacherMaxActivitiesInRoom* c=(ConstraintTeacherMaxActivitiesInRoom*)sc;
+					if(!existingTeachersNames.contains(c->teacherName) || !existingRoomsNames.contains(c->room))
 						toBeRemovedSpace.append(sc);
 					break;
 				}
@@ -18555,6 +18687,19 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 					crt_constraint=readStudentsMaxSingleGapsBetweenMorningAndAfternoon(xmlReader, xmlReadingLog);
 				}
 
+				else if(xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyGaps")){
+					crt_constraint=readStudentsSetMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyGaps")){
+					crt_constraint=readStudentsMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintTeacherMaxSingleEarlyGaps")){
+					crt_constraint=readTeacherMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintTeachersMaxSingleEarlyGaps")){
+					crt_constraint=readTeachersMaxSingleEarlyGaps(xmlReader, xmlReadingLog);
+				}
+
 				else if(xmlReader.name()==QString("ConstraintStudentsEarly")){
 					if(reportMaxBeginningsAtSecondHourChange){
 						int t=RulesReconcilableMessage::information(parent, tr("FET information"),
@@ -19617,6 +19762,9 @@ bool Rules::read(QWidget* parent, const QString& fileName, bool commandLine, con
 				}
 				else if(xmlReader.name()==QString("ConstraintRoomsMaxActivitiesPerTeacher")){
 					crt_constraint=readRoomsMaxActivitiesPerTeacher(xmlReader, xmlReadingLog);
+				}
+				else if(xmlReader.name()==QString("ConstraintTeacherMaxActivitiesInRoom")){
+					crt_constraint=readTeacherMaxActivitiesInRoom(xmlReader, xmlReadingLog);
 				}
 				else if(xmlReader.name()==QString("ConstraintBuildingMinOneActivityInEachNonBreakTimeSlot")){
 					if(reportBuildingMinOneActivityInEachNonBreakTimeSlot){
@@ -30940,6 +31088,169 @@ TimeConstraint* Rules::readStudentsSetMaxSingleEarlyMorningGaps(QXmlStreamReader
 TimeConstraint* Rules::readStudentsMaxSingleEarlyMorningGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
 	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyMorningGaps"));
 	ConstraintStudentsMaxSingleEarlyMorningGaps* cn=new ConstraintStudentsMaxSingleEarlyMorningGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+//2026-10-10
+TimeConstraint* Rules::readStudentsSetMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsSetMaxSingleEarlyGaps"));
+	ConstraintStudentsSetMaxSingleEarlyGaps* cn=new ConstraintStudentsSetMaxSingleEarlyGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else if(xmlReader.name()==QString("Students")){
+			QString text=xmlReader.readElementText();
+			cn->students=text;
+			xmlReadingLog+="    Read students name="+cn->students+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readStudentsMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintStudentsMaxSingleEarlyGaps"));
+	ConstraintStudentsMaxSingleEarlyGaps* cn=new ConstraintStudentsMaxSingleEarlyGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readTeacherMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxSingleEarlyGaps"));
+	ConstraintTeacherMaxSingleEarlyGaps* cn=new ConstraintTeacherMaxSingleEarlyGaps();
+	
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Adding weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+		else if(xmlReader.name()==QString("Max_Single_Gaps")){
+			QString text=xmlReader.readElementText();
+			cn->maxSingleGaps=text.toInt();
+			xmlReadingLog+="    Adding max single gaps="+CustomFETString::number(cn->maxSingleGaps)+"\n";
+		}
+		else if(xmlReader.name()==QString("Teacher")){
+			QString text=xmlReader.readElementText();
+			cn->teacherName=text;
+			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
+		}
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+TimeConstraint* Rules::readTeachersMaxSingleEarlyGaps(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeachersMaxSingleEarlyGaps"));
+	ConstraintTeachersMaxSingleEarlyGaps* cn=new ConstraintTeachersMaxSingleEarlyGaps();
 	
 	while(xmlReader.readNextStartElement()){
 		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
@@ -46139,6 +46450,64 @@ SpaceConstraint* Rules::readRoomsMaxActivitiesPerTeacher(QXmlStreamReader& xmlRe
 			}
 		}
 
+		else{
+			unrecognizedXmlTags.append(xmlReader.name().toString());
+			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());
+			unrecognizedXmlColumnNumbers.append(xmlReader.columnNumber());
+
+			xmlReader.skipCurrentElement();
+			xmlReaderNumberOfUnrecognizedFields++;
+		}
+	}
+	return cn;
+}
+
+//2026-10-10
+SpaceConstraint* Rules::readTeacherMaxActivitiesInRoom(QXmlStreamReader& xmlReader, FakeString& xmlReadingLog){
+	assert(xmlReader.isStartElement() && xmlReader.name()==QString("ConstraintTeacherMaxActivitiesInRoom"));
+	ConstraintTeacherMaxActivitiesInRoom* cn=new ConstraintTeacherMaxActivitiesInRoom();
+	cn->keepSameRoomInABuilding=false;
+	while(xmlReader.readNextStartElement()){
+		xmlReadingLog+="    Found "+xmlReader.name().toString()+" tag\n";
+		if(xmlReader.name()==QString("Weight_Percentage")){
+			QString text=xmlReader.readElementText();
+			cn->weightPercentage=customFETStrToDouble(text);
+			xmlReadingLog+="    Read weight percentage="+CustomFETString::number(cn->weightPercentage)+"\n";
+		}
+		else if(xmlReader.name()==QString("Active")){
+			QString text=xmlReader.readElementText();
+			if(text=="false"){
+				cn->active=false;
+			}
+		}
+		else if(xmlReader.name()==QString("Comments")){
+			QString text=xmlReader.readElementText();
+			cn->comments=text;
+		}
+
+		else if(xmlReader.name()==QString("Max_Activities_In_Room")){
+			QString text=xmlReader.readElementText();
+			cn->maxActivitiesInRoom=text.toInt();
+			xmlReadingLog+="    Read max activities in room="+CustomFETString::number(cn->maxActivitiesInRoom)+"\n";
+		}
+
+		else if(xmlReader.name()==QString("Keep_Same_Room_In_A_Building")){
+			QString text=xmlReader.readElementText();
+			if(text=="true"){
+				cn->keepSameRoomInABuilding=true;
+			}
+		}
+
+		else if(xmlReader.name()==QString("Teacher")){
+			QString text=xmlReader.readElementText();
+			cn->teacherName=text;
+			xmlReadingLog+="    Read teacher name="+cn->teacherName+"\n";
+		}
+		else if(xmlReader.name()==QString("Room")){
+			QString text=xmlReader.readElementText();
+			cn->room=text;
+			xmlReadingLog+="    Read room name="+cn->room+"\n";
+		}
 		else{
 			unrecognizedXmlTags.append(xmlReader.name().toString());
 			unrecognizedXmlLineNumbers.append(xmlReader.lineNumber());

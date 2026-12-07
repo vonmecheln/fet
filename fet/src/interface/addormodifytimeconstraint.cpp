@@ -8697,6 +8697,92 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 				break;
 			}
+		//272
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students set max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsSetMaxSingleEarlyGaps");
+				}
+				else{
+					dialogTitle=tr("Modify students set max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsSetMaxSingleEarlyGaps");
+				}
+
+				studentsLabel=new QLabel(tr("Students set"));
+				studentsComboBox=new QComboBox;
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//273
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add students max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintStudentsMaxSingleEarlyGaps");
+				}
+				else{
+					dialogTitle=tr("Modify students max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintStudentsMaxSingleEarlyGaps");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//274
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add teacher max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintTeacherMaxSingleEarlyGaps");
+				}
+				else{
+					dialogTitle=tr("Modify teacher max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintTeacherMaxSingleEarlyGaps");
+				}
+
+				teacherLabel=new QLabel(tr("Teacher"));
+				teachersComboBox=new QComboBox;
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek);
+				spinBox->setValue(0);
+
+				break;
+			}
+		//275
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				if(oldtc==nullptr){
+					dialogTitle=tr("Add teachers max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintTeachersMaxSingleEarlyGaps");
+				}
+				else{
+					dialogTitle=tr("Modify teachers max single early gaps", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("ModifyConstraintTeachersMaxSingleEarlyGaps");
+				}
+
+				labelForSpinBox=new QLabel(tr("Max single gaps"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(0);
+				spinBox->setMaximum(gt.rules.nDaysPerWeek);
+				spinBox->setValue(0);
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -9626,6 +9712,10 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 			case CONSTRAINT_TEACHER_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 				[[fallthrough]];
 			case CONSTRAINT_TEACHERS_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
+				[[fallthrough]];
+			case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+				[[fallthrough]];
+			case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
 				addConstraintsPushButton=new QPushButton(tr("Add constraints"));
 				break;
 			case CONSTRAINT_ACTIVITY_PREFERRED_TIME_SLOTS:
@@ -14659,6 +14749,51 @@ AddOrModifyTimeConstraint::AddOrModifyTimeConstraint(QWidget* parent, int _type,
 
 					break;
 				}
+			//272
+			case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsSetMaxSingleEarlyGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyGaps*)oldtc;
+
+					int j=studentsComboBox->findText(ctr->students);
+					if(j<0)
+						showWarningForInvisibleSubgroupConstraint(parent, ctr->students);
+					else
+						assert(j>=0);
+					studentsComboBox->setCurrentIndex(j);
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//273
+			case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintStudentsMaxSingleEarlyGaps* ctr=(ConstraintStudentsMaxSingleEarlyGaps*)oldtc;
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//274
+			case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeacherMaxSingleEarlyGaps* ctr=(ConstraintTeacherMaxSingleEarlyGaps*)oldtc;
+
+					teachersComboBox->setCurrentIndex(teachersComboBox->findText(ctr->teacherName));
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
+			//275
+			case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+				{
+					ConstraintTeachersMaxSingleEarlyGaps* ctr=(ConstraintTeachersMaxSingleEarlyGaps*)oldtc;
+
+					spinBox->setValue(ctr->maxSingleGaps);
+
+					break;
+				}
 
 			default:
 				assert(0);
@@ -19147,6 +19282,34 @@ void AddOrModifyTimeConstraint::addConstraintClicked()
 
 				break;
 			}
+		//272
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			{
+				tc=new ConstraintStudentsSetMaxSingleEarlyGaps(weight, studentsComboBox->currentText(), spinBox->value());
+
+				break;
+			}
+		//273
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			{
+				tc=new ConstraintStudentsMaxSingleEarlyGaps(weight, spinBox->value());
+
+				break;
+			}
+		//274
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			{
+				tc=new ConstraintTeacherMaxSingleEarlyGaps(weight, teachersComboBox->currentText(), spinBox->value());
+
+				break;
+			}
+		//275
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				tc=new ConstraintTeachersMaxSingleEarlyGaps(weight, spinBox->value());
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -20525,6 +20688,23 @@ void AddOrModifyTimeConstraint::addConstraintsClicked()
 			{
 				for(Teacher* tch : std::as_const(gt.rules.teachersList)){
 					TimeConstraint *ctr=new ConstraintTeacherMaxActivityTagChangesPerWeek(weight, spinBox->value(), tch->name);
+					bool tmp2=gt.rules.addTimeConstraint(ctr);
+					assert(tmp2);
+
+					ctrs+=ctr->getDetailedDescription(gt.rules, true, colorsCheckBox!=nullptr?colorsCheckBox->isChecked():false);
+					ctrs+=QString("<br />\n");
+				}
+
+				break;
+			}
+		//274
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		//275
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				for(Teacher* tch : std::as_const(gt.rules.teachersList)){
+					TimeConstraint *ctr=new ConstraintTeacherMaxSingleEarlyGaps(weight, tch->name, spinBox->value());
 					bool tmp2=gt.rules.addTimeConstraint(ctr);
 					assert(tmp2);
 
@@ -26092,6 +26272,44 @@ void AddOrModifyTimeConstraint::okClicked()
 
 				ctr->students=studentsComboBox->currentText();
 				ctr->maxHoursContinuously=spinBox->value();
+
+				break;
+			}
+		//272
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			{
+				ConstraintStudentsSetMaxSingleEarlyGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyGaps*)oldtc;
+
+				ctr->students=studentsComboBox->currentText();
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//273
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			{
+				ConstraintStudentsMaxSingleEarlyGaps* ctr=(ConstraintStudentsMaxSingleEarlyGaps*)oldtc;
+
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//273
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			{
+				ConstraintTeacherMaxSingleEarlyGaps* ctr=(ConstraintTeacherMaxSingleEarlyGaps*)oldtc;
+
+				ctr->teacherName=teachersComboBox->currentText();
+				ctr->maxSingleGaps=spinBox->value();
+
+				break;
+			}
+		//274
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				ConstraintTeachersMaxSingleEarlyGaps* ctr=(ConstraintTeachersMaxSingleEarlyGaps*)oldtc;
+
+				ctr->maxSingleGaps=spinBox->value();
 
 				break;
 			}

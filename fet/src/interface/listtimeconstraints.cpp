@@ -3422,6 +3422,50 @@ ListTimeConstraints::ListTimeConstraints(QWidget* parent, int _type)
 
 				break;
 			}
+		//272
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			{
+				dialogTitle=tr("Constraints students set max single early gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsSetMaxSingleEarlyGaps");
+
+				studentsComboBox=new QComboBox;
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//273
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			{
+				dialogTitle=tr("Constraints students max single early gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsStudentsMaxSingleEarlyGaps");
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//274
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			{
+				dialogTitle=tr("Constraints teacher max single early gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsTeacherMaxSingleEarlyGaps");
+
+				teachersComboBox=new QComboBox;
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
+		//275
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				dialogTitle=tr("Constraints teachers max single early gaps", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsTeachersMaxSingleEarlyGaps");
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -7748,6 +7792,38 @@ filtered_ok:
 
 				break;
 			}
+		//272
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			{
+				assert(studentsComboBox!=nullptr);
+				ConstraintStudentsSetMaxSingleEarlyGaps* ctr=(ConstraintStudentsSetMaxSingleEarlyGaps*)tc;
+				return studentsComboBox->currentText()==QString("") || showedStudents.contains(ctr->students);
+
+				break;
+			}
+		//273
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			{
+				return true;
+
+				break;
+			}
+		//274
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			{
+				assert(teachersComboBox!=nullptr);
+				ConstraintTeacherMaxSingleEarlyGaps* ctr=(ConstraintTeacherMaxSingleEarlyGaps*)tc;
+				return teachersComboBox->currentText()==QString("") || teachersComboBox->currentText()==ctr->teacherName;
+
+				break;
+			}
+		//275
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				return true;
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -9228,6 +9304,27 @@ void ListTimeConstraints::helpClicked()
 				 " last morning hour, are free on the first afternoon hour, and have an activity on the second afternoon hour, or"
 				 " 2) have an activity on the penultimate morning hour, are free on the last morning hour, and have an activity"
 				 " on the first afternoon hour.");
+
+				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
+
+				break;
+			}
+		//272
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		//273
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		//274
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		//275
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
+			{
+				QString s=tr("This constraint was suggested by %1, and maybe by other users in the past.", "%1 is the person who suggested this constraint.")
+				 .arg("Eleni Damaskou");
+				s+="\n\n";
+				s+=tr("A single early gap means that on a certain day the affected teacher(s)/students (set) begin their activities at the second hour.");
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
 

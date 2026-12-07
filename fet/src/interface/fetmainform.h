@@ -155,6 +155,8 @@ private:
 	QAction* dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction;
 	QAction* dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction;
 
+	QAction* dataSpaceConstraintsTeacherMaxActivitiesInRoomAction;
+
 	QAction* dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction;
 	QAction* dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction;
 
@@ -331,6 +333,11 @@ private:
 
 	QAction* dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction;
 	QAction* dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction;
+
+	QAction* dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction;
+	QAction* dataTimeConstraintsStudentsMaxSingleEarlyGapsAction;
+	QAction* dataTimeConstraintsTeacherMaxSingleEarlyGapsAction;
+	QAction* dataTimeConstraintsTeachersMaxSingleEarlyGapsAction;
 
 	//mornings-afternoons
 	QAction* dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction;
@@ -660,6 +667,8 @@ public Q_SLOTS:
 	void dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction_triggered();
 	void dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction_triggered();
 
+	void dataSpaceConstraintsTeacherMaxActivitiesInRoomAction_triggered();
+
 	void dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction_triggered();
 	void dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction_triggered();
 
@@ -871,9 +880,13 @@ public Q_SLOTS:
 
 	void dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction_triggered();
 	void dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction_triggered();
-
 	void dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction_triggered();
 	void dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction_triggered();
+
+	void dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction_triggered();
+	void dataTimeConstraintsStudentsMaxSingleEarlyGapsAction_triggered();
+	void dataTimeConstraintsTeacherMaxSingleEarlyGapsAction_triggered();
+	void dataTimeConstraintsTeachersMaxSingleEarlyGapsAction_triggered();
 
 	void dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction_triggered();
 	void dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction_triggered();

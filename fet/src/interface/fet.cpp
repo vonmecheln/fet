@@ -2006,8 +2006,6 @@ void initLanguagesSet()
 
 void setLanguage(QApplication& qapplication, QWidget* parent)
 {
-	Q_UNUSED(qapplication); //silence wrong MSVC warning
-
 	static int cntTranslators=0;
 	
 	if(cntTranslators>0){
@@ -2018,17 +2016,28 @@ void setLanguage(QApplication& qapplication, QWidget* parent)
 	//Translator stuff. The trick to use a relative path, so that the translations work with the fet executable
 	//installed in /usr/bin or /usr/local/bin (and the translations in /usr/share/fet/translations or
 	//respectively in /usr/local/share/fet/translations was suggested by Michael Towers on 2026-01-09
-	QDir d(qapplication.applicationDirPath()+"/../share/fet/translations");
+
+	//idea and code contributed by Michael Towers
+	QFileInfo fi1(qapplication.applicationFilePath());
+	QString s1=fi1.canonicalPath();
+	if(s1.isEmpty())
+		s1=fi1.absolutePath();
 	
+	QFileInfo fi2(s1+QString("/translations"));
+	QString s2=fi2.absoluteFilePath();
+	
+	QFileInfo fi3(s1+QString("/../share/fet/translations"));
+	QString s3=fi3.absoluteFilePath();
+
 	bool translation_loaded=false;
-	
 	if(FET_LANGUAGE!="en_US" && languagesSet.contains(FET_LANGUAGE)){
-		translation_loaded=translator.load("fet_"+FET_LANGUAGE, qapplication.applicationDirPath());
+		translation_loaded=translator.load("fet_"+FET_LANGUAGE, s1);
 		if(!translation_loaded){
-			translation_loaded=translator.load("fet_"+FET_LANGUAGE, qapplication.applicationDirPath()+"/translations");
+			if(fi2.isDir())
+				translation_loaded=translator.load("fet_"+FET_LANGUAGE, s2);
 			if(!translation_loaded){
-				if(d.exists()){
-					translation_loaded=translator.load("fet_"+FET_LANGUAGE, qapplication.applicationDirPath()+"/../share/fet/translations");
+				if(fi3.isDir()){
+					translation_loaded=translator.load("fet_"+FET_LANGUAGE, s3);
 				}
 			}
 		}
@@ -2052,9 +2061,9 @@ void setLanguage(QApplication& qapplication, QWidget* parent)
 		 QString("FET searched for the translation file %1 in the directory %2, then in the directory %3, and "
 		 "then in the directory %4, but could not find it.")
 		 .arg("fet_"+FET_LANGUAGE+".qm")
-		 .arg(QDir::toNativeSeparators(qapplication.applicationDirPath()))
-		 .arg(QDir::toNativeSeparators(qapplication.applicationDirPath()+"/translations"))
-		 .arg(QDir::toNativeSeparators(qapplication.applicationDirPath()+"/../share/fet/translations"))
+		 .arg(QDir::toNativeSeparators(s1))
+		 .arg(QDir::toNativeSeparators(s2))
+		 .arg(QDir::toNativeSeparators(s3))
 		 );
 		FET_LANGUAGE="en_US";
 	}

@@ -1978,6 +1978,23 @@ bool computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(QWidget*
 
 ///////
 
+//2026-10-10
+extern bool haveStudentsMaxSingleEarlyGaps;
+extern Matrix1D<double> subgroupsMaxSingleEarlyGapsPercentages;
+extern Matrix1D<int> subgroupsMaxSingleEarlyGapsMaxGaps;
+bool computeSubgroupsMaxSingleEarlyGapsPercentages(QWidget* parent);
+
+extern bool haveTeachersMaxSingleEarlyGaps;
+extern Matrix1D<double> teachersMaxSingleEarlyGapsPercentages;
+extern Matrix1D<int> teachersMaxSingleEarlyGapsMaxGaps;
+bool computeTeachersMaxSingleEarlyGapsPercentages(QWidget* parent);
+
+//2026-10-10
+extern bool haveTeacherMaxActivitiesInRoom;
+extern QHash<QPair<int, int>, int> teacherMaxActivitiesInRoomHashMaxActivities;
+extern QHash<QPair<int, int>, bool> teacherMaxActivitiesInRoomHashSameBuilding;
+bool computeTeacherMaxActivitiesInRoomPercentages(QWidget* parent);
+
 //2019-11-20
 class SubgroupActivityTagMinHoursDaily_item
 {

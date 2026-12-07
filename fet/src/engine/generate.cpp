@@ -7561,7 +7561,7 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 							}
 						}
 						else if(roomsMaxActivitiesPerTeacher[rm]>=2){
-							QSet<int> duplicateTeacherActivities; //indexes of activities in the internal activities list
+							QSet<int> duplicateTeacherActivities; //indices of activities in the internal activities list
 							
 							for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
 								for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
@@ -7736,7 +7736,7 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 						}
 						else if(roomsMaxActivitiesPerTeacher[rm]>=2){
 							QMap<int, QSet<int>> duplicateTeacherActivities; //QMap, to keep same behavior for same random seed.
-							//key is teacher, and the QSet is indexes of activities in the internal activities list
+							//key is teacher, and the QSet is indices of activities in the internal activities list
 							
 							for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
 								for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
@@ -8056,6 +8056,173 @@ inline bool Generate::chooseRoom(const QList<int>& listOfRooms, const QList<int>
 								}
 								else{
 									localNsrtNeeded-=gt.rules.internalActivitiesList[remAct].duration;
+								}
+							}
+						}
+					}
+				}
+			}
+
+			//this is for the exact teacher specified, as suggested by ABDELJALIL LAABAD, on 2026-10-09
+			if(haveTeacherMaxActivitiesInRoom){
+				if(dur2==act->duration){
+					assert(gt.rules.internalRoomsList[rm]->isVirtual==false);
+					for(int tch : std::as_const(act->iTeachersList)){
+						const QPair<int, int> p(tch, rm);
+						int ma=teacherMaxActivitiesInRoomHashMaxActivities.value(p, -1);
+						bool ka=teacherMaxActivitiesInRoomHashSameBuilding.value(p, false);
+						if(ma>=0){
+							assert(ma>0);
+							if(ma==1){
+								QList<int> acceptableCandidatesDup;
+								
+								for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+									for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+										if(d2!=d || (d2==d && (h2<h || h2>=h+act->duration))){
+											int ai2=roomsTimetable(rm,d2,h2);
+											if(ai2>=0){
+												if((gt.rules.internalActivitiesList[ai2].iTeachersList.count()==1 && gt.rules.internalActivitiesList[ai2].iTeachersList.at(0)==tch)
+												 || (gt.rules.internalActivitiesList[ai2].iTeachersList.count()>=2 && gt.rules.internalActivitiesList[ai2].iTeachersSet.contains(tch))){
+													if(!globalConflActivities.contains(ai2) && !tmp_list.contains(ai2)){
+														if(swappedActivities[ai2] || (fixedTimeActivity[ai2]&&fixedSpaceActivity[ai2])){
+															//assert(0);
+															dur2=0;
+															goto impossibleNsrt;
+														}
+														else{
+															if(!acceptableCandidatesDup.contains(ai2)){
+																acceptableCandidatesDup.append(ai2);
+															}
+														}
+													}
+												}
+											}
+										}
+									}
+								}
+								assert(acceptableCandidatesDup.count()<=1);
+								if(acceptableCandidatesDup.count()==1){
+									if(!tmp_list.contains(acceptableCandidatesDup.at(0)))
+										tmp_list.append(acceptableCandidatesDup.at(0));
+									else
+										assert(0);
+								}
+							}
+							else if(ma>=2){
+								QSet<int> duplicateTeacherActivities; //indices of activities in the internal activities list
+								
+								for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+									for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+										if(d2!=d || (d2==d && (h2<h || h2>=h+act->duration))){
+											int ai2=roomsTimetable(rm,d2,h2);
+										
+											if(ai2>=0){
+												if((gt.rules.internalActivitiesList[ai2].iTeachersList.count()==1 && gt.rules.internalActivitiesList[ai2].iTeachersList.at(0)==tch)
+												 || (gt.rules.internalActivitiesList[ai2].iTeachersList.count()>=2 && gt.rules.internalActivitiesList[ai2].iTeachersSet.contains(tch))){
+													if(!globalConflActivities.contains(ai2) && !tmp_list.contains(ai2)){
+														duplicateTeacherActivities.insert(ai2);
+													}
+												}
+											}
+										}
+									}
+								}
+
+								if(duplicateTeacherActivities.count()>=ma){
+									assert(duplicateTeacherActivities.count()==ma);
+									
+									QList<int> acceptableCandidatesDup;
+									
+									for(int ai2 : std::as_const(duplicateTeacherActivities)){
+										if(!(swappedActivities[ai2] || (fixedTimeActivity[ai2]&&fixedSpaceActivity[ai2]))){
+											if(!acceptableCandidatesDup.contains(ai2)){
+												acceptableCandidatesDup.append(ai2);
+											}
+											else{
+												assert(0);
+											}
+										}
+									}
+
+									if(acceptableCandidatesDup.count()==0){
+										dur2=0;
+										goto impossibleNsrt;
+									}
+
+									std::stable_sort(acceptableCandidatesDup.begin(), acceptableCandidatesDup.end()); //keep the same behavior for the same random seed
+
+									assert(acceptableCandidatesDup.count()>0);
+									if(level>0){
+										int activityRemovedFromDup=acceptableCandidatesDup.at(rng.intMRG32k3a(acceptableCandidatesDup.count()));
+										if(!tmp_list.contains(activityRemovedFromDup)){
+											//assert(!swappedActivities[activityRemovedFromWeek]);
+											tmp_list.append(activityRemovedFromDup);
+										}
+										else{
+											assert(0);
+										}
+									}
+									else{
+										int optMinWrong=INF;
+
+										QList<int> tl;
+
+										for(int q=0; q<acceptableCandidatesDup.count(); q++){
+											int tta=acceptableCandidatesDup.at(q);
+											if(optMinWrong>triedRemovals(tta,c.times[tta])){
+												optMinWrong=triedRemovals(tta,c.times[tta]);
+											}
+										}
+
+										for(int q=0; q<acceptableCandidatesDup.count(); q++){
+											int tta=acceptableCandidatesDup.at(q);
+											if(optMinWrong==triedRemovals(tta,c.times[tta]))
+												tl.append(q);
+										}
+
+										assert(tl.count()>=1);
+										int mpos=tl.at(rng.intMRG32k3a(tl.count()));
+
+										assert(mpos>=0 && mpos<acceptableCandidatesDup.count());
+										int activityRemovedFromDup=acceptableCandidatesDup.at(mpos);
+										if(!tmp_list.contains(activityRemovedFromDup))
+											tmp_list.append(activityRemovedFromDup);
+										else
+											assert(0);
+									}
+								}
+							}
+						}
+						if(gt.rules.internalRoomsList[rm]->buildingIndex>=0){
+							for(int rm2 : std::as_const(gt.rules.roomsInBuilding[gt.rules.internalRoomsList[rm]->buildingIndex])){
+								assert(gt.rules.internalRoomsList[rm2]->buildingIndex==gt.rules.internalRoomsList[rm]->buildingIndex);
+								if(rm2!=rm){
+									const QPair<int, int> p(tch, rm2);
+									int ma2=teacherMaxActivitiesInRoomHashMaxActivities.value(p, -1);
+									bool ka2=teacherMaxActivitiesInRoomHashSameBuilding.value(p, false);
+									if((ma2>=1 && ka2)
+									 || (ma>=1 && ka)){
+										for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+											for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+												int ai2=roomsTimetable(rm2,d2,h2);
+												if(ai2>=0){
+													if((gt.rules.internalActivitiesList[ai2].iTeachersList.count()==1 && gt.rules.internalActivitiesList[ai2].iTeachersList.at(0)==tch)
+													 || (gt.rules.internalActivitiesList[ai2].iTeachersList.count()>=2 && gt.rules.internalActivitiesList[ai2].iTeachersSet.contains(tch))){
+														if(!globalConflActivities.contains(ai2) && !tmp_list.contains(ai2)){
+															if(swappedActivities[ai2] || (fixedTimeActivity[ai2]&&fixedSpaceActivity[ai2])){
+																//assert(0);
+																dur2=0;
+																goto impossibleNsrt;
+															}
+															else{
+																tmp_list.append(ai2);
+															}
+														}
+													}
+												}
+											}
+										}
+									}
 								}
 							}
 						}
@@ -10254,6 +10421,9 @@ again_if_impossible_activity:
 
 		bool okstudentsmaxsinglegapsinselectedtimeslots;
 		bool okteachersmaxsinglegapsinselectedtimeslots;
+
+		bool okstudentsmaxsingleearlygaps;
+		bool okteachersmaxsingleearlygaps;
 		
 		bool okstudentsmaxsingleearlymorninggaps;
 		bool okstudentsmaxsingleearlyafternoongaps;
@@ -25064,7 +25234,185 @@ impossiblestudentsmingapsbetweenactivitytagbetweenmorningandafternoon:
 			nConflActivities[newtime]=MAX_ACTIVITIES;
 			continue;
 		}
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+		//2026-10-10 - suggested by Eleni Damaskou, via Vangelis Karafillidis
+		//students (set) max single early gaps
 		
+		okstudentsmaxsingleearlygaps=true;
+		
+		if(haveStudentsMaxSingleEarlyGaps){
+			conflActivitiesSet=QSet<int>(conflActivities[newtime].constBegin(), conflActivities[newtime].constEnd());
+			
+			for(int sbg : std::as_const(act->iSubgroupsList)){
+				if(subgroupsMaxSingleEarlyGapsMaxGaps[sbg]>=0){
+					QSet<int> removableActsSet;
+					QSet<int> nearSingleGapRemovableActsSet;
+					int cntsg=0;
+					int cnth=0;
+					for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+						for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+							int ai2=newSubgroupsTimetable(sbg,d2,h2);
+							if(ai2>=0 && !conflActivitiesSet.contains(ai2)){
+								//cnth+=gt.rules.internalActivitiesList[ai2].duration;
+								cnth++;
+
+								if(ai2!=ai && !fixedTimeActivity[ai2] && !swappedActivities[ai2])
+									removableActsSet.insert(ai2);
+							}
+						}
+					}
+					for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+						bool firstOccupied=false;
+						int fapos=sbgNext(sbg,d2,-1);
+						int fa=-1;
+						if(fapos>=0)
+							fa=newSubgroupsTimetable(sbg,d2,fapos);
+						if(fa>=0 && !conflActivitiesSet.contains(fa))
+							firstOccupied=true;
+						bool secondOccupied=false;
+						int sa=-1;
+						if(fapos>=0){
+							int k=sbgNext(sbg,d2,fapos);
+							if(k>=0){
+								sa=newSubgroupsTimetable(sbg,d2,k);
+								if(sa>=0 && !conflActivitiesSet.contains(sa))
+									secondOccupied=true;
+							}
+						}
+						if(!firstOccupied && secondOccupied){
+							//assert(gt.rules.nHoursPerDay>=2);
+							assert(sa>=0);
+							assert(!conflActivitiesSet.contains(sa));
+							if(sa!=ai && !fixedTimeActivity[sa] && !swappedActivities[sa])
+								nearSingleGapRemovableActsSet.insert(sa);
+							cntsg++;
+						}
+					}
+					
+					int n1=0;
+					for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
+						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+							n1++;
+					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
+					
+					if(nHoursPerSubgroup[sbg] - cnth >= cntsg - subgroupsMaxSingleEarlyGapsMaxGaps[sbg])
+						removableActsSet=nearSingleGapRemovableActsSet;
+					
+					while(nHoursPerSubgroup[sbg] - cnth < cntsg - subgroupsMaxSingleEarlyGapsMaxGaps[sbg] || n1 < cntsg - subgroupsMaxSingleEarlyGapsMaxGaps[sbg]){
+						//not OK
+
+						if(removableActsSet.isEmpty()){
+							okstudentsmaxsingleearlygaps=false;
+							goto impossiblestudentsmaxsingleearlygaps;
+						}
+						
+						QList<int> tl(removableActsSet.constBegin(), removableActsSet.constEnd());
+						std::stable_sort(tl.begin(), tl.end()); //to keep generation identical on any computer, for the same random seed
+						
+						int ai3;
+						if(level>0){
+							int q=rng.intMRG32k3a(tl.count());
+							ai3=tl.at(q);
+							//cout<<"q="<<q<<", ai3="<<ai3<<endl;
+						}
+						else{
+							assert(level==0);
+							
+							int optMinWrong=INF;
+							QList<int> tl2;
+							
+							for(int ai4 : std::as_const(tl)){
+								if(optMinWrong>triedRemovals(ai4,c.times[ai4])){
+									optMinWrong=triedRemovals(ai4,c.times[ai4]);
+									tl2.clear();
+									tl2.append(ai4);
+								}
+								else if(optMinWrong==triedRemovals(ai4,c.times[ai4])){
+									tl2.append(ai4);
+								}
+							}
+							
+							assert(tl2.count()>0);
+							int q=rng.intMRG32k3a(tl2.count());
+							ai3=tl2.at(q);
+						}
+
+						assert(ai3!=ai);
+						assert(!fixedTimeActivity[ai3] && !swappedActivities[ai3]);
+
+						assert(!conflActivities[newtime].contains(ai3));
+						conflActivities[newtime].append(ai3);
+
+						nConflActivities[newtime]++;
+						assert(nConflActivities[newtime]==conflActivities[newtime].count());
+						
+						assert(!conflActivitiesSet.contains(ai3));
+						conflActivitiesSet.insert(ai3);
+						int t=removableActsSet.remove(ai3);
+						assert(t==1);
+						
+						if(gt.rules.internalActivitiesList[ai3].duration==1)
+							n1++;
+
+						/////////////
+						cntsg=0;
+						cnth=0;
+						for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+							for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+								int ai2=newSubgroupsTimetable(sbg,d2,h2);
+								if(ai2>=0 && !conflActivitiesSet.contains(ai2)){
+									//cnth+=gt.rules.internalActivitiesList[ai2].duration;
+									cnth++;
+
+									//if(ai2!=ai && !fixedTimeActivity[ai2] && !swappedActivities[ai2])
+									//	removableActsSet.insert(ai2);
+								}
+							}
+						}
+						for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+							bool firstOccupied=false;
+							int fapos=sbgNext(sbg,d2,-1);
+							int fa=-1;
+							if(fapos>=0)
+								fa=newSubgroupsTimetable(sbg,d2,fapos);
+							if(fa>=0 && !conflActivitiesSet.contains(fa))
+								firstOccupied=true;
+							bool secondOccupied=false;
+							int sa=-1;
+							if(fapos>=0){
+								int k=sbgNext(sbg,d2,fapos);
+								if(k>=0){
+									sa=newSubgroupsTimetable(sbg,d2,k);
+									if(sa>=0 && !conflActivitiesSet.contains(sa))
+										secondOccupied=true;
+								}
+							}
+							if(!firstOccupied && secondOccupied){
+								//assert(gt.rules.nHoursPerDay>=2);
+								assert(sa>=0);
+								assert(!conflActivitiesSet.contains(sa));
+								if(sa!=ai && !fixedTimeActivity[sa] && !swappedActivities[sa])
+									assert(removableActsSet.contains(sa));
+								cntsg++;
+							}
+						}
+					}
+				}
+			}
+		}
+		
+impossiblestudentsmaxsingleearlygaps:
+		if(!okstudentsmaxsingleearlygaps){
+			if(updateSubgroups || updateTeachers)
+				removeAiFromNewTimetable(ai, act, d, h);
+			//removeConflActivities(conflActivities[newtime], nConflActivities[newtime], act, newtime);
+
+			nConflActivities[newtime]=MAX_ACTIVITIES;
+			continue;
+		}
+
 /////////////////////////////////////////////////////////////////////////////////////////////
 
 		//students (set) max single gaps in selected time slots
@@ -36458,6 +36806,184 @@ impossibleteachersmingapsbetweenactivitytagbetweenmorningandafternoon:
 		
 /////////////////////////////////////////////////////////////////////////////////////////////
 
+		//2026-10-10 - suggested by Eleni Damaskou, via Vangelis Karafillidis
+		//teacher(s) max single early gaps
+		
+		okteachersmaxsingleearlygaps=true;
+		
+		if(haveTeachersMaxSingleEarlyGaps){
+			conflActivitiesSet=QSet<int>(conflActivities[newtime].constBegin(), conflActivities[newtime].constEnd());
+			
+			for(int tch : std::as_const(act->iTeachersList)){
+				if(teachersMaxSingleEarlyGapsMaxGaps[tch]>=0){
+					QSet<int> removableActsSet;
+					QSet<int> nearSingleGapRemovableActsSet;
+					int cntsg=0;
+					int cnth=0;
+					for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+						for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+							int ai2=newTeachersTimetable(tch,d2,h2);
+							if(ai2>=0 && !conflActivitiesSet.contains(ai2)){
+								//cnth+=gt.rules.internalActivitiesList[ai2].duration;
+								cnth++;
+
+								if(ai2!=ai && !fixedTimeActivity[ai2] && !swappedActivities[ai2])
+									removableActsSet.insert(ai2);
+							}
+						}
+					}
+					for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+						bool firstOccupied=false;
+						int fapos=tchNext(tch,d2,-1);
+						int fa=-1;
+						if(fapos>=0)
+							fa=newTeachersTimetable(tch,d2,fapos);
+						if(fa>=0 && !conflActivitiesSet.contains(fa))
+							firstOccupied=true;
+						bool secondOccupied=false;
+						int sa=-1;
+						if(fapos>=0){
+							int k=tchNext(tch,d2,fapos);
+							if(k>=0){
+								sa=newTeachersTimetable(tch,d2,k);
+								if(sa>=0 && !conflActivitiesSet.contains(sa))
+									secondOccupied=true;
+							}
+						}
+						if(!firstOccupied && secondOccupied){
+							//assert(gt.rules.nHoursPerDay>=2);
+							assert(sa>=0);
+							assert(!conflActivitiesSet.contains(sa));
+							if(sa!=ai && !fixedTimeActivity[sa] && !swappedActivities[sa])
+								nearSingleGapRemovableActsSet.insert(sa);
+							cntsg++;
+						}
+					}
+					
+					int n1=0;
+					for(int ai4 : std::as_const(activitiesWithDuration1ForTeacher[tch]))
+						if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
+							n1++;
+					//cout<<"1. n1="<<n1<<", cntsg="<<cntsg<<endl;
+					
+					if(nHoursPerTeacher[tch] - cnth >= cntsg - teachersMaxSingleEarlyGapsMaxGaps[tch])
+						removableActsSet=nearSingleGapRemovableActsSet;
+					
+					while(nHoursPerTeacher[tch] - cnth < cntsg - teachersMaxSingleEarlyGapsMaxGaps[tch] || n1 < cntsg - teachersMaxSingleEarlyGapsMaxGaps[tch]){
+						//not OK
+
+						if(removableActsSet.isEmpty()){
+							okteachersmaxsingleearlygaps=false;
+							goto impossibleteachersmaxsingleearlygaps;
+						}
+						
+						QList<int> tl(removableActsSet.constBegin(), removableActsSet.constEnd());
+						std::stable_sort(tl.begin(), tl.end()); //to keep generation identical on any computer, for the same random seed
+						
+						int ai3;
+						if(level>0){
+							int q=rng.intMRG32k3a(tl.count());
+							ai3=tl.at(q);
+							//cout<<"q="<<q<<", ai3="<<ai3<<endl;
+						}
+						else{
+							assert(level==0);
+							
+							int optMinWrong=INF;
+							QList<int> tl2;
+							
+							for(int ai4 : std::as_const(tl)){
+								if(optMinWrong>triedRemovals(ai4,c.times[ai4])){
+									optMinWrong=triedRemovals(ai4,c.times[ai4]);
+									tl2.clear();
+									tl2.append(ai4);
+								}
+								else if(optMinWrong==triedRemovals(ai4,c.times[ai4])){
+									tl2.append(ai4);
+								}
+							}
+							
+							assert(tl2.count()>0);
+							int q=rng.intMRG32k3a(tl2.count());
+							ai3=tl2.at(q);
+						}
+
+						assert(ai3!=ai);
+						assert(!fixedTimeActivity[ai3] && !swappedActivities[ai3]);
+
+						assert(!conflActivities[newtime].contains(ai3));
+						conflActivities[newtime].append(ai3);
+
+						nConflActivities[newtime]++;
+						assert(nConflActivities[newtime]==conflActivities[newtime].count());
+						
+						assert(!conflActivitiesSet.contains(ai3));
+						conflActivitiesSet.insert(ai3);
+						int t=removableActsSet.remove(ai3);
+						assert(t==1);
+						
+						if(gt.rules.internalActivitiesList[ai3].duration==1)
+							n1++;
+
+						/////////////
+						cntsg=0;
+						cnth=0;
+						for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+							for(int h2=0; h2<gt.rules.nHoursPerDay; h2++){
+								int ai2=newTeachersTimetable(tch,d2,h2);
+								if(ai2>=0 && !conflActivitiesSet.contains(ai2)){
+									//cnth+=gt.rules.internalActivitiesList[ai2].duration;
+									cnth++;
+
+									//if(ai2!=ai && !fixedTimeActivity[ai2] && !swappedActivities[ai2])
+									//	removableActsSet.insert(ai2);
+								}
+							}
+						}
+						for(int d2=0; d2<gt.rules.nDaysPerWeek; d2++){
+							bool firstOccupied=false;
+							int fapos=tchNext(tch,d2,-1);
+							int fa=-1;
+							if(fapos>=0)
+								fa=newTeachersTimetable(tch,d2,fapos);
+							if(fa>=0 && !conflActivitiesSet.contains(fa))
+								firstOccupied=true;
+							bool secondOccupied=false;
+							int sa=-1;
+							if(fapos>=0){
+								int k=tchNext(tch,d2,fapos);
+								if(k>=0){
+									sa=newTeachersTimetable(tch,d2,k);
+									if(sa>=0 && !conflActivitiesSet.contains(sa))
+										secondOccupied=true;
+								}
+							}
+							if(!firstOccupied && secondOccupied){
+								//assert(gt.rules.nHoursPerDay>=2);
+								assert(sa>=0);
+								assert(!conflActivitiesSet.contains(sa));
+								if(sa!=ai && !fixedTimeActivity[sa] && !swappedActivities[sa])
+									assert(removableActsSet.contains(sa));
+								cntsg++;
+							}
+						}
+					}
+				}
+			}
+		}
+		
+impossibleteachersmaxsingleearlygaps:
+		if(!okteachersmaxsingleearlygaps){
+			if(updateSubgroups || updateTeachers)
+				removeAiFromNewTimetable(ai, act, d, h);
+			//removeConflActivities(conflActivities[newtime], nConflActivities[newtime], act, newtime);
+
+			nConflActivities[newtime]=MAX_ACTIVITIES;
+			continue;
+		}
+
+/////////////////////////////////////////////////////////////////////////////////////////////
+
 		//teacher(s) max single gaps in selected time slots
 		
 		okteachersmaxsinglegapsinselectedtimeslots=true;
@@ -36615,12 +37141,6 @@ impossibleteachersmingapsbetweenactivitytagbetweenmorningandafternoon:
 								}
 							}
 						}
-						
-						/*n1=0;
-						for(int ai4 : std::as_const(activitiesWithDuration1ForSubgroup[sbg]))
-							if(c.times[ai4]==UNALLOCATED_TIME || conflActivitiesSet.contains(ai4))
-								n1++;*/
-						//cout<<"2. n1="<<n1<<", cntsg="<<cntsg<<endl;
 					}
 				}
 			}

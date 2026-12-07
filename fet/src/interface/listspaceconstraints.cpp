@@ -1105,6 +1105,26 @@ ListSpaceConstraints::ListSpaceConstraints(QWidget* parent, int _type)
 
 				break;
 			}
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+			{
+				dialogTitle=tr("Constraints teacher max activities in room", "The title of the dialog to list the constraints of this type");
+				dialogName=QString("ConstraintsTeacherMaxActivitiesInRoom");
+
+				//firstInstructionsLabel=new QLabel(tr("This constraint is for exam timetables in certain countries.")+QString(" ")+tr("Please click the Help button for details!"));
+				firstInstructionsLabel=new QLabel(tr("This teacher will respect the maximum number of activities in this room over the whole week."));
+
+				secondInstructionsLabel=new QLabel(tr("Note: For FET to be able to start the generation, you need to respect this condition:")+"\n"
+													+tr("- all the rooms must be real (not virtual)")
+												  );
+
+				helpPushButton=new QPushButton(tr("Help"));
+
+				teachersComboBox=new QComboBox;
+				roomsComboBox=new QComboBox;
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -2521,6 +2541,18 @@ filtered_ok:
 
 				break;
 			}
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+			{
+				assert(teachersComboBox!=nullptr);
+				assert(roomsComboBox!=nullptr);
+
+				ConstraintTeacherMaxActivitiesInRoom* ctr=(ConstraintTeacherMaxActivitiesInRoom*)sc;
+				return (teachersComboBox->currentText()=="" || ctr->teacherName==teachersComboBox->currentText())
+				 && (roomsComboBox->currentText()=="" || ctr->room==roomsComboBox->currentText());
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -2939,6 +2971,25 @@ void ListSpaceConstraints::helpClicked()
 				 .arg("exams")
 				 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=4448.0")
 				 .arg("https://lalescu.ro/liviu/fet/forum/index.php?topic=6772.0");
+				s+="\n";
+
+				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);
+
+				break;
+			}
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+			{
+				QString s=tr("This constraint was suggested by %1.", "%1 is the person who suggested this constraint.")
+				.arg("ABDELJALIL LAABAD");
+				s+="\n\n";
+				s+=tr("For each affected teacher we count the number of activities in the affected room, and this"
+				 " total count must not exceed the specified maximum limit.");
+				s+=" ";
+				s+=tr("If an activity has two or more teachers, the constraint will be considered for each teacher, separately.");
+				s+="\n\n";
+				s+=tr("If you select the option 'Keep same room in a building' then, for each affected teacher who has activities in a certain building,"
+				 " the affected room(s) must be kept the same over the whole week (the room is constant for the teacher and the building).");
 				s+="\n";
 
 				LongTextMessageBox::largeInformation(dialog, tr("FET help"), s);

@@ -1497,6 +1497,23 @@ Matrix1D<double> subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages;
 Matrix1D<int> subgroupsMaxSingleGapsBetweenMorningAndAfternoonMaxGaps;
 //bool computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(QWidget* parent);
 
+//2026-10-10
+bool haveStudentsMaxSingleEarlyGaps;
+Matrix1D<double> subgroupsMaxSingleEarlyGapsPercentages;
+Matrix1D<int> subgroupsMaxSingleEarlyGapsMaxGaps;
+//bool computeSubgroupsMaxSingleEarlyGapsPercentages(QWidget* parent);
+
+bool haveTeachersMaxSingleEarlyGaps;
+Matrix1D<double> teachersMaxSingleEarlyGapsPercentages;
+Matrix1D<int> teachersMaxSingleEarlyGapsMaxGaps;
+//bool computeTeachersMaxSingleEarlyGapsPercentages(QWidget* parent);
+
+//2026-10-10
+bool haveTeacherMaxActivitiesInRoom;
+QHash<QPair<int, int>, int> teacherMaxActivitiesInRoomHashMaxActivities;
+QHash<QPair<int, int>, bool> teacherMaxActivitiesInRoomHashSameBuilding;
+//bool computeTeacherMaxActivitiesInRoomPercentages(QWidget* parent);
+
 /////////////////////////////////////////////////////////////////////////
 
 //We need the references to the elements to be valid, so we need this to be a std::list
@@ -2305,6 +2322,11 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages.resize(gt.rules.nInternalSubgroups);
 	///////
 
+	subgroupsMaxSingleEarlyGapsMaxGaps.resize(gt.rules.nInternalSubgroups);
+	subgroupsMaxSingleEarlyGapsPercentages.resize(gt.rules.nInternalSubgroups);
+	teachersMaxSingleEarlyGapsMaxGaps.resize(gt.rules.nInternalTeachers);
+	teachersMaxSingleEarlyGapsPercentages.resize(gt.rules.nInternalTeachers);
+
 	satmhdListForSubgroup.resize(gt.rules.nInternalSubgroups);
 	tatmhdListForTeacher.resize(gt.rules.nInternalTeachers);
 
@@ -2544,10 +2566,14 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	if(!t)
 		return false;
 
+	t=computeTeachersMaxSingleEarlyGapsPercentages(parent);
+	if(!t)
+		return false;
 	t=computeTeachersMaxSingleGapsInSelectedTimeSlots(parent);
 	if(!t)
 		return false;
-	if(haveTeachersMaxSingleGapsInSelectedTimeSlots){
+	if( haveTeachersMaxSingleEarlyGaps
+	 || haveTeachersMaxSingleGapsInSelectedTimeSlots){
 		activitiesWithDuration1ForTeacher.resize(gt.rules.nInternalTeachers);
 		for(int tch=0; tch<gt.rules.nInternalTeachers; tch++){
 			activitiesWithDuration1ForTeacher[tch].clear();
@@ -2560,6 +2586,9 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 		}
 	}
 
+	t=computeSubgroupsMaxSingleEarlyGapsPercentages(parent);
+	if(!t)
+		return false;
 	t=computeStudentsMaxSingleGapsInSelectedTimeSlots(parent);
 	if(!t)
 		return false;
@@ -2572,7 +2601,8 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	t=computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(parent);
 	if(!t)
 		return false;
-	if(haveStudentsMaxSingleGapsInSelectedTimeSlots
+	if( haveStudentsMaxSingleEarlyGaps
+	 || haveStudentsMaxSingleGapsInSelectedTimeSlots
 	 || haveStudentsMaxSingleEarlyMorningGaps
 	 || haveStudentsMaxSingleEarlyAfternoonGaps
 	 || haveStudentsMaxSingleGapsBetweenMorningAndAfternoon){
@@ -3254,7 +3284,11 @@ bool processTimeSpaceConstraints(QWidget* parent, QTextStream* initialOrderStrea
 	t=computeBuildingsMinOneActivityInEachAvailableTimeSlot(parent);
 	if(!t)
 		return false;
-	
+
+	t=computeTeacherMaxActivitiesInRoomPercentages(parent);
+	if(!t)
+		return false;
+
 	t=homeRoomsAreOk(parent);
 	if(!t)
 		return false;
@@ -15938,6 +15972,140 @@ bool computeSubgroupsMaxGapsPerRealDayPercentages(QWidget* parent)
 	return ok;
 }
 
+bool computeTeachersMaxSingleEarlyGapsPercentages(QWidget* parent)
+{
+	haveTeachersMaxSingleEarlyGaps=false;
+
+	for(int i=0; i<gt.rules.nInternalTeachers; i++){
+		teachersMaxSingleEarlyGapsPercentages[i]=-1;
+		teachersMaxSingleEarlyGapsMaxGaps[i]=-1;
+	}
+	
+	bool ok=true;
+
+	for(int i=0; i<gt.rules.nInternalTimeConstraints; i++){
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS){
+			haveTeachersMaxSingleEarlyGaps=true;
+			ConstraintTeachersMaxSingleEarlyGaps* sg=(ConstraintTeachersMaxSingleEarlyGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint teachers max single early gaps"
+				 " with weight under 100%. Please correct and try again!"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<gt.rules.nInternalTeachers; j++){ //weight is 100% for all of them
+				if(teachersMaxSingleEarlyGapsPercentages[j] < sg->weightPercentage)
+					teachersMaxSingleEarlyGapsPercentages[j] = sg->weightPercentage;
+				if(teachersMaxSingleEarlyGapsMaxGaps[j]==-1 || teachersMaxSingleEarlyGapsMaxGaps[j] > sg->maxSingleGaps){
+					teachersMaxSingleEarlyGapsMaxGaps[j] = sg->maxSingleGaps;
+				}
+			}
+		}
+		else if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS){
+			haveTeachersMaxSingleEarlyGaps=true;
+			ConstraintTeacherMaxSingleEarlyGaps* sg=(ConstraintTeacherMaxSingleEarlyGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint teacher max single early gaps"
+				 " with weight under 100%. Please correct and try again!"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			int j=sg->teacher_ID;
+			if(teachersMaxSingleEarlyGapsPercentages[j] < sg->weightPercentage)
+				teachersMaxSingleEarlyGapsPercentages[j] = sg->weightPercentage;
+			if(teachersMaxSingleEarlyGapsMaxGaps[j]==-1 || teachersMaxSingleEarlyGapsMaxGaps[j] > sg->maxSingleGaps){
+				teachersMaxSingleEarlyGapsMaxGaps[j] = sg->maxSingleGaps;
+			}
+		}
+	}
+	
+	return ok;
+}
+
+bool computeSubgroupsMaxSingleEarlyGapsPercentages(QWidget* parent)
+{
+	haveStudentsMaxSingleEarlyGaps=false;
+
+	for(int i=0; i<gt.rules.nInternalSubgroups; i++){
+		subgroupsMaxSingleEarlyGapsPercentages[i]=-1;
+		subgroupsMaxSingleEarlyGapsMaxGaps[i]=-1;
+	}
+	
+	bool ok=true;
+
+	for(int i=0; i<gt.rules.nInternalTimeConstraints; i++){
+		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS){
+			haveStudentsMaxSingleEarlyGaps=true;
+			ConstraintStudentsMaxSingleEarlyGaps* sg=(ConstraintStudentsMaxSingleEarlyGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students max single early gaps"
+				 " with weight under 100%. Please correct and try again!"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<gt.rules.nInternalSubgroups; j++){ //weight is 100% for all of them
+				if(subgroupsMaxSingleEarlyGapsPercentages[j] < sg->weightPercentage)
+					subgroupsMaxSingleEarlyGapsPercentages[j] = sg->weightPercentage;
+				if(subgroupsMaxSingleEarlyGapsMaxGaps[j]==-1 || subgroupsMaxSingleEarlyGapsMaxGaps[j] > sg->maxSingleGaps){
+					subgroupsMaxSingleEarlyGapsMaxGaps[j] = sg->maxSingleGaps;
+				}
+			}
+		}
+		else if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS){
+			haveStudentsMaxSingleEarlyGaps=true;
+			ConstraintStudentsSetMaxSingleEarlyGaps* sg=(ConstraintStudentsSetMaxSingleEarlyGaps*) gt.rules.internalTimeConstraintsList[i];
+
+			if(sg->weightPercentage!=100){
+				ok=false;
+				
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because you have a time constraint students set %1 max single early gaps"
+				 " with weight under 100%. Please correct and try again!").arg(sg->students),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+
+			for(int j=0; j<sg->iSubgroupsList.count(); j++){
+				int s=sg->iSubgroupsList.at(j);
+				if(subgroupsMaxSingleEarlyGapsPercentages[s] < sg->weightPercentage)
+					subgroupsMaxSingleEarlyGapsPercentages[s] = sg->weightPercentage;
+				if(subgroupsMaxSingleEarlyGapsMaxGaps[s]==-1 || subgroupsMaxSingleEarlyGapsMaxGaps[s] > sg->maxSingleGaps){
+					subgroupsMaxSingleEarlyGapsMaxGaps[s] = sg->maxSingleGaps;
+				}
+			}
+		}
+	}
+	
+	return ok;
+}
+
 bool computeSubgroupsMaxSingleEarlyMorningGapsPercentages(QWidget* parent)
 {
 	haveStudentsMaxSingleEarlyMorningGaps=false;
@@ -15975,8 +16143,7 @@ bool computeSubgroupsMaxSingleEarlyMorningGapsPercentages(QWidget* parent)
 				}
 			}
 		}
-
-		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS){
+		else if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_MORNING_GAPS){
 			haveStudentsMaxSingleEarlyMorningGaps=true;
 			ConstraintStudentsSetMaxSingleEarlyMorningGaps* sg=(ConstraintStudentsSetMaxSingleEarlyMorningGaps*) gt.rules.internalTimeConstraintsList[i];
 
@@ -16044,8 +16211,7 @@ bool computeSubgroupsMaxSingleEarlyAfternoonGapsPercentages(QWidget* parent)
 				}
 			}
 		}
-
-		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS){
+		else if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_AFTERNOON_GAPS){
 			haveStudentsMaxSingleEarlyAfternoonGaps=true;
 			ConstraintStudentsSetMaxSingleEarlyAfternoonGaps* sg=(ConstraintStudentsSetMaxSingleEarlyAfternoonGaps*) gt.rules.internalTimeConstraintsList[i];
 
@@ -16113,8 +16279,7 @@ bool computeSubgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages(QWidget*
 				}
 			}
 		}
-
-		if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON){
+		else if(gt.rules.internalTimeConstraintsList[i]->type==CONSTRAINT_STUDENTS_SET_MAX_SINGLE_GAPS_BETWEEN_MORNING_AND_AFTERNOON){
 			haveStudentsMaxSingleGapsBetweenMorningAndAfternoon=true;
 			ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon* sg=(ConstraintStudentsSetMaxSingleGapsBetweenMorningAndAfternoon*) gt.rules.internalTimeConstraintsList[i];
 
@@ -24794,6 +24959,7 @@ void computeMustComputeTimetableSubgroups()
 
 			  smsgistsListForSubgroup[sbg].count()>0 ||
 
+			  subgroupsMaxSingleEarlyGapsPercentages[sbg]>=0 ||
 			  subgroupsMaxSingleEarlyMorningGapsPercentages[sbg]>=0 ||
 			  subgroupsMaxSingleEarlyAfternoonGapsPercentages[sbg]>=0 ||
 			  subgroupsMaxSingleGapsBetweenMorningAndAfternoonPercentages[sbg]>=0 ||
@@ -24888,6 +25054,8 @@ void computeMustComputeTimetableTeachers()
 			  tatmhdListForTeacher[tch].count()>0 ||
 
 			  tmsgistsListForTeacher[tch].count()>0 ||
+
+			  teachersMaxSingleEarlyGapsPercentages[tch]>=0 ||
 
 			  //no need to consider constraints teacher(s) min gaps between ordered pair of activity tags
 			  //or min gaps between activity tag
@@ -26206,6 +26374,85 @@ bool computeBuildingsMinOneActivityInEachAvailableTimeSlot(QWidget* parent)
 				}
 			}
 		}*/
+	}
+
+	return ok;
+}
+
+//2026-10-10
+bool computeTeacherMaxActivitiesInRoomPercentages(QWidget* parent)
+{
+	haveTeacherMaxActivitiesInRoom=false;
+	teacherMaxActivitiesInRoomHashMaxActivities.clear();
+	teacherMaxActivitiesInRoomHashSameBuilding.clear();
+	
+	bool ok=true;
+	
+	for(int i=0; i<gt.rules.nInternalSpaceConstraints; i++){
+		if(gt.rules.internalSpaceConstraintsList[i]->type==CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM){
+			haveTeacherMaxActivitiesInRoom=true;
+
+			ConstraintTeacherMaxActivitiesInRoom* sc=(ConstraintTeacherMaxActivitiesInRoom*)gt.rules.internalSpaceConstraintsList[i];
+			
+			if(sc->weightPercentage!=100){
+				ok=false;
+		
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because there is a space constraint teacher max activities in room"
+				 " with weight under 100%. Please correct and try again"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+			
+			if(sc->maxActivitiesInRoom<=0){
+				ok=false;
+		
+				int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+				 GeneratePreTranslate::tr("Cannot optimize, because there is a space constraint teacher max activities in room"
+				 " with max activities in room less than 1. Please correct and try again"),
+				 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+				 1, 0 );
+				
+				if(t==0)
+					return false;
+			}
+			
+			const QPair<int, int> p(sc->teacher_ID, sc->room_ID);
+			
+			int existingMaxActivities=teacherMaxActivitiesInRoomHashMaxActivities.value(p, -1);
+			//bool existingSameBuilding=teacherMaxActivitiesInRoomHashSameBuilding.value(p, false);
+			
+			if(sc->keepSameRoomInABuilding)
+				teacherMaxActivitiesInRoomHashSameBuilding.insert(p, true);
+			if(existingMaxActivities==-1 || (existingMaxActivities>0 && existingMaxActivities > sc->maxActivitiesInRoom))
+				teacherMaxActivitiesInRoomHashMaxActivities.insert(p, sc->maxActivitiesInRoom);
+		}
+	}
+	
+	if(haveTeacherMaxActivitiesInRoom){
+		bool allRoomsAreReal=true;
+		for(int r=0; r<gt.rules.nInternalRooms; r++){
+			if(gt.rules.internalRoomsList[r]->isVirtual){
+				allRoomsAreReal=false;
+				break;
+			}
+		}
+
+		if(!allRoomsAreReal){
+			ok=false;
+
+			int t=GeneratePreIrreconcilableMessage::mediumConfirmation(parent, GeneratePreTranslate::tr("FET warning"),
+			 GeneratePreTranslate::tr("Cannot optimize, because you have at least a space constraint teacher max activities in room"
+			 " and you have at least a virtual room. To use this constraint all rooms must be real (not virtual). Please correct and try again"),
+			 GeneratePreTranslate::tr("Skip rest"), GeneratePreTranslate::tr("See next"), QString(),
+			 1, 0 );
+			
+			if(t==0)
+				return false;
+		}
 	}
 
 	return ok;

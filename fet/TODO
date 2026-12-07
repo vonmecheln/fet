@@ -12117,7 +12117,7 @@ Or we could just make a constraint m out of n which has also a list of accepted 
 
 Vangelis Karafillidis:
 
-I seems to me the the last alternative is the safest. I am not a coder... but this option seems to be the clearest one... So, a constraint which
+I seems to me the the last alternative is the safest. I am not a coder, but this option seems to be the clearest one. So, a constraint which
 places m activities out of n activities in the selected time slots. What do you think as a coder?
 
 But, is it possible to connect the "locked in time" activities of a generated timetable with this new constraint? Or maybe, "locked in time m out
@@ -14338,3 +14338,210 @@ Such a constraint could temporarily solve the problem of isolated single lessons
 Liviu Lalescu:
 
 Maybe the constraints teacher(s)/students (set) min hours continuously would be a solution.
+
+906--------------------------------------------------------
+From youcef39 (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6997.0
+
+Automated Comparison Between Two Timetables for the Same Institution
+Suppose I created a timetable for "Institution X" and saved it under a specific name—let's say "Institution1."
+Later, I created a new timetable with added features or improvements and saved it as "Institution2."
+Is it possible to add a feature to FET Timetable that performs the following?
+We ask it to compare two generated timetables for the same institution.
+In this scenario:
+We open the FET file for "Institution1."
+We ask FET to compare the "Institution1" and "Institution2" timetables.
+It provides the results:
+Course sessions that have changed.
+Teacher sessions that have changed.
+Sessions that remain unchanged between the two timetables need not be listed.
+
+907--------------------------------------------------------
+From GUEFFAZ REDA and youcef39 (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6980.0
+
+Write highest stage timetable without stopping generation in the multiple mode 
+
+(GUEFFAZ REDA added a screenshot, in which a generation on 4 threads has thread 1 shown, and in its section there is a button
+"Write highest-stage timetable
+ Without stopping the generation").
+
+908--------------------------------------------------------
+From Messaoud Miloudi (on Facebook):
+
+Why doesn't the program stop when the number of classes exceeds the
+number of available teachers? For instance, if there are 24 classes but
+you have assigned only 22 teachers, the program ought to halt; instead,
+it continues running without producing a result.
+
+909--------------------------------------------------------
+From Thái Chí Phương (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=6969.msg39180#msg39180
+
+We have additional mandatory activities for teachers and students on Monday mornings and Friday mornings/afternoons, requiring
+everyone to be present at school. Therefore, I would like to set a requirement where all teachers have at least one teaching hour
+on these specific days, while on the other days, they have either at least two teaching hours or no teaching hours at all.
+I have a large number of teachers, and if I were to enforce a minimum of two teaching hours per day across the board,
+it would be impossible to find an optimal schedule.
+
+Liviu Lalescu:
+
+Could you please try this trick: add three dummy activities for each teacher/students set, without students/teachers, duration 1 each,
+and preferred times on Mon morning, Fri morning, Fri afternoon, and constrain these three activities to begin or end teachers/students day?
+If needed, increase the hours per day with 1.
+
+Thái Chí Phương
+
+I added a virtual subject and broke it down into the required number of sessions involving one hour of teacher instruction;
+I constrained these sessions to take place outside of regular class hours and assigned them to all teachers of the subject
+(without linking them to any specific classroom). This met my requirements; however, the process was quite time-consuming due
+to the large number of teachers involved. I hope that in the future, you might be able to help us simplify this task.
+
+Liviu Lalescu:
+
+Unfortunately:
+
+1) I cannot see a way to implement this feature in a FET style notation and way of operation;
+2) If I did exceptions to the min hours daily constraints, the code would be very complicated and critical to errors.
+
+910--------------------------------------------------------
+From Houari Gh (on Facebook):
+
+السلام عليكم ورحمة الله ، أنا من الجزائر أشكركم على مساعدتكم في إنجاز برنامجكم fet الذي يساعدنا كثيرا في إنجاز جداول التوقيت الأسبوعي لمؤسسات التربية ، ولدي بعض الإقتراحات لو تساعدنا في إضافتها من بينها:
+جعل القيود الأساسية ذات أوزان 100% نسبية بحيث يمكن كسرها أي بأوزان أقل من 100% حتي يتمكن البرنامج من إنتاج الجداول بكل أريحية
+والإضافة الثانية هي إمكانية تحريك الحصص يدويا بعد الإنتاج مثلما موجود في برنامج undeux temps وشكرا
+
+Google Translate:
+
+Peace be upon you. I am writing from Algeria to thank you for developing the FET software, which greatly assists us in creating weekly timetables
+for educational institutions. I have a few suggestions that I hope you might consider implementing:
+
+First, making the "basic constraints" flexible—meaning they could be assigned a weight of less than 100% rather than being strictly fixed at
+100%—would allow the software to generate timetables more easily.
+
+Second, adding the ability to manually move class sessions after the timetable has been generated, similar to the feature found in the
+"UnDeuxTemps" software. Thank you.
+
+911--------------------------------------------------------
+From Michael Towers (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7010.0
+
+When a run has completed with broken soft constraints, it looks like these are only listed in xxx_soft_conflicts.txt.
+
+Would it be difficult to also produce a more machine-readable listing, one which makes it clearer exactly which constraint
+in the fet file is meant?
+
+I guess this would mean each constraint in the source file would need an identifier, perhaps an index like the activities.
+And then the output list would contain the identifier of each broken constraint. If a constraint type which applies to
+multiple items (like ConstraintTeachersMaxHoursDaily) is broken, it would also need to show the items for which the constraint
+was broken. To make this flexible, perhaps json or xml for the output?
+
+I imagine that this information must already be available (apart from the constraint identifier), in order to generate
+the soft_conflicts file. But perhaps the addition of the identifier would be more difficult? And perhaps not all constraints
+are so easy to report?
+
+---
+
+Would it be possible to add a field to all constraints, perhaps <Id>, and output the broken constraints as copies of the original
+constraints with added <Broken> fields containing the breakage info? Something like this?
+
+Code Select Expand
+<BrokenConstraints>
+
+  <ConstraintActivitiesSameStartingTime>
+    <Id>23</Id>
+    <Weight_Percentage>98</Weight_Percentage>
+    <Number_of_Activities>3</Number_of_Activities>
+    <Activity_Id>32</Activity_Id>
+    <Activity_Id>10</Activity_Id>
+    <Activity_Id>12</Activity_Id>
+    <Active>true</Active>
+    <Comments></Comments>
+    <Broken>
+      <Activity_Id>32</Id>
+      <Activity_Id>10</Id>
+    </Broken>
+    <Broken>
+      <Activity_Id>32</Id>
+      <Activity_Id>12</Id>
+    </Broken>
+  </ConstraintActivitiesSameStartingTime>
+
+  ...
+
+  <ConstraintTeachersMaxHoursContinuously>
+    <Id>105</Id>
+    <Weight_Percentage>90</Weight_Percentage>
+    <Maximum_Hours_Continuously>4</Maximum_Hours_Continuously>
+    <Active>true</Active>
+    <Comments></Comments>
+    <Broken>
+      <Teacher>SB</Teacher>
+      <Day>Mo</Day>
+      <Length>5</Length>
+    </Broken>
+    <Broken>
+      <Teacher>SB</Teacher>
+      <Day>Th</Day>
+      <Length>6</Length>
+    </Broken>
+    <Broken>
+      <Teacher>PA</Teacher>
+      <Day>Th</Day>
+      <Length>5</Length>
+    </Broken>
+  </ConstraintTeachersMaxHoursContinuously>
+
+</BrokenConstraints>
+
+912--------------------------------------------------------
+From abuayham2016 (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7011.msg39239#msg39239
+
+I suggest adding an option to repeat the headers between the days in the time horizontal/vertical timetables 
+
+913--------------------------------------------------------
+From abuayham2016 (on forum):
+
+https://lalescu.ro/liviu/fet/forum/index.php?topic=7011.msg39241#msg39241
+
+Add button to open output folder after finishing generate in message.
+
+914--------------------------------------------------------
+From Vangelis Karafillidis (on Facebook):
+
+In the all time/space constraints dialog, is there any way to sort the constraints by type?
+
+915--------------------------------------------------------
+From Vangelis Karafillidis (on Facebook):
+
+When "exporting" a single day's timetable, there are some unnecessary constraints that cause problems.
+MAYBE if you could deactivate more constraints (for example min days per week),
+it would be easier for the average user.
+In these cases, what the user needs is
+not available times (this one should not change),
+preferred time slots/starting times,
+and then the user could easily add max gaps per day for all teachers (a single universal constraint) and maybe activate some other constraints that might be useful,
+and generate their timetable.
+The goal is to avoid some trivial steps which most of the time can not be avoided.
+So, if a step can't be avoided (at least in most cases) it would be better if it was done internally and automatically.
+
+916--------------------------------------------------------
+From Andrea Primiani:
+
+He is referring to the constraints introduced in FET-7.12.0, teacher(s)/students (set) max single early gaps:
+
+The choice to say "early single gaps" for "enters at the second hour" is a bit confusing - and also sounds
+contorted in the translation.
+
+If the gap hour is always single, the enter can be only at the second hour: so the other way to write it seems more clear to me.
+
+Liviu Lalescu:
+
+Unfortunately, begin at second hour is used in another meaning, for students (begin early max beginnings at second
+hour). It means that the students will arrive at the first hour or at the second as a limit.

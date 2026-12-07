@@ -2441,6 +2441,34 @@ AddOrModifySpaceConstraint::AddOrModifySpaceConstraint(QWidget* parent, int _typ
 
 				break;
 			}
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+			{
+				if(oldsc==nullptr){
+					dialogTitle=tr("Add teacher max activities in room", "The title of the dialog to add a new constraint of this type");
+					dialogName=QString("AddConstraintTeacherMaxActivitiesInRoom");
+				}
+				else{
+					dialogTitle=tr("Modify teacher max activities in room", "The title of the dialog to modify a constraint of this type");
+					dialogName=QString("ModifyConstraintTeacherMaxActivitiesInRoom");
+				}
+
+				teacherLabel=new QLabel(tr("Teacher"));
+				teachersComboBox=new QComboBox;
+				roomLabel=new QLabel(tr("Room"));
+				roomsComboBox=new QComboBox;
+
+				labelForSpinBox=new QLabel(tr("Max activities in room"));
+				spinBox=new QSpinBox;
+				spinBox->setMinimum(1);
+				spinBox->setMaximum(MAX_ACTIVITIES);
+				spinBox->setValue(1);
+
+				checkBox=new QCheckBox(tr("Keep same room in a building"));
+				checkBox->setChecked(false);
+
+				break;
+			}
 
 		default:
 			assert(0);
@@ -4417,6 +4445,20 @@ AddOrModifySpaceConstraint::AddOrModifySpaceConstraint(QWidget* parent, int _typ
 
 					break;
 				}
+			//82
+			case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+				{
+					ConstraintTeacherMaxActivitiesInRoom* ctr=(ConstraintTeacherMaxActivitiesInRoom*)oldsc;
+
+					teachersComboBox->setCurrentIndex(teachersComboBox->findText(ctr->teacherName));
+					roomsComboBox->setCurrentIndex(roomsComboBox->findText(ctr->room));
+
+					spinBox->setValue(ctr->maxActivitiesInRoom);
+
+					checkBox->setChecked(ctr->keepSameRoomInABuilding);
+
+					break;
+				}
 
 			default:
 				assert(0);
@@ -5951,6 +5993,13 @@ void AddOrModifySpaceConstraint::addConstraintClicked()
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
 			{
 				sc=new ConstraintRoomsMaxActivitiesPerTeacher(weight, spinBox->value(), checkBox->isChecked());
+
+				break;
+			}
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+			{
+				sc=new ConstraintTeacherMaxActivitiesInRoom(weight, teachersComboBox->currentText(), roomsComboBox->currentText(), spinBox->value(), checkBox->isChecked());
 
 				break;
 			}
@@ -8079,6 +8128,20 @@ void AddOrModifySpaceConstraint::okClicked()
 
 				break;
 			}
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
+			{
+				ConstraintTeacherMaxActivitiesInRoom* ctr=(ConstraintTeacherMaxActivitiesInRoom*)oldsc;
+
+				ctr->teacherName=teachersComboBox->currentText();
+				ctr->room=roomsComboBox->currentText();
+
+				ctr->maxActivitiesInRoom=spinBox->value();
+
+				ctr->keepSameRoomInABuilding=checkBox->isChecked();
+				
+				break;
+			}
 
 		default:
 			assert(0);
@@ -8300,6 +8363,9 @@ void AddOrModifySpaceConstraint::checkBoxToggled()
 			[[fallthrough]];
 		//81
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
+			[[fallthrough]];
+		//82
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
 			{
 				//nothing, we just avoid the assert below
 

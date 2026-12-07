@@ -224,19 +224,19 @@ QString generationLocalizedTime=QString(""); //to be used in timetableprintform.
 
 QString TimetableExport::dummyTh(int nSpacesBefore)
 {
-	return QString(nSpacesBefore, ' ')+QString("<th></th>")+QString("\n");
+	return QString(nSpacesBefore, ' ')+QString("<th class=\"daySeparator\"></th>")+QString("\n");
 }
 
 QString TimetableExport::dummyTr(int nSpacesBeforeTr, int nSpacesBeforeTd, int colspan)
 {
 	return QString(nSpacesBeforeTr, ' ')+QString("<tr>\n")+
-	 QString(nSpacesBeforeTd, ' ')+QString("<td colspan=\"")+CustomFETString::number(colspan)+QString("\"></td>\n")+
+	 QString(nSpacesBeforeTd, ' ')+QString("<td class=\"daySeparator\" colspan=\"")+CustomFETString::number(colspan)+QString("\"></td>\n")+
 	 QString(nSpacesBeforeTr, ' ')+QString("</tr>\n");
 }
 
 QString TimetableExport::dummyTd(int nSpacesBefore)
 {
-	return QString(nSpacesBefore, ' ')+QString("<td></td>")+QString("\n");
+	return QString(nSpacesBefore, ' ')+QString("<td class=\"daySeparator\"></td>")+QString("\n");
 }
 
 //similar with the code from Marco Vassura, modified by Volker Dirr to avoid usage of QColor and QBrush, since these need QtGui.
@@ -2768,6 +2768,11 @@ void TimetableExport::getCssString(){
 	cssString+="tbody {\n\n}\n\n";
 	cssString+="th {\n\n}\n\n";
 	cssString+="td {\n\n}\n\n";
+
+	cssString+="th.daySeparator {\n  background-color: silver;\n}\n\n";
+	cssString+="tr.daySeparator {\n  background-color: silver;\n}\n\n";
+	cssString+="td.daySeparator {\n  background-color: silver;\n}\n\n";
+
 	cssString+="td.detailed {\n  border: 1px dashed silver;\n  border-bottom: 0;\n  border-top: 0;\n}\n\n";
 	if(TIMETABLE_HTML_LEVEL>=2){
 		cssString+="th.xAxis {\n/* width: 8em; */\n}\n\n";

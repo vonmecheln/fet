@@ -1,3 +1,14 @@
+ 7.12.0
+	- Added a new type of space constraint: teacher max activities in room (suggested by ABDELJALIL LAABAD). You will specify
+	the teacher and the room, unlike the old existing constraints of type room(s) max activities per teacher, where all
+	teachers have the same maximum number of activities.
+	- Added a new type of time constraint: teacher(s)/students (set) max single early gaps (suggested by Eleni Damaskou).
+	- Added a silver separator between the days in the time horizontal/vertical timetables (suggested by papxr).
+	- Corrected a bug on the GNU/Linux platform when loading the translations files (reported by AmerAsiri). The bug was solved
+	by Michael Towers, with additional ideas by Volker Dirr, assisted by ChatGPT.
+	- Improved the files fet.desktop (desktop entry file for GNU/Linux) and fet.xml (MIME file for GNU/Linux), as suggested
+	by Michael Towers.
+	- Updated the Greek translation, by Vangelis Karafillidis.
  7.11.1
 	- Crash bugs fixed when using constraints of type teacher(s)/students (set) max single gaps in selected time slots
 	together with constraints of type break or teacher/students set not available times.

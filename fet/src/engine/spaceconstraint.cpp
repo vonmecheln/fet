@@ -1095,6 +1095,19 @@ QDataStream& operator<<(QDataStream& stream, const ConstraintRoomsMaxActivitiesP
 	return stream;
 }
 
+//82
+QDataStream& operator<<(QDataStream& stream, const ConstraintTeacherMaxActivitiesInRoom& sc)
+{
+	//stream<<sc.type;
+	stream<<sc.weightPercentage;
+	stream<<sc.active;
+	stream<<sc.comments;
+
+	stream<<sc.maxActivitiesInRoom<<sc.keepSameRoomInABuilding<<sc.room<<sc.teacherName;
+
+	return stream;
+}
+
 //1
 QDataStream& operator>>(QDataStream& stream, ConstraintBasicCompulsorySpace& sc)
 {
@@ -2144,6 +2157,19 @@ QDataStream& operator>>(QDataStream& stream, ConstraintRoomsMaxActivitiesPerTeac
 	return stream;
 }
 
+//82
+QDataStream& operator>>(QDataStream& stream, ConstraintTeacherMaxActivitiesInRoom& sc)
+{
+	//stream>>sc.type;
+	stream>>sc.weightPercentage;
+	stream>>sc.active;
+	stream>>sc.comments;
+
+	stream>>sc.maxActivitiesInRoom>>sc.keepSameRoomInABuilding>>sc.room>>sc.teacherName;
+
+	return stream;
+}
+
 static QString trueFalse(bool x)
 {
 	if(!x)
@@ -2394,6 +2420,8 @@ bool SpaceConstraint::canBeUsedInOfficialMode()
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
 			t=true;
 			break;
 		
@@ -2575,6 +2603,8 @@ bool SpaceConstraint::canBeUsedInMorningsAfternoonsMode()
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
 			t=true;
 			break;
 		
@@ -2719,6 +2749,8 @@ bool SpaceConstraint::canBeUsedInBlockPlanningMode()
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
 			t=true;
 			break;
 		
@@ -2863,6 +2895,8 @@ bool SpaceConstraint::canBeUsedInTermsMode()
 		case CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER:
 			[[fallthrough]];
 		case CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM:
 			t=true;
 			break;
 		
@@ -3738,7 +3772,7 @@ bool ConstraintTeacherRoomNotAvailableTimes::computeInternalStructure(QWidget* p
 		 " Please correct it (removing it might be a solution). Please report potential bug. Constraint is:\n%1").arg(this->getDetailedDescription(r)));
 		 
 		return false;
-	}	
+	}
 
 	//this->room_ID=r.searchRoom(this->room);
 	room_ID=r.roomsHash.value(room, -1);
@@ -27337,3 +27371,277 @@ void ConstraintRoomsMaxActivitiesPerTeacher::updateConstraintsForNewDays(Rules& 
 	Q_UNUSED(newExistingDaysHash);
 }
 
+/////////////////////////////////////////////////////////////////////////////////////////////
+/////////////////////////////////////////////////////////////////////////////////////////////
+
+ConstraintTeacherMaxActivitiesInRoom::ConstraintTeacherMaxActivitiesInRoom()
+	: SpaceConstraint()
+{
+	this->type=CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM;
+}
+
+ConstraintTeacherMaxActivitiesInRoom::ConstraintTeacherMaxActivitiesInRoom(double wp, const QString& t, const QString& r, int mair, bool ksriab)
+	: SpaceConstraint(wp)
+{
+	this->teacherName=t;
+	this->room=r;
+	this->maxActivitiesInRoom=mair;
+	this->keepSameRoomInABuilding=ksriab;
+	this->type=CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::hasInactiveActivities(Rules& r)
+{
+	Q_UNUSED(r);
+	
+	return false;
+}
+
+QString ConstraintTeacherMaxActivitiesInRoom::getXmlDescription(Rules& r)
+{
+	Q_UNUSED(r);
+
+	QString s=IL2+"<ConstraintTeacherMaxActivitiesInRoom>\n";
+	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(weightPercentage)+"</Weight_Percentage>\n";
+	s+=IL3+"<Teacher>"+protect(this->teacherName)+"</Teacher>\n";
+	s+=IL3+"<Room>"+protect(this->room)+"</Room>\n";
+
+	s+=IL3+"<Max_Activities_In_Room>"+QString::number(this->maxActivitiesInRoom)+"</Max_Activities_In_Room>\n";
+
+	s+=IL3+"<Keep_Same_Room_In_A_Building>"+trueFalse(this->keepSameRoomInABuilding)+"</Keep_Same_Room_In_A_Building>\n";
+
+	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
+	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
+	s+=IL2+"</ConstraintTeacherMaxActivitiesInRoom>\n";
+	return s;
+}
+
+QString ConstraintTeacherMaxActivitiesInRoom::getDescription(Rules& r)
+{
+	Q_UNUSED(r);
+
+	QString begin=QString("");
+	if(!active)
+		begin="✗ - ";
+
+	QString end=QString("");
+	if(!comments.isEmpty())
+		end=translatedCommaSpace()+tr("C: %1", "Comments").arg(comments);
+
+	QString s=QString("");
+	//s+=tr("Exam", "Exam space constraint, meaning a space constraint designed for exams timetables");s+=QString(": ");
+	s+=tr("Teacher max activities in room", "A specified teacher has a maximum number of activities in a specified room.");s+=translatedCommaSpace();
+	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
+	s+=tr("T:%1", "Teacher").arg(this->teacherName);s+=translatedCommaSpace();
+	s+=tr("R:%1", "Room").arg(this->room);s+=translatedCommaSpace();
+
+	s+=tr("MAIR:%1", "Max activities in room").arg(this->maxActivitiesInRoom);s+=translatedCommaSpace();
+	s+=tr("KSRIAB:%1", "Keep same room in a building").arg(yesNoTranslated(this->keepSameRoomInABuilding));
+
+	return begin+s+end;
+}
+
+QString ConstraintTeacherMaxActivitiesInRoom::getDetailedDescription(Rules& r, bool richText, bool colors, bool showTeacherDetails)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(colors);
+	Q_UNUSED(showTeacherDetails);
+
+	//QString s=tr("Exam space constraint", "A space constraint designed for exams timetables");s+="\n";
+	QString s=tr("Space constraint");s+="\n";
+	s+=tr("Teacher max activities in room", "A specified teacher has a maximum number of activities in a specified room.");s+="\n";
+	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
+	s+=tr("Teacher=%1").arg(this->teacherName);s+="\n";
+	s+=tr("Room=%1").arg(this->room);s+="\n";
+
+	s+=tr("Max activities in room=%1").arg(this->maxActivitiesInRoom);
+	s+="\n";
+
+	s+=tr("Keep same room in a building=%1").arg(yesNoTranslated(this->keepSameRoomInABuilding));
+	s+="\n";
+
+	if(!active){
+		s+=tr("Active space constraint=%1", "Represents a yes/no value, if a space constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
+		s+="\n";
+	}
+	if(!comments.isEmpty()){
+		s+=tr("Comments=%1").arg(comments);
+		s+="\n";
+	}
+
+	return richText?protect4(s):s;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::computeInternalStructure(QWidget* parent, Rules& r){
+	teacher_ID=r.teachersHash.value(teacherName, -1);
+	if(this->teacher_ID<0){
+		SpaceConstraintIrreconcilableMessage::warning(parent, tr("FET warning"),
+		 tr("Constraint teacher max activities in room is wrong because it refers to nonexistent teacher."
+		 " Please correct it (removing it might be a solution). Please report potential bug. Constraint is:\n%1").arg(this->getDetailedDescription(r)));
+		
+		return false;
+	}
+
+	//this->room_ID=r.searchRoom(this->room);
+	room_ID=r.roomsHash.value(room, -1);
+	if(this->room_ID<0){
+		SpaceConstraintIrreconcilableMessage::warning(parent, tr("FET warning"),
+		 tr("Constraint teacher max activities in room is wrong because it refers to nonexistent room."
+		 " Please correct it (removing it might be a solution). Please report potential bug. Constraint is:\n%1").arg(this->getDetailedDescription(r)));
+		
+		return false;
+	}
+
+	assert(this->room_ID>=0);
+	
+	return true;
+}
+
+double ConstraintTeacherMaxActivitiesInRoom::fitness(
+	Solution& c,
+	Rules& r,
+	QList<double>& cl,
+	QList<QString>& dl,
+	FakeString* conflictsString)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(cl);
+	Q_UNUSED(dl);
+	Q_UNUSED(conflictsString);
+
+	//if the matrix roomsMatrix is already calculated, do not calculate it again!
+	if(!c.roomsMatrixReady){
+		c.roomsMatrixReady=true;
+		rooms_conflicts = c.getRoomsMatrix(r, roomsMatrix);
+
+		c.changedForMatrixCalculationRooms=false;
+	}
+
+	int nbroken=0;
+
+	bool usedRoom=false;
+	for(int i=0; i<r.nInternalActivities; i++)
+		if(r.internalActivitiesList[i].iTeachersSet.contains(this->teacher_ID))
+			if(c.rooms[i]!=UNALLOCATED_SPACE && c.rooms[i]!=UNSPECIFIED_ROOM)
+				if(c.rooms[i]==this->room_ID)
+					usedRoom=true;
+
+	int ta=0;
+	for(int i=0; i<r.nInternalActivities; i++){
+		if(r.internalActivitiesList[i].iTeachersSet.contains(this->teacher_ID)){
+			if(c.rooms[i]!=UNALLOCATED_SPACE && c.rooms[i]!=UNSPECIFIED_ROOM){
+				if(c.rooms[i]==this->room_ID){
+					ta++;
+				}
+				else{
+					if(this->keepSameRoomInABuilding
+					 && r.internalRoomsList[this->room_ID]->buildingIndex>=0
+					 && r.internalRoomsList[c.rooms[i]]->buildingIndex>=0
+					 && r.internalRoomsList[this->room_ID]->buildingIndex==r.internalRoomsList[c.rooms[i]]->buildingIndex){
+						if(usedRoom)
+							nbroken++;
+					}
+				}
+			}
+		}
+	}
+
+	if(ta>this->maxActivitiesInRoom)
+		nbroken++;
+
+	if(nbroken>0){
+		if(conflictsString!=nullptr){
+			QString s=tr("Space constraint %1 broken - this should not happen, as this kind of constraint should "
+			 "have only 100.0% weight. Please report error!").arg(this->getDescription(r));
+			
+			dl.append(s);
+			cl.append(nbroken*weightPercentage/100.0);
+			
+			*conflictsString+= s+"\n";
+		}
+	}
+
+	if(this->weightPercentage==100)
+		assert(nbroken==0);
+
+	return weightPercentage/100 * nbroken;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToActivity(Rules& r, int aid)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(aid);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToTeacher(const QString& t)
+{
+	return teacherName==t;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToSubject(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToActivityTag(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToStudentsSet(Rules& r, const QString& s)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToRoom(const QString& r)
+{
+	return this->room==r;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::isRelatedToBuilding(const QString& b)
+{
+	Q_UNUSED(b);
+
+	return false;
+}
+
+int ConstraintTeacherMaxActivitiesInRoom::categoryOfSpaceConstraint()
+{
+	return IS_ROOM_SPACE_CONSTRAINT;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::hasWrongDayOrHour(Rules& r)
+{
+	Q_UNUSED(r);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::canRepairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+
+	return true;
+}
+
+bool ConstraintTeacherMaxActivitiesInRoom::repairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	return true;
+}
+
+void ConstraintTeacherMaxActivitiesInRoom::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(newExistingDaysHash);
+}

@@ -2090,6 +2090,8 @@ void FetMainForm::createActionsForConstraints()
 	dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction = new QAction(this);
 	dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction = new QAction(this);
 
+	dataSpaceConstraintsTeacherMaxActivitiesInRoomAction = new QAction(this);
+
 	dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction = new QAction(this);
 	dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction = new QAction(this);
 
@@ -2266,6 +2268,11 @@ void FetMainForm::createActionsForConstraints()
 
 	dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction = new QAction(this);
 	dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction = new QAction(this);
+
+	dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction = new QAction(this);
+	dataTimeConstraintsStudentsMaxSingleEarlyGapsAction = new QAction(this);
+	dataTimeConstraintsTeacherMaxSingleEarlyGapsAction = new QAction(this);
+	dataTimeConstraintsTeachersMaxSingleEarlyGapsAction = new QAction(this);
 
 	//mornings-afternoons
 	dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction = new QAction(this);
@@ -2504,6 +2511,8 @@ void FetMainForm::createActionsForConstraints()
 	connect(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction_triggered);
 	connect(dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction_triggered);
 
+	connect(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsTeacherMaxActivitiesInRoomAction_triggered);
+
 	connect(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction_triggered);
 	connect(dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction, &QAction::triggered, this, &FetMainForm::dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction_triggered);
 
@@ -2680,6 +2689,11 @@ void FetMainForm::createActionsForConstraints()
 
 	connect(dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction_triggered);
 	connect(dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction_triggered);
+
+	connect(dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction_triggered);
+	connect(dataTimeConstraintsStudentsMaxSingleEarlyGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsMaxSingleEarlyGapsAction_triggered);
+	connect(dataTimeConstraintsTeacherMaxSingleEarlyGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeacherMaxSingleEarlyGapsAction_triggered);
+	connect(dataTimeConstraintsTeachersMaxSingleEarlyGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsTeachersMaxSingleEarlyGapsAction_triggered);
 
 	//mornings-afternoons
 	connect(dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction, &QAction::triggered, this, &FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction_triggered);
@@ -2970,6 +2984,9 @@ void FetMainForm::retranslateConstraints()
 	dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction->setText(QCoreApplication::translate("FetMainForm_template", "All rooms' max activities per teacher",
 	 "It means that all the rooms have an upper limit on the number of activities for each individual teacher over the whole week"));
 
+	dataSpaceConstraintsTeacherMaxActivitiesInRoomAction->setText(QCoreApplication::translate("FetMainForm_template", "A teacher's max activities in a room",
+	 "It means that this teacher has an upper limit on the number of activities in this room over the whole week"));
+
 	dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction->setText(QCoreApplication::translate("FetMainForm_template", "A building has min one activity in each available time slot", nullptr));
 	dataSpaceConstraintsBuildingsMinOneActivityInEachAvailableTimeSlotAction->setText(QCoreApplication::translate("FetMainForm_template", "All buildings have min one activity in each available time slot", nullptr));
 
@@ -3147,6 +3164,11 @@ void FetMainForm::retranslateConstraints()
 
 	dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single gaps in selected time slots for a teacher", nullptr));
 	dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single gaps in selected time slots for all teachers", nullptr));
+
+	dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early gaps for a students set", nullptr));
+	dataTimeConstraintsStudentsMaxSingleEarlyGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early gaps for all students", nullptr));
+	dataTimeConstraintsTeacherMaxSingleEarlyGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early gaps for a teacher", nullptr));
+	dataTimeConstraintsTeachersMaxSingleEarlyGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early gaps for all teachers", nullptr));
 
 	//mornings-afternoons
 	dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction->setText(QCoreApplication::translate("FetMainForm_template", "Max single early morning gaps for a students set", nullptr));
@@ -3414,6 +3436,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerDayAction);
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerWeekAction);
 
+		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleEarlyGapsAction);
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxHoursDailyAction);
@@ -3448,6 +3471,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerDayAction);
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerWeekAction);
 
+		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleEarlyGapsAction);
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxHoursDailyAction);
@@ -3479,6 +3503,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxDaysPerWeekAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerDayAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekAction);
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetEarlyMaxBeginningsAtSecondHourAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxHoursDailyAction);
@@ -3510,6 +3535,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxDaysPerWeekAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerDayAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekAction);
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyGapsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsEarlyMaxBeginningsAtSecondHourAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxHoursDailyAction);
@@ -3626,6 +3652,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
+		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
 		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
@@ -3806,6 +3833,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_teacher_2_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerMorningAndAfternoonAction);
 		menuA_teacher_2_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerWeekAction);
 
+		menuA_teacher_2_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleEarlyGapsAction);
 		menuA_teacher_2_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuA_teacher_2_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerRealDayAction);
@@ -3887,6 +3915,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_teachers_2_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerMorningAndAfternoonAction);
 		menuAll_teachers_2_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerWeekAction);
 
+		menuAll_teachers_2_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleEarlyGapsAction);
 		menuAll_teachers_2_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuAll_teachers_2_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerRealDayAction);
@@ -3962,6 +3991,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerDayAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekAction);
 
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction);
 
 		//2026-09-27
@@ -4039,6 +4069,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerDayAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekAction);
 
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyGapsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuAll_students_2_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyMorningGapsAction);
@@ -4189,6 +4220,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
+		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
 		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
@@ -4346,6 +4378,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerDayAction);
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerWeekAction);
 
+		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleEarlyGapsAction);
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxHoursDailyAction);
@@ -4380,6 +4413,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerDayAction);
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerWeekAction);
 
+		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleEarlyGapsAction);
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxHoursDailyAction);
@@ -4411,6 +4445,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxDaysPerWeekAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerDayAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekAction);
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetEarlyMaxBeginningsAtSecondHourAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxHoursDailyAction);
@@ -4442,6 +4477,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxDaysPerWeekAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerDayAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekAction);
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyGapsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsEarlyMaxBeginningsAtSecondHourAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxHoursDailyAction);
@@ -4564,6 +4600,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
+		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
 		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
@@ -4704,6 +4741,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerDayAction);
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxGapsPerWeekAction);
 
+		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleEarlyGapsAction);
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuA_teacher_1_time_constraints->addAction(dataTimeConstraintsTeacherMaxHoursDailyAction);
@@ -4741,6 +4779,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerDayAction);
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxGapsPerWeekAction);
 
+		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleEarlyGapsAction);
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAction);
 
 		menuAll_teachers_1_time_constraints->addAction(dataTimeConstraintsTeachersMaxHoursDailyAction);
@@ -4775,6 +4814,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxDaysPerWeekAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerDayAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxGapsPerWeekAction);
+		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxSingleGapsInSelectedTimeSlotsAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetEarlyMaxBeginningsAtSecondHourAction);
 		menuA_students_set_1_time_constraints->addAction(dataTimeConstraintsStudentsSetMaxHoursDailyAction);
@@ -4806,6 +4846,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxDaysPerWeekAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerDayAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxGapsPerWeekAction);
+		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleEarlyGapsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxSingleGapsInSelectedTimeSlotsAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsEarlyMaxBeginningsAtSecondHourAction);
 		menuAll_students_1_time_constraints->addAction(dataTimeConstraintsStudentsMaxHoursDailyAction);
@@ -4931,6 +4972,7 @@ void FetMainForm::createMenusOfActionsForConstraints()
 
 		menuA_room_space_constraints->addSeparator();
 		menuA_room_space_constraints->addAction(dataSpaceConstraintsRoomMaxActivitiesPerTeacherAction);
+		menuA_room_space_constraints->addAction(dataSpaceConstraintsTeacherMaxActivitiesInRoomAction);
 		menuA_building_space_constraints->addAction(dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction);
 
 		menuAll_rooms_space_constraints->addAction(dataSpaceConstraintsRoomsPairOfMutuallyExclusiveTimeSlotsAction);
@@ -9757,6 +9799,26 @@ void FetMainForm::dataSpaceConstraintsRoomsMaxActivitiesPerTeacherAction_trigger
 	ListSpaceConstraints lscdialog(this, CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER);
 }
 
+void FetMainForm::dataSpaceConstraintsTeacherMaxActivitiesInRoomAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintRoomNotAvailableTimesForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListSpaceConstraints lscdialog(this, CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM);
+}
+
 void FetMainForm::dataSpaceConstraintsBuildingMinOneActivityInEachAvailableTimeSlotAction_triggered()
 {
 	if(!gt.rules.initialized){
@@ -12247,6 +12309,86 @@ void FetMainForm::dataTimeConstraintsTeachersMaxSingleGapsInSelectedTimeSlotsAct
 	setParentAndOtherThings(&form, this);
 	form.exec();*/
 	ListTimeConstraints ltcdialog(this, CONSTRAINT_TEACHERS_MAX_SINGLE_GAPS_IN_SELECTED_TIME_SLOTS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsStudentsMaxSingleEarlyGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsTeacherMaxSingleEarlyGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS);
+}
+
+void FetMainForm::dataTimeConstraintsTeachersMaxSingleEarlyGapsAction_triggered()
+{
+	if(!gt.rules.initialized){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Please start a new file or open an existing one before accessing/modifying/saving/exporting the data."));
+		return;
+	}
+
+	if(generation_running || generation_running_multi){
+		QMessageBox::information(this, tr("FET information"),
+			tr("Generation in progress. Please stop the generation before this."));
+		return;
+	}
+
+	/*ConstraintStudentsSetMaxGapsPerDayForm form(this);
+	setParentAndOtherThings(&form, this);
+	form.exec();*/
+	ListTimeConstraints ltcdialog(this, CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS);
 }
 
 void FetMainForm::dataTimeConstraintsStudentsSetMaxSingleEarlyMorningGapsAction_triggered()

@@ -1279,6 +1279,17 @@ QString TimetablePrintForm::updateHtmlPrintString(bool printAll){
 	tmp+="        padding-left: "+QString::number(activitiesPadding->value())+"px;\n";
 	tmp+="        padding-right: "+QString::number(activitiesPadding->value())+"px;\n";
 	tmp+="      }\n";
+
+	tmp+="      th.daySeparator {\n";
+	tmp+="        background-color: silver;\n";
+	tmp+="      }\n\n";
+	tmp+="      tr.daySeparator {\n";
+	tmp+="        background-color: silver;\n";
+	tmp+="      }\n\n";
+	tmp+="      td.daySeparator {\n";
+	tmp+="        background-color: silver;\n";
+	tmp+="      }\n\n";
+
 	tmp+="      td.detailed {\n";
 //	tmp+="        padding-left: 4px;\n";
 //	tmp+="        padding-right: 4px;\n";

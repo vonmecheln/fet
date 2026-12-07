@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
-<fet version="7.10.3">
+<fet version="7.12.0">
   <Mode>Terms</Mode>
   <Institution_Name>Default institution</Institution_Name>
   <Comments>Default comments</Comments>
@@ -2888,6 +2888,32 @@
       <Active>true</Active>
       <Comments></Comments>
     </ConstraintStudentsMaxActivityTagChangesPerWeek>
+    <ConstraintTeacherMaxSingleEarlyGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Teacher>t1</Teacher>
+      <Max_Single_Gaps>1</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintTeacherMaxSingleEarlyGaps>
+    <ConstraintTeachersMaxSingleEarlyGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Max_Single_Gaps>2</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintTeachersMaxSingleEarlyGaps>
+    <ConstraintStudentsSetMaxSingleEarlyGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Students>y1 c</Students>
+      <Max_Single_Gaps>1</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsSetMaxSingleEarlyGaps>
+    <ConstraintStudentsMaxSingleEarlyGaps>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Max_Single_Gaps>4</Max_Single_Gaps>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintStudentsMaxSingleEarlyGaps>
   </Time_Constraints_List>
   <Space_Constraints_List>
     <ConstraintBasicCompulsorySpace>
@@ -3469,6 +3495,15 @@
       <Active>true</Active>
       <Comments></Comments>
     </ConstraintRoomsMaxActivitiesPerTeacher>
+    <ConstraintTeacherMaxActivitiesInRoom>
+      <Weight_Percentage>100</Weight_Percentage>
+      <Teacher>t1</Teacher>
+      <Room>r1</Room>
+      <Max_Activities_In_Room>4</Max_Activities_In_Room>
+      <Keep_Same_Room_In_A_Building>false</Keep_Same_Room_In_A_Building>
+      <Active>true</Active>
+      <Comments></Comments>
+    </ConstraintTeacherMaxActivitiesInRoom>
   </Space_Constraints_List>
   <Timetable_Generation_Options_List>
     <GroupActivitiesInInitialOrder>

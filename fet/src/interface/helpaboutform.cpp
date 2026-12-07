@@ -136,9 +136,11 @@ HelpAboutForm::HelpAboutForm(QWidget* parent): QDialog(parent)
 	contributors+=QString("<br /><br />");
 	contributors+=QString("Michael Towers");
 	contributors+=QString("<br />");
-	contributors+=QString("&nbsp;&nbsp;&nbsp;&nbsp;- ")+tr("Help for creating and improving the CMake files.");
+	contributors+=QString("&nbsp;&nbsp;&nbsp;&nbsp;- ")+tr("Help with creating and improving the CMake files.");
 	contributors+=QString("<br />");
 	contributors+=QString("&nbsp;&nbsp;&nbsp;&nbsp;- ")+tr("Improvement of the FET icon.");
+	contributors+=QString("<br />");
+	contributors+=QString("&nbsp;&nbsp;&nbsp;&nbsp;- ")+tr("Help with fixing a bug in locating the translation files.");
 	contributors+=QString("<br />");
 	contributorsTextBrowser->setHtml(contributors);
 	
@@ -1605,6 +1607,16 @@ HelpAboutForm::HelpAboutForm(QWidget* parent): QDialog(parent)
 	thanksTo+=QString("Massimiliano Spaziani");
 	thanksTo+=QString("<br />");
 	thanksTo+=QString("Mohamed Harmich");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("Messaoud Miloudi");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("papxr");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("Houari Gh");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("Rabouh Boubaker");
+	thanksTo+=QString("<br />");
+	thanksTo+=QString("ABDELJALIL LAABAD");
 	thanksTo+=QString("<br />");
 	
 	thanksToTextBrowser->setHtml(thanksTo);

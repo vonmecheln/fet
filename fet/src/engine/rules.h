@@ -1258,6 +1258,11 @@ private:
 	TimeConstraint* readStudentsSetMaxSingleGapsBetweenMorningAndAfternoon(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 	TimeConstraint* readStudentsMaxSingleGapsBetweenMorningAndAfternoon(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 
+	TimeConstraint* readStudentsSetMaxSingleEarlyGaps(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+	TimeConstraint* readStudentsMaxSingleEarlyGaps(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+	TimeConstraint* readTeacherMaxSingleEarlyGaps(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+	TimeConstraint* readTeachersMaxSingleEarlyGaps(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+
 	TimeConstraint* readTeacherMaxSingleGapsInSelectedTimeSlots(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 	TimeConstraint* readTeachersMaxSingleGapsInSelectedTimeSlots(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 
@@ -1279,6 +1284,8 @@ private:
 	SpaceConstraint* readBuildingsMinOneActivityInEachNonBreakTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 	SpaceConstraint* readBuildingMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 	SpaceConstraint* readBuildingsMinOneActivityInEachAvailableTimeSlot(QXmlStreamReader& xml, FakeString& xmlReadingLog);
+
+	SpaceConstraint* readTeacherMaxActivitiesInRoom(QXmlStreamReader& xml, FakeString& xmlReadingLog);
 
 	SpaceConstraint* readActivityPreferredRoom(QWidget* parent, QXmlStreamReader& xml, FakeString& xmlReadingLog,
 		bool& reportUnspecifiedPermanentlyLockedSpace);

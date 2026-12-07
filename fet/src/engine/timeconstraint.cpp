@@ -3561,6 +3561,58 @@ QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxHours
 	return stream;
 }
 
+//272
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsSetMaxSingleEarlyGaps& tc)
+{
+	//stream<<tc.type;
+	stream<<tc.weightPercentage;
+	stream<<tc.active;
+	stream<<tc.comments;
+
+	stream<<tc.students<<tc.maxSingleGaps;
+
+	return stream;
+}
+
+//273
+QDataStream& operator<<(QDataStream& stream, const ConstraintStudentsMaxSingleEarlyGaps& tc)
+{
+	//stream<<tc.type;
+	stream<<tc.weightPercentage;
+	stream<<tc.active;
+	stream<<tc.comments;
+
+	stream<<tc.maxSingleGaps;
+
+	return stream;
+}
+
+//274
+QDataStream& operator<<(QDataStream& stream, const ConstraintTeacherMaxSingleEarlyGaps& tc)
+{
+	//stream<<tc.type;
+	stream<<tc.weightPercentage;
+	stream<<tc.active;
+	stream<<tc.comments;
+
+	stream<<tc.teacherName<<tc.maxSingleGaps;
+
+	return stream;
+}
+
+//275
+QDataStream& operator<<(QDataStream& stream, const ConstraintTeachersMaxSingleEarlyGaps& tc)
+{
+	//stream<<tc.type;
+	stream<<tc.weightPercentage;
+	stream<<tc.active;
+	stream<<tc.comments;
+
+	stream<<tc.maxSingleGaps;
+
+	return stream;
+}
+
 //1
 QDataStream& operator>>(QDataStream& stream, ConstraintBasicCompulsoryTime& tc)
 {
@@ -7078,6 +7130,58 @@ QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxHoursContin
 	return stream;
 }
 
+//272
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsSetMaxSingleEarlyGaps& tc)
+{
+	//stream>>tc.type;
+	stream>>tc.weightPercentage;
+	stream>>tc.active;
+	stream>>tc.comments;
+
+	stream>>tc.students>>tc.maxSingleGaps;
+
+	return stream;
+}
+
+//273
+QDataStream& operator>>(QDataStream& stream, ConstraintStudentsMaxSingleEarlyGaps& tc)
+{
+	//stream>>tc.type;
+	stream>>tc.weightPercentage;
+	stream>>tc.active;
+	stream>>tc.comments;
+
+	stream>>tc.maxSingleGaps;
+
+	return stream;
+}
+
+//274
+QDataStream& operator>>(QDataStream& stream, ConstraintTeacherMaxSingleEarlyGaps& tc)
+{
+	//stream>>tc.type;
+	stream>>tc.weightPercentage;
+	stream>>tc.active;
+	stream>>tc.comments;
+
+	stream>>tc.teacherName>>tc.maxSingleGaps;
+
+	return stream;
+}
+
+//275
+QDataStream& operator>>(QDataStream& stream, ConstraintTeachersMaxSingleEarlyGaps& tc)
+{
+	//stream>>tc.type;
+	stream>>tc.weightPercentage;
+	stream>>tc.active;
+	stream>>tc.comments;
+
+	stream>>tc.maxSingleGaps;
+
+	return stream;
+}
+
 QString listsOfDaysAndHoursToTable(Rules& r, const QList<int>& days, const QList<int>& hours, bool direct, bool notAvailable, bool colors)
 {
 	QString s;
@@ -8035,6 +8139,14 @@ bool TimeConstraint::canBeUsedInOfficialMode()
 		case CONSTRAINT_STUDENTS_SET_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 			[[fallthrough]];
 		case CONSTRAINT_STUDENTS_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
 			t=true;
 			break;
 			
@@ -8579,6 +8691,14 @@ bool TimeConstraint::canBeUsedInMorningsAfternoonsMode()
 		case CONSTRAINT_STUDENTS_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
 			[[fallthrough]];
 		case CONSTRAINT_STUDENTS_SET_MAX_HOURS_CONTINUOUSLY_REAL_DAYS:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
 			t=true;
 			break;
 		
@@ -8895,6 +9015,14 @@ bool TimeConstraint::canBeUsedInBlockPlanningMode()
 		case CONSTRAINT_STUDENTS_SET_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 			[[fallthrough]];
 		case CONSTRAINT_STUDENTS_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
 			t=true;
 			break;
 		
@@ -9216,6 +9344,14 @@ bool TimeConstraint::canBeUsedInTermsMode()
 		case CONSTRAINT_STUDENTS_SET_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
 			[[fallthrough]];
 		case CONSTRAINT_STUDENTS_MAX_ACTIVITY_TAG_CHANGES_PER_WEEK:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS:
+			[[fallthrough]];
+		case CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS:
 			t=true;
 			break;
 		
@@ -87294,6 +87430,922 @@ bool ConstraintStudentsSetMaxHoursContinuouslyRealDays::repairWrongDayOrHour(Rul
 }
 
 void ConstraintStudentsSetMaxHoursContinuouslyRealDays::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(newExistingDaysHash);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+ConstraintStudentsSetMaxSingleEarlyGaps::ConstraintStudentsSetMaxSingleEarlyGaps()
+	: TimeConstraint()
+{
+	this->type=CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS;
+}
+
+ConstraintStudentsSetMaxSingleEarlyGaps::ConstraintStudentsSetMaxSingleEarlyGaps(double wp, const QString& sn, int maxsg)
+	 : TimeConstraint(wp)
+{
+	this->type=CONSTRAINT_STUDENTS_SET_MAX_SINGLE_EARLY_GAPS;
+	this->students = sn;
+	this->maxSingleGaps=maxsg;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::computeInternalStructure(QWidget* parent, Rules& r)
+{
+	StudentsSet* ss=r.studentsHash.value(students, nullptr);
+
+	if(ss==nullptr){
+		TimeConstraintIrreconcilableMessage::warning(parent, tr("FET warning"),
+		 tr("Constraint students set max single early gaps is wrong because it refers to a nonexistent students set."
+		 " Please correct it! (Removing it might be a solution.) Please report potential bug! Constraint is:\n%1").arg(this->getDetailedDescription(r)));
+
+		return false;
+	}
+
+	assert(ss!=nullptr);
+
+	populateInternalSubgroupsList(r, ss, this->iSubgroupsList);
+
+	return true;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::hasInactiveActivities(Rules& r)
+{
+	Q_UNUSED(r);
+	return false;
+}
+
+QString ConstraintStudentsSetMaxSingleEarlyGaps::getXmlDescription(Rules& r)
+{
+	Q_UNUSED(r);
+
+	QString s=IL2+"<ConstraintStudentsSetMaxSingleEarlyGaps>\n";
+	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(this->weightPercentage)+"</Weight_Percentage>\n";
+	s+=IL3+"<Students>"+protect(this->students)+"</Students>\n";
+
+	s+=IL3+"<Max_Single_Gaps>"+QString::number(maxSingleGaps)+"</Max_Single_Gaps>\n";
+
+	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
+	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
+	s+=IL2+"</ConstraintStudentsSetMaxSingleEarlyGaps>\n";
+	return s;
+}
+
+QString ConstraintStudentsSetMaxSingleEarlyGaps::getDescription(Rules& r){
+	Q_UNUSED(r);
+
+	QString begin=QString("");
+	if(!active)
+		begin="✗ - ";
+
+	QString end=QString("");
+	if(!comments.isEmpty())
+		end=translatedCommaSpace()+tr("C: %1", "Comments").arg(comments);
+
+	QString s=tr("Students set max single early gaps");s+=translatedCommaSpace();
+	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
+	s+=tr("St:%1", "Students").arg(this->students);s+=translatedCommaSpace();
+	s+=tr("MSG:%1", "Max single gaps").arg(maxSingleGaps);s+=translatedCommaSpace();
+
+	return begin+s+end;
+}
+
+QString ConstraintStudentsSetMaxSingleEarlyGaps::getDetailedDescription(Rules& r, bool richText, bool colors){
+	Q_UNUSED(r);
+	Q_UNUSED(colors);
+
+	QString s=tr("Time constraint");s+="\n";
+	s+=tr("A students set must respect a maximum number of single early gaps");s+="\n";
+	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
+	s+=tr("Students=%1").arg(this->students);s+="\n";
+
+	s+=tr("Maximum number of single gaps=%1").arg(maxSingleGaps);s+="\n";
+
+	if(!active){
+		s+=tr("Active time constraint=%1", "Represents a yes/no value, if a time constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
+		s+="\n";
+	}
+	if(!comments.isEmpty()){
+		s+=tr("Comments=%1").arg(comments);
+		s+="\n";
+	}
+
+	return richText?protect4(s):s;
+}
+
+double ConstraintStudentsSetMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>&dl, FakeString* conflictsString)
+{
+	Q_UNUSED(cl);
+	Q_UNUSED(dl);
+	Q_UNUSED(conflictsString);
+
+	//if the matrices subgroupsMatrix and teachersMatrix are already calculated, do not calculate them again!
+	if(!c.teachersMatrixReady || !c.subgroupsMatrixReady){
+		c.teachersMatrixReady=true;
+		c.subgroupsMatrixReady=true;
+		subgroups_conflicts = c.getSubgroupsMatrix(r, subgroupsMatrix);
+		teachers_conflicts = c.getTeachersMatrix(r, teachersMatrix);
+
+		c.changedForMatrixCalculationTeachers=false;
+		c.changedForMatrixCalculationStudents=false;
+	}
+
+	int nbroken=0;
+
+	for(int sbg : std::as_const(this->iSubgroupsList)){
+		int cnt=0;
+		for(int d=0; d<r.nDaysPerWeek; d++){
+			int sn=sbgNext(r,sbg,d,-1);
+			if(sn>=0){
+				int snn=sbgNext(r,sbg,d,sn);
+				if(snn>=0){
+					if(subgroupsMatrix[sbg][d][sn]==0 && subgroupsMatrix[sbg][d][snn]>0)
+						cnt++;
+				}
+			}
+		}
+		
+		if(cnt>this->maxSingleGaps)
+			nbroken++;
+	}
+
+	if(nbroken>0 && conflictsString!=nullptr){
+		QString s;
+		if(c.nPlacedActivities==r.nInternalActivities){
+			s=tr("Time constraint %1 broken - this should not happen, as this kind of constraint should "
+			 "have only 100.0% weight. Please report error!").arg(this->getDescription(r));
+		}
+		else{
+			s=tr("Time constraint %1 broken for the partial timetable.").arg(this->getDescription(r));
+			s+=" ";
+			s+=tr("Conflicts factor increase=%1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nbroken*weightPercentage/100));
+		}
+		
+		dl.append(s);
+		cl.append(weightPercentage/100.0);
+		
+		*conflictsString+= s+"\n";
+	}
+
+	assert(weightPercentage==100);
+
+	if(c.nPlacedActivities==r.nInternalActivities)
+		if(weightPercentage==100)
+			assert(nbroken==0);
+	return weightPercentage/100 * nbroken;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::isRelatedToActivity(Rules& r, int aid)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(aid);
+
+	return false;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::isRelatedToTeacher(const QString& t)
+{
+	Q_UNUSED(t);
+
+	return false;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::isRelatedToSubject(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::isRelatedToActivityTag(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::isRelatedToStudentsSet(Rules& r, const QString& s)
+{
+	return r.setsShareStudents(this->students, s);
+}
+
+int ConstraintStudentsSetMaxSingleEarlyGaps::categoryOfTimeConstraint()
+{
+	return IS_STUDENTS_TIME_CONSTRAINT;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::hasWrongDayOrHour(Rules& r)
+{
+	if(maxSingleGaps>r.nDaysPerWeek)
+		return true;
+
+	return false;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::canRepairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	return true;
+}
+
+bool ConstraintStudentsSetMaxSingleEarlyGaps::repairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	if(maxSingleGaps>r.nDaysPerWeek)
+		maxSingleGaps=r.nDaysPerWeek;
+	
+	r.internalStructureComputed=false;
+	setRulesModifiedAndOtherThings(&r);
+
+	return true;
+}
+
+void ConstraintStudentsSetMaxSingleEarlyGaps::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(newExistingDaysHash);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+ConstraintStudentsMaxSingleEarlyGaps::ConstraintStudentsMaxSingleEarlyGaps()
+	: TimeConstraint()
+{
+	this->type=CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS;
+}
+
+ConstraintStudentsMaxSingleEarlyGaps::ConstraintStudentsMaxSingleEarlyGaps(double wp, int maxsg)
+	 : TimeConstraint(wp)
+{
+	this->type=CONSTRAINT_STUDENTS_MAX_SINGLE_EARLY_GAPS;
+	this->maxSingleGaps=maxsg;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::computeInternalStructure(QWidget* parent, Rules& r)
+{
+	Q_UNUSED(parent);
+	Q_UNUSED(r);
+
+	return true;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::hasInactiveActivities(Rules& r)
+{
+	Q_UNUSED(r);
+	return false;
+}
+
+QString ConstraintStudentsMaxSingleEarlyGaps::getXmlDescription(Rules& r)
+{
+	Q_UNUSED(r);
+
+	QString s=IL2+"<ConstraintStudentsMaxSingleEarlyGaps>\n";
+	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(this->weightPercentage)+"</Weight_Percentage>\n";
+
+	s+=IL3+"<Max_Single_Gaps>"+QString::number(maxSingleGaps)+"</Max_Single_Gaps>\n";
+
+	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
+	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
+	s+=IL2+"</ConstraintStudentsMaxSingleEarlyGaps>\n";
+	return s;
+}
+
+QString ConstraintStudentsMaxSingleEarlyGaps::getDescription(Rules& r){
+	Q_UNUSED(r);
+
+	QString begin=QString("");
+	if(!active)
+		begin="✗ - ";
+
+	QString end=QString("");
+	if(!comments.isEmpty())
+		end=translatedCommaSpace()+tr("C: %1", "Comments").arg(comments);
+
+	QString s=tr("Students max single early gaps");s+=translatedCommaSpace();
+	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
+	s+=tr("MSG:%1", "Max single gaps").arg(maxSingleGaps);s+=translatedCommaSpace();
+
+	return begin+s+end;
+}
+
+QString ConstraintStudentsMaxSingleEarlyGaps::getDetailedDescription(Rules& r, bool richText, bool colors){
+	Q_UNUSED(r);
+	Q_UNUSED(colors);
+
+	QString s=tr("Time constraint");s+="\n";
+	s+=tr("All students must respect a maximum number of single early gaps");s+="\n";
+	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
+
+	s+=tr("Maximum number of single gaps=%1").arg(maxSingleGaps);s+="\n";
+
+	if(!active){
+		s+=tr("Active time constraint=%1", "Represents a yes/no value, if a time constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
+		s+="\n";
+	}
+	if(!comments.isEmpty()){
+		s+=tr("Comments=%1").arg(comments);
+		s+="\n";
+	}
+
+	return richText?protect4(s):s;
+}
+
+double ConstraintStudentsMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>&dl, FakeString* conflictsString)
+{
+	Q_UNUSED(cl);
+	Q_UNUSED(dl);
+	Q_UNUSED(conflictsString);
+
+	//if the matrices subgroupsMatrix and teachersMatrix are already calculated, do not calculate them again!
+	if(!c.teachersMatrixReady || !c.subgroupsMatrixReady){
+		c.teachersMatrixReady=true;
+		c.subgroupsMatrixReady=true;
+		subgroups_conflicts = c.getSubgroupsMatrix(r, subgroupsMatrix);
+		teachers_conflicts = c.getTeachersMatrix(r, teachersMatrix);
+
+		c.changedForMatrixCalculationTeachers=false;
+		c.changedForMatrixCalculationStudents=false;
+	}
+
+	int nbroken=0;
+
+	for(int sbg=0; sbg<r.nInternalSubgroups; sbg++){
+		int cnt=0;
+		for(int d=0; d<r.nDaysPerWeek; d++){
+			int sn=sbgNext(r,sbg,d,-1);
+			if(sn>=0){
+				int snn=sbgNext(r,sbg,d,sn);
+				if(snn>=0){
+					if(subgroupsMatrix[sbg][d][sn]==0 && subgroupsMatrix[sbg][d][snn]>0)
+						cnt++;
+					}
+			}
+		}
+		
+		if(cnt>this->maxSingleGaps)
+			nbroken++;
+	}
+
+	if(nbroken>0 && conflictsString!=nullptr){
+		QString s;
+		if(c.nPlacedActivities==r.nInternalActivities){
+			s=tr("Time constraint %1 broken - this should not happen, as this kind of constraint should "
+			 "have only 100.0% weight. Please report error!").arg(this->getDescription(r));
+		}
+		else{
+			s=tr("Time constraint %1 broken for the partial timetable.").arg(this->getDescription(r));
+			s+=" ";
+			s+=tr("Conflicts factor increase=%1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nbroken*weightPercentage/100));
+		}
+		
+		dl.append(s);
+		cl.append(weightPercentage/100.0);
+		
+		*conflictsString+= s+"\n";
+	}
+
+	assert(weightPercentage==100);
+
+	if(c.nPlacedActivities==r.nInternalActivities)
+		if(weightPercentage==100)
+			assert(nbroken==0);
+	return weightPercentage/100 * nbroken;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::isRelatedToActivity(Rules& r, int aid)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(aid);
+
+	return false;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::isRelatedToTeacher(const QString& t)
+{
+	Q_UNUSED(t);
+
+	return false;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::isRelatedToSubject(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::isRelatedToActivityTag(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::isRelatedToStudentsSet(Rules& r, const QString& s)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(s);
+
+	return true;
+}
+
+int ConstraintStudentsMaxSingleEarlyGaps::categoryOfTimeConstraint()
+{
+	return IS_STUDENTS_TIME_CONSTRAINT;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::hasWrongDayOrHour(Rules& r)
+{
+	if(maxSingleGaps>r.nDaysPerWeek)
+		return true;
+
+	return false;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::canRepairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	return true;
+}
+
+bool ConstraintStudentsMaxSingleEarlyGaps::repairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	if(maxSingleGaps>r.nDaysPerWeek)
+		maxSingleGaps=r.nDaysPerWeek;
+	
+	r.internalStructureComputed=false;
+	setRulesModifiedAndOtherThings(&r);
+
+	return true;
+}
+
+void ConstraintStudentsMaxSingleEarlyGaps::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(newExistingDaysHash);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+ConstraintTeacherMaxSingleEarlyGaps::ConstraintTeacherMaxSingleEarlyGaps()
+	: TimeConstraint()
+{
+	this->type=CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS;
+}
+
+ConstraintTeacherMaxSingleEarlyGaps::ConstraintTeacherMaxSingleEarlyGaps(double wp, const QString& tn, int maxsg)
+	 : TimeConstraint(wp)
+{
+	this->type=CONSTRAINT_TEACHER_MAX_SINGLE_EARLY_GAPS;
+	this->teacherName = tn;
+	this->maxSingleGaps=maxsg;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::computeInternalStructure(QWidget* parent, Rules& r)
+{
+	//this->teacher_ID=r.searchTeacher(this->teacher);
+	teacher_ID=r.teachersHash.value(teacherName, -1);
+
+	if(this->teacher_ID<0){
+		TimeConstraintIrreconcilableMessage::warning(parent, tr("FET warning"),
+		 tr("Constraint teacher max single early gaps is wrong because it refers to nonexistent teacher."
+		 " Please correct it (removing it might be a solution). Please report potential bug. Constraint is:\n%1").arg(this->getDetailedDescription(r)));
+		
+		return false;
+	}
+
+	return true;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::hasInactiveActivities(Rules& r)
+{
+	Q_UNUSED(r);
+	return false;
+}
+
+QString ConstraintTeacherMaxSingleEarlyGaps::getXmlDescription(Rules& r)
+{
+	Q_UNUSED(r);
+
+	QString s=IL2+"<ConstraintTeacherMaxSingleEarlyGaps>\n";
+	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(this->weightPercentage)+"</Weight_Percentage>\n";
+	s+=IL3+"<Teacher>"+protect(this->teacherName)+"</Teacher>\n";
+
+	s+=IL3+"<Max_Single_Gaps>"+QString::number(maxSingleGaps)+"</Max_Single_Gaps>\n";
+
+	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
+	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
+	s+=IL2+"</ConstraintTeacherMaxSingleEarlyGaps>\n";
+	return s;
+}
+
+QString ConstraintTeacherMaxSingleEarlyGaps::getDescription(Rules& r){
+	Q_UNUSED(r);
+
+	QString begin=QString("");
+	if(!active)
+		begin="✗ - ";
+
+	QString end=QString("");
+	if(!comments.isEmpty())
+		end=translatedCommaSpace()+tr("C: %1", "Comments").arg(comments);
+
+	QString s=tr("Teacher max single early gaps");s+=translatedCommaSpace();
+	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
+	s+=tr("T:%1", "Teacher").arg(this->teacherName);s+=translatedCommaSpace();
+	s+=tr("MSG:%1", "Max single gaps").arg(maxSingleGaps);s+=translatedCommaSpace();
+
+	return begin+s+end;
+}
+
+QString ConstraintTeacherMaxSingleEarlyGaps::getDetailedDescription(Rules& r, bool richText, bool colors){
+	Q_UNUSED(r);
+	Q_UNUSED(colors);
+
+	QString s=tr("Time constraint");s+="\n";
+	s+=tr("A teacher must respect a maximum number of single early gaps");s+="\n";
+	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
+	s+=tr("Teacher=%1").arg(this->teacherName);s+="\n";
+
+	s+=tr("Maximum number of single gaps=%1").arg(maxSingleGaps);s+="\n";
+
+	if(!active){
+		s+=tr("Active time constraint=%1", "Represents a yes/no value, if a time constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
+		s+="\n";
+	}
+	if(!comments.isEmpty()){
+		s+=tr("Comments=%1").arg(comments);
+		s+="\n";
+	}
+
+	return richText?protect4(s):s;
+}
+
+double ConstraintTeacherMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>&dl, FakeString* conflictsString)
+{
+	Q_UNUSED(cl);
+	Q_UNUSED(dl);
+	Q_UNUSED(conflictsString);
+
+	//if the matrices subgroupsMatrix and teachersMatrix are already calculated, do not calculate them again!
+	if(!c.teachersMatrixReady || !c.subgroupsMatrixReady){
+		c.teachersMatrixReady=true;
+		c.subgroupsMatrixReady=true;
+		subgroups_conflicts = c.getSubgroupsMatrix(r, subgroupsMatrix);
+		teachers_conflicts = c.getTeachersMatrix(r, teachersMatrix);
+
+		c.changedForMatrixCalculationTeachers=false;
+		c.changedForMatrixCalculationStudents=false;
+	}
+
+	int nbroken=0;
+
+	int tch=this->teacher_ID;
+	int cnt=0;
+	for(int d=0; d<r.nDaysPerWeek; d++){
+		int sn=tchNext(r,tch,d,-1);
+		if(sn>=0){
+			int snn=tchNext(r,tch,d,sn);
+			if(snn>=0){
+				if(teachersMatrix[tch][d][sn]==0 && teachersMatrix[tch][d][snn]>0)
+					cnt++;
+			}
+		}
+	}
+	
+	if(cnt>this->maxSingleGaps)
+		nbroken++;
+
+	if(nbroken>0 && conflictsString!=nullptr){
+		QString s;
+		if(c.nPlacedActivities==r.nInternalActivities){
+			s=tr("Time constraint %1 broken - this should not happen, as this kind of constraint should "
+			 "have only 100.0% weight. Please report error!").arg(this->getDescription(r));
+		}
+		else{
+			s=tr("Time constraint %1 broken for the partial timetable.").arg(this->getDescription(r));
+			s+=" ";
+			s+=tr("Conflicts factor increase=%1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nbroken*weightPercentage/100));
+		}
+		
+		dl.append(s);
+		cl.append(weightPercentage/100.0);
+		
+		*conflictsString+= s+"\n";
+	}
+
+	assert(weightPercentage==100);
+
+	if(c.nPlacedActivities==r.nInternalActivities)
+		if(weightPercentage==100)
+			assert(nbroken==0);
+	return weightPercentage/100 * nbroken;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::isRelatedToActivity(Rules& r, int aid)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(aid);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::isRelatedToTeacher(const QString& t)
+{
+	if(this->teacherName==t)
+		return true;
+	return false;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::isRelatedToSubject(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::isRelatedToActivityTag(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::isRelatedToStudentsSet(Rules& r, const QString& s)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(s);
+	
+	return false;
+}
+
+int ConstraintTeacherMaxSingleEarlyGaps::categoryOfTimeConstraint()
+{
+	return IS_TEACHER_TIME_CONSTRAINT;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::hasWrongDayOrHour(Rules& r)
+{
+	if(maxSingleGaps>r.nDaysPerWeek)
+		return true;
+
+	return false;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::canRepairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	return true;
+}
+
+bool ConstraintTeacherMaxSingleEarlyGaps::repairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	if(maxSingleGaps>r.nDaysPerWeek)
+		maxSingleGaps=r.nDaysPerWeek;
+	
+	r.internalStructureComputed=false;
+	setRulesModifiedAndOtherThings(&r);
+
+	return true;
+}
+
+void ConstraintTeacherMaxSingleEarlyGaps::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(newExistingDaysHash);
+}
+
+///////////////////////////////////////////////////////////////////////////////////////////
+///////////////////////////////////////////////////////////////////////////////////////////
+
+ConstraintTeachersMaxSingleEarlyGaps::ConstraintTeachersMaxSingleEarlyGaps()
+	: TimeConstraint()
+{
+	this->type=CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS;
+}
+
+ConstraintTeachersMaxSingleEarlyGaps::ConstraintTeachersMaxSingleEarlyGaps(double wp, int maxsg)
+	 : TimeConstraint(wp)
+{
+	this->type=CONSTRAINT_TEACHERS_MAX_SINGLE_EARLY_GAPS;
+	this->maxSingleGaps=maxsg;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::computeInternalStructure(QWidget* parent, Rules& r)
+{
+	Q_UNUSED(parent);
+	Q_UNUSED(r);
+
+	return true;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::hasInactiveActivities(Rules& r)
+{
+	Q_UNUSED(r);
+
+	return false;
+}
+
+QString ConstraintTeachersMaxSingleEarlyGaps::getXmlDescription(Rules& r)
+{
+	Q_UNUSED(r);
+
+	QString s=IL2+"<ConstraintTeachersMaxSingleEarlyGaps>\n";
+	s+=IL3+"<Weight_Percentage>"+CustomFETString::number(this->weightPercentage)+"</Weight_Percentage>\n";
+
+	s+=IL3+"<Max_Single_Gaps>"+QString::number(maxSingleGaps)+"</Max_Single_Gaps>\n";
+
+	s+=IL3+"<Active>"+trueFalse(active)+"</Active>\n";
+	s+=IL3+"<Comments>"+protect(comments)+"</Comments>\n";
+	s+=IL2+"</ConstraintTeachersMaxSingleEarlyGaps>\n";
+	return s;
+}
+
+QString ConstraintTeachersMaxSingleEarlyGaps::getDescription(Rules& r){
+	Q_UNUSED(r);
+
+	QString begin=QString("");
+	if(!active)
+		begin="✗ - ";
+
+	QString end=QString("");
+	if(!comments.isEmpty())
+		end=translatedCommaSpace()+tr("C: %1", "Comments").arg(comments);
+
+	QString s=tr("Teachers max single early gaps");s+=translatedCommaSpace();
+	s+=tr("WP:%1%", "Weight percentage").arg(CustomFETString::number(this->weightPercentage));s+=translatedCommaSpace();
+	s+=tr("MSG:%1", "Max single gaps").arg(maxSingleGaps);s+=translatedCommaSpace();
+
+	return begin+s+end;
+}
+
+QString ConstraintTeachersMaxSingleEarlyGaps::getDetailedDescription(Rules& r, bool richText, bool colors){
+	Q_UNUSED(r);
+	Q_UNUSED(colors);
+
+	QString s=tr("Time constraint");s+="\n";
+	s+=tr("All teachers must respect a maximum number of single early gaps");s+="\n";
+	s+=tr("Weight (percentage)=%1%").arg(CustomFETString::number(this->weightPercentage));s+="\n";
+
+	s+=tr("Maximum number of single gaps=%1").arg(maxSingleGaps);s+="\n";
+
+	if(!active){
+		s+=tr("Active time constraint=%1", "Represents a yes/no value, if a time constraint is active or not, %1 is yes or no").arg(yesNoTranslated(active));
+		s+="\n";
+	}
+	if(!comments.isEmpty()){
+		s+=tr("Comments=%1").arg(comments);
+		s+="\n";
+	}
+
+	return richText?protect4(s):s;
+}
+
+double ConstraintTeachersMaxSingleEarlyGaps::fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>&dl, FakeString* conflictsString)
+{
+	Q_UNUSED(cl);
+	Q_UNUSED(dl);
+	Q_UNUSED(conflictsString);
+
+	//if the matrices subgroupsMatrix and teachersMatrix are already calculated, do not calculate them again!
+	if(!c.teachersMatrixReady || !c.subgroupsMatrixReady){
+		c.teachersMatrixReady=true;
+		c.subgroupsMatrixReady=true;
+		subgroups_conflicts = c.getSubgroupsMatrix(r, subgroupsMatrix);
+		teachers_conflicts = c.getTeachersMatrix(r, teachersMatrix);
+
+		c.changedForMatrixCalculationTeachers=false;
+		c.changedForMatrixCalculationStudents=false;
+	}
+
+	int nbroken=0;
+
+	for(int tch=0; tch<r.nInternalTeachers; tch++){
+		int cnt=0;
+		for(int d=0; d<r.nDaysPerWeek; d++){
+			int sn=tchNext(r,tch,d,-1);
+			if(sn>=0){
+				int snn=tchNext(r,tch,d,sn);
+				if(snn>=0){
+					if(teachersMatrix[tch][d][sn]==0 && teachersMatrix[tch][d][snn]>0)
+						cnt++;
+				}
+			}
+		}
+		
+		if(cnt>this->maxSingleGaps)
+			nbroken++;
+	}
+
+	if(nbroken>0 && conflictsString!=nullptr){
+		QString s;
+		if(c.nPlacedActivities==r.nInternalActivities){
+			s=tr("Time constraint %1 broken - this should not happen, as this kind of constraint should "
+			 "have only 100.0% weight. Please report error!").arg(this->getDescription(r));
+		}
+		else{
+			s=tr("Time constraint %1 broken for the partial timetable.").arg(this->getDescription(r));
+			s+=" ";
+			s+=tr("Conflicts factor increase=%1").arg(CustomFETString::numberPlusTwoDigitsPrecision(nbroken*weightPercentage/100));
+		}
+		
+		dl.append(s);
+		cl.append(weightPercentage/100.0);
+		
+		*conflictsString+= s+"\n";
+	}
+
+	assert(weightPercentage==100);
+
+	if(c.nPlacedActivities==r.nInternalActivities)
+		if(weightPercentage==100)
+			assert(nbroken==0);
+	return weightPercentage/100 * nbroken;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::isRelatedToActivity(Rules& r, int aid)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(aid);
+
+	return false;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::isRelatedToTeacher(const QString& t)
+{
+	Q_UNUSED(t);
+
+	return true;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::isRelatedToSubject(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::isRelatedToActivityTag(const QString& s)
+{
+	Q_UNUSED(s);
+
+	return false;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::isRelatedToStudentsSet(Rules& r, const QString& s)
+{
+	Q_UNUSED(r);
+	Q_UNUSED(s);
+	
+	return false;
+}
+
+int ConstraintTeachersMaxSingleEarlyGaps::categoryOfTimeConstraint()
+{
+	return IS_TEACHER_TIME_CONSTRAINT;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::hasWrongDayOrHour(Rules& r)
+{
+	if(maxSingleGaps>r.nDaysPerWeek)
+		return true;
+
+	return false;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::canRepairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	return true;
+}
+
+bool ConstraintTeachersMaxSingleEarlyGaps::repairWrongDayOrHour(Rules& r)
+{
+	assert(hasWrongDayOrHour(r));
+	
+	if(maxSingleGaps>r.nDaysPerWeek)
+		maxSingleGaps=r.nDaysPerWeek;
+	
+	r.internalStructureComputed=false;
+	setRulesModifiedAndOtherThings(&r);
+
+	return true;
+}
+
+void ConstraintTeachersMaxSingleEarlyGaps::updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash)
 {
 	Q_UNUSED(r);
 	Q_UNUSED(newExistingDaysHash);

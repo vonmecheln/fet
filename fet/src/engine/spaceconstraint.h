@@ -165,6 +165,8 @@ const int CONSTRAINT_BUILDINGS_MIN_ONE_ACTIVITY_IN_EACH_AVAILABLE_TIME_SLOT		=10
 const int CONSTRAINT_ROOM_MAX_ACTIVITIES_PER_TEACHER							=1080;
 const int CONSTRAINT_ROOMS_MAX_ACTIVITIES_PER_TEACHER							=1081;
 
+const int CONSTRAINT_TEACHER_MAX_ACTIVITIES_IN_ROOM								=1082;
+
 ///////
 
 const int IS_BASIC_SPACE_CONSTRAINT				=1000;
@@ -4451,6 +4453,68 @@ public:
 	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
 };
 
+class ConstraintTeacherMaxActivitiesInRoom: public SpaceConstraint{
+	Q_DECLARE_TR_FUNCTIONS(ConstraintTeacherMaxActivitiesInRoom)
+	
+public:
+
+	/**
+	The room's name
+	*/
+	QString room;
+	
+	QString teacherName;
+
+	/**
+	The room's id, or index in the rules
+	*/
+	int room_ID;
+	
+	int teacher_ID;
+
+	int maxActivitiesInRoom;
+	
+	bool keepSameRoomInABuilding;
+
+	ConstraintTeacherMaxActivitiesInRoom();
+
+	ConstraintTeacherMaxActivitiesInRoom(double wp, const QString& t, const QString& r, int mair, bool ksriab);
+
+	bool computeInternalStructure(QWidget* parent, Rules& r);
+
+	bool hasInactiveActivities(Rules& r);
+	
+	QString getXmlDescription(Rules& r);
+
+	QString getDescription(Rules& r);
+
+	QString getDetailedDescription(Rules& r, bool richText=false, bool colors=false, bool showTeacherDetails=false);
+
+	double fitness(Solution& c, Rules& r, QList<double>& cl, QList<QString>& dl, FakeString* conflictsString=nullptr);
+	
+	bool isRelatedToActivity(Rules& r, int aid);
+	
+	bool isRelatedToTeacher(const QString& t);
+
+	bool isRelatedToSubject(const QString& s);
+
+	bool isRelatedToActivityTag(const QString& s);
+	
+	bool isRelatedToStudentsSet(Rules& r, const QString& s);
+
+	bool isRelatedToRoom(const QString& r);
+
+	bool isRelatedToBuilding(const QString& b);
+
+	int categoryOfSpaceConstraint();
+
+	bool hasWrongDayOrHour(Rules& r);
+	bool canRepairWrongDayOrHour(Rules& r);
+	bool repairWrongDayOrHour(Rules& r);
+
+	void updateConstraintsForNewDays(Rules& r, const QHash<int, int>& newExistingDaysHash);
+};
+
 //1
 QDataStream& operator<<(QDataStream& stream, const ConstraintBasicCompulsorySpace& sc);
 //2
@@ -4613,6 +4677,8 @@ QDataStream& operator<<(QDataStream& stream, const ConstraintBuildingsMinOneActi
 QDataStream& operator<<(QDataStream& stream, const ConstraintRoomMaxActivitiesPerTeacher& sc);
 //81
 QDataStream& operator<<(QDataStream& stream, const ConstraintRoomsMaxActivitiesPerTeacher& sc);
+//82
+QDataStream& operator<<(QDataStream& stream, const ConstraintTeacherMaxActivitiesInRoom& sc);
 
 //1
 QDataStream& operator>>(QDataStream& stream, ConstraintBasicCompulsorySpace& sc);
@@ -4776,5 +4842,7 @@ QDataStream& operator>>(QDataStream& stream, ConstraintBuildingsMinOneActivityIn
 QDataStream& operator>>(QDataStream& stream, ConstraintRoomMaxActivitiesPerTeacher& sc);
 //81
 QDataStream& operator>>(QDataStream& stream, ConstraintRoomsMaxActivitiesPerTeacher& sc);
+//82
+QDataStream& operator>>(QDataStream& stream, ConstraintTeacherMaxActivitiesInRoom& sc);
 
 #endif
